@@ -1,7 +1,7 @@
 {
   "name": "@isaacs/typedoc",
   "description": "a slopfork of the original typedoc",
-  "version": "0.28.20",
+  "version": "0.0.0-0",
   "homepage": "https://typedoc.org",
   "type": "module",
   "exports": {
@@ -65,7 +65,7 @@
     "tsx": "4.23.0",
     "typescript": "7.1.2",
     "typescript-eslint": "^8.62.1",
-    "ubqtest": "^1.10.0"
+    "ubqtest": "1.10.1"
   },
   "files": [
     "/bin",
