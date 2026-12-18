@@ -65,7 +65,7 @@
     "tsx": "4.23.0",
     "typescript": "7.1.2",
     "typescript-eslint": "^8.62.1",
-    "ubqtest": "1.10.1"
+    "ubqtest": "1.11.0"
   },
   "files": [
     "/bin",

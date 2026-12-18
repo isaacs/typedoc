@@ -4,7 +4,7 @@ allowBuilds:
   esbuild: true
   puppeteer: false
 minimumReleaseAgeExclude:
-  - ubqtest@1.10.0 || 1.10.1
+  - ubqtest@1.10.0 || 1.10.1 || 1.11.0
   - '@typescript/typescript-aix-ppc64@7.1.2'
   - '@typescript/typescript-android-arm64@7.1.2'
   - '@typescript/typescript-darwin-arm64@7.1.2'

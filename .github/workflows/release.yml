@@ -41,8 +41,9 @@ jobs:
             exit 1
           fi
 
-      - run: npm ci --ignore-scripts
-        if: hashFiles('package-lock.json') != ''
+      # The lockfile is pnpm-lock.yaml, so pnpm does the install.
+      - run: npm install -g pnpm@12
+      - run: pnpm install --frozen-lockfile --ignore-scripts
       - run: npm run build --if-present
       - run: npm test --if-present
 

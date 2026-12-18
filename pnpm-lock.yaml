@@ -69,8 +69,8 @@ importers:
         specifier: ^8.62.1
         version: 8.62.1(eslint@10.6.0(supports-color@8.1.1))(supports-color@8.1.1)
       ubqtest:
-        specifier: 1.10.1
-        version: 1.10.1
+        specifier: 1.11.0
+        version: 1.11.0
 
 packages:
 
@@ -1082,8 +1082,8 @@ packages:
     engines: {node: '>=16.20.0'}
     hasBin: true
 
-  ubqtest@1.10.1:
-    resolution: {integrity: sha512-1mOs47IPtNsNQbCyBgduQmfyEDfm854FyJFNGWkJmsPzaqBzRURr2qVjbaRvcVTooCCEe9GLn3cnhlCxhzArJA==}
+  ubqtest@1.11.0:
+    resolution: {integrity: sha512-C+hk1yrM+/zVPItxcqr9FbuVJSBNAFNABz0mkhSJMnWBbm5QGaC0+UKHS/Nuj+hpJ3Vneph+Rgad4zGihdperw==}
     engines: {node: '>=22.18'}
     hasBin: true
     peerDependencies:
@@ -2032,7 +2032,7 @@ snapshots:
       '@typescript/typescript-win32-arm64': 7.1.2
       '@typescript/typescript-win32-x64': 7.1.2
 
-  ubqtest@1.10.1: {}
+  ubqtest@1.11.0: {}
 
   uc.micro@2.1.0: {}
 
