@@ -1,7 +1,7 @@
 {
   "name": "@isaacs/typedoc",
   "description": "a slopfork of the original typedoc",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "homepage": "https://typedoc.org",
   "type": "module",
   "exports": {
