@@ -177,7 +177,10 @@ export const buildBrowser = task({
 
 export const buildTypes = task({
     name: "build:types",
-    run: () => execa("tsc", ["--build"]),
+    // Build one project at a time, in the order that tsconfig.json
+    // lists them. The scripts project reads the types that the lib
+    // project writes to dist/types, but it has no reference to lib.
+    run: () => execa("tsc", ["--build", "--builders", "1"]),
 });
 
 export const buildOptionsSchema = task({
