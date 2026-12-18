@@ -243,7 +243,9 @@ export function glob(
                 return false;
             }
 
-            return mini.set.some((row) => mini.matchOne(childPath, row, /* partial */ true));
+            // match() inverts its result for a negated pattern. Undo that,
+            // so that this is true when the pattern itself partly matches.
+            return mini.match(childPath.join("/"), /* partial */ true) !== mini.negate;
         },
         matchDirectories: options.includeDirectories,
         followSymlinks: options.followSymlinks,
