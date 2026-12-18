@@ -1,6 +1,7 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 import assert from "assert";
 import {
+    ArrayType,
     DeclarationReflection,
     IntrinsicType,
     ParameterReflection,
@@ -58,11 +59,11 @@ export function createSignature(
         | ReflectionKind.SetSignature,
     signature: ts.Signature,
     symbol: ts.Symbol | undefined,
-    declaration?: ts.SignatureDeclaration | ts.JSDocSignature,
+    declaration?: ts.SignatureDeclaration,
 ) {
     assert(context.scope instanceof DeclarationReflection);
 
-    declaration ||= signature.getDeclaration() as
+    declaration ||= signature.declaration?.resolve() as
         | ts.SignatureDeclaration
         | undefined;
 
@@ -107,12 +108,13 @@ export function createSignature(
     sigRef.typeParameters = convertTypeParameters(
         sigRefCtx,
         sigRef,
-        signature.typeParameters,
+        signature.getTypeParameters(),
     );
 
-    const parameterSymbols: ReadonlyArray<ts.Symbol & { type?: ts.Type }> = signature.thisParameter
-        ? [signature.thisParameter, ...signature.parameters]
-        : signature.parameters;
+    const thisParameter = signature.getThisParameter();
+    const parameterSymbols = thisParameter
+        ? [thisParameter, ...signature.getParameters()]
+        : signature.getParameters();
 
     sigRef.parameters = convertParameters(
         sigRefCtx,
@@ -129,15 +131,10 @@ export function createSignature(
     } else if (declaration?.type?.kind === ts.SyntaxKind.ThisType) {
         sigRef.type = new IntrinsicType("this");
     } else {
-        let typeNode = declaration?.type;
-        if (typeNode && ts.isJSDocReturnTag(typeNode)) {
-            typeNode = typeNode.typeExpression?.type;
-        }
-
         sigRef.type = context.converter.convertType(
             sigRefCtx,
             signature.getReturnType(),
-            typeNode,
+            declaration?.type,
         );
     }
 
@@ -176,7 +173,7 @@ export function createConstructSignatureWithType(
 ) {
     assert(context.scope instanceof DeclarationReflection);
 
-    const declaration = signature.getDeclaration() as
+    const declaration = signature.declaration?.resolve() as
         | ts.SignatureDeclaration
         | undefined;
 
@@ -194,9 +191,10 @@ export function createConstructSignatureWithType(
         }
     }
 
-    const parameterSymbols = signature.thisParameter
-        ? [signature.thisParameter, ...signature.parameters]
-        : [...signature.parameters];
+    const thisParameter = signature.getThisParameter();
+    const parameterSymbols = thisParameter
+        ? [thisParameter, ...signature.getParameters()]
+        : [...signature.getParameters()];
 
     // Prevent a `this` parameter from appearing on constructor signature
     // as TS disallows them on regular classes.
@@ -235,14 +233,20 @@ export function createConstructSignatureWithType(
     );
 }
 
+/**
+ * The parser makes a rest parameter with the type node `string` from
+ * `@param {...string} args` in a `@callback` comment. The type of the
+ * parameter is `string[]`.
+ */
+function isReparsedRestParameter(param: ts.ParameterDeclaration) {
+    return !!(param.flags & ts.NodeFlags.Reparsed) && !!param.dotDotDotToken;
+}
+
 function convertParameters(
     context: Context,
     sigRef: SignatureReflection,
     parameters: readonly ts.Symbol[],
-    parameterNodes:
-        | readonly ts.ParameterDeclaration[]
-        | readonly ts.JSDocParameterTag[]
-        | undefined,
+    parameterNodes: readonly ts.ParameterDeclaration[] | undefined,
 ) {
     // #2698 if `satisfies` is used to imply a this parameter, we might have
     // more parameters than parameter nodes and need to shift the parameterNode
@@ -250,21 +254,15 @@ function convertParameters(
     const parameterNodeOffset = parameterNodes?.length !== parameters.length ? -1 : 0;
 
     return parameters.map((param, i) => {
-        const declaration = param.valueDeclaration;
-        assert(
-            !declaration ||
-                ts.isParameter(declaration) ||
-                ts.isJSDocParameterTag(declaration),
-        );
+        const declaration = ts.getValueDeclaration(param);
+        assert(!declaration || ts.isParameterDeclaration(declaration));
         const paramRefl = new ParameterReflection(
             /^__\d+$/.test(param.name) ? "__namedParameters" : param.name,
             ReflectionKind.Parameter,
             sigRef,
         );
-        if (declaration && ts.isJSDocParameterTag(declaration)) {
-            paramRefl.comment = context.getJsDocComment(declaration);
-        }
-        paramRefl.comment ||= context.getComment(param, paramRefl.kind);
+        paramRefl.comment = getReparsedParameterComment(context, declaration) ||
+            context.getComment(param, paramRefl.kind);
 
         // #3111 if a parameter is a parameter property, then the parameter's comment should
         // not have @hidden applied, the parameter is still important, it's just the property which
@@ -295,20 +293,12 @@ function convertParameters(
                 declaration,
             );
 
-            if (ts.isParameter(declaration)) {
-                typeNode = declaration.type;
-            } else {
-                typeNode = declaration.typeExpression?.type;
-            }
+            typeNode = declaration.type;
         } else {
             type = context.checker.getTypeOfSymbol(param);
         }
 
-        if (
-            declaration &&
-            ts.isParameter(declaration) &&
-            declaration.type?.kind === ts.SyntaxKind.ThisType
-        ) {
+        if (declaration?.type?.kind === ts.SyntaxKind.ThisType) {
             paramRefl.type = new IntrinsicType("this");
         } else {
             paramRefl.type = context.converter.convertType(
@@ -318,14 +308,16 @@ function convertParameters(
             );
         }
 
+        if (declaration && isReparsedRestParameter(declaration)) {
+            paramRefl.type = new ArrayType(paramRefl.type);
+        }
+
         let isOptional = false;
         if (declaration) {
-            isOptional = ts.isParameter(declaration)
-                ? !!declaration.questionToken ||
-                    ts
-                        .getJSDocParameterTags(declaration)
-                        .some((tag) => tag.isBracketed)
-                : declaration.isBracketed;
+            isOptional = !!declaration.questionToken ||
+                ts
+                    .getJSDocParameterTags(declaration)
+                    .some((tag) => tag.isBracketed);
         }
 
         if (isOptional) {
@@ -342,10 +334,7 @@ function convertParameters(
         // unless it is a this parameter defined with @this in JSDoc.
         let isRest = param.name !== "this";
         if (declaration) {
-            isRest = ts.isParameter(declaration)
-                ? !!declaration.dotDotDotToken
-                : !!declaration.typeExpression &&
-                    ts.isJSDocVariadicType(declaration.typeExpression.type);
+            isRest = !!declaration.dotDotDotToken;
         }
 
         paramRefl.setFlag(ReflectionFlag.Rest, isRest);
@@ -360,7 +349,7 @@ function convertParameters(
 export function convertParameterNodes(
     context: Context,
     sigRef: SignatureReflection,
-    parameters: readonly (ts.JSDocParameterTag | ts.ParameterDeclaration)[],
+    parameters: readonly ts.ParameterDeclaration[],
 ) {
     return parameters.map((param) => {
         const paramRefl = new ParameterReflection(
@@ -370,11 +359,9 @@ export function convertParameterNodes(
             ReflectionKind.Parameter,
             sigRef,
         );
-        if (ts.isJSDocParameterTag(param)) {
-            paramRefl.comment = context.getJsDocComment(param);
-            // #3111 don't need to check for @hidden here because this is only used
-            // for cases where a parameter property is disallowed by TS.
-        }
+        // #3111 don't need to check for @hidden here because this is only used
+        // for cases where a parameter property is disallowed by TS.
+        paramRefl.comment = getReparsedParameterComment(context, param);
         context.registerReflection(
             paramRefl,
             context.getSymbolAtLocation(param),
@@ -387,42 +374,48 @@ export function convertParameterNodes(
 
         paramRefl.type = context.converter.convertType(
             context.withScope(paramRefl),
-            ts.isParameter(param) ? param.type : param.typeExpression?.type,
+            param.type,
         );
 
-        const isOptional = ts.isParameter(param)
-            ? !!param.questionToken
-            : param.isBracketed;
+        if (isReparsedRestParameter(param)) {
+            paramRefl.type = new ArrayType(paramRefl.type);
+        }
+
+        const isOptional = !!param.questionToken;
         if (isOptional) {
             paramRefl.type = removeUndefined(paramRefl.type);
         }
 
         paramRefl.defaultValue = convertDefaultValue(param);
         paramRefl.setFlag(ReflectionFlag.Optional, isOptional);
-        paramRefl.setFlag(
-            ReflectionFlag.Rest,
-            ts.isParameter(param)
-                ? !!param.dotDotDotToken
-                : !!param.typeExpression &&
-                    ts.isJSDocVariadicType(param.typeExpression.type),
-        );
+        paramRefl.setFlag(ReflectionFlag.Rest, !!param.dotDotDotToken);
         checkForDestructuredParameterDefaults(paramRefl, param);
         return paramRefl;
     });
 }
 
+/**
+ * Gets the comment of a parameter which the parser made from a JSDoc tag.
+ */
+function getReparsedParameterComment(context: Context, declaration: ts.Node | undefined) {
+    const tag = declaration && ts.getReparsedJSDocTag(declaration);
+    if (tag && ts.isJSDocParameterTag(tag)) {
+        return context.getJsDocComment(tag);
+    }
+}
+
 function checkForDestructuredParameterDefaults(
     param: ParameterReflection,
-    decl: ts.ParameterDeclaration | ts.JSDocParameterTag | undefined,
+    decl: ts.ParameterDeclaration | undefined,
 ) {
-    if (!decl || !ts.isParameter(decl)) return;
+    if (!decl) return;
     if (param.name !== "__namedParameters") return;
     if (!ts.isObjectBindingPattern(decl.name)) return;
     if (param.type?.type !== "reflection") return;
 
     for (const child of param.type.declaration.children || []) {
         const tsChild = decl.name.elements.find(
-            (el) => (el.propertyName || el.name).getText() === child.name,
+            (el) => (el.propertyName || el.name)?.getText() === child.name,
         );
 
         if (tsChild) {
@@ -437,18 +430,17 @@ export function convertTypeParameters(
     parameters: readonly ts.TypeParameter[] | undefined,
 ) {
     return parameters?.map((param) => {
-        const constraintT = param.getConstraint();
+        const constraintT = context.checker.getBaseConstraintOfType(param);
         const defaultT = param.getDefault();
+        const symbol = param.getSymbol();
 
         // There's no way to determine directly from a ts.TypeParameter what it's variance modifiers are
         // so unfortunately we have to go back to the node for this...
-        const declaration = param
-            .getSymbol()
-            ?.declarations?.find(ts.isTypeParameterDeclaration);
+        const declaration = ts.getDeclarations(symbol).find(ts.isTypeParameterDeclaration);
         const variance = getVariance(declaration?.modifiers);
 
         const paramRefl = new TypeParameterReflection(
-            param.symbol.name,
+            symbol?.name ?? "__type",
             parent,
             variance,
         );
@@ -470,7 +462,7 @@ export function convertTypeParameters(
             paramRefl.flags.setFlag(ReflectionFlag.Const, true);
         }
 
-        context.registerReflection(paramRefl, param.getSymbol());
+        context.registerReflection(paramRefl, symbol);
         context.converter.trigger(
             ConverterEvents.CREATE_TYPE_PARAMETER,
             context,
@@ -499,30 +491,23 @@ export function createTypeParamReflection(
     );
     const paramScope = context.withScope(paramRefl);
 
-    if (ts.isJSDocTemplateTag(param.parent)) {
-        // With a @template tag, the constraint applies only to the
-        // first type parameter declared.
-        if (param.parent.typeParameters[0].name.text === param.name.text && param.parent.constraint) {
-            paramRefl.type = context.converter.convertType(paramScope, param.parent.constraint);
-        }
-    } else {
-        paramRefl.type = param.constraint
-            ? context.converter.convertType(paramScope, param.constraint)
-            : void 0;
-    }
+    paramRefl.type = param.constraint
+        ? context.converter.convertType(paramScope, param.constraint)
+        : void 0;
 
-    paramRefl.default = param.default
-        ? context.converter.convertType(paramScope, param.default)
+    paramRefl.default = param.defaultType
+        ? context.converter.convertType(paramScope, param.defaultType)
         : void 0;
 
     if (param.modifiers?.some((m) => m.kind === ts.SyntaxKind.ConstKeyword)) {
         paramRefl.flags.setFlag(ReflectionFlag.Const, true);
     }
 
-    context.registerReflection(paramRefl, param.symbol);
+    context.registerReflection(paramRefl, ts.getSymbolOfNode(param));
 
-    if (ts.isJSDocTemplateTag(param.parent)) {
-        paramRefl.comment = context.getJsDocComment(param.parent);
+    const tag = ts.getReparsedJSDocTag(param);
+    if (tag && ts.isJSDocTemplateTag(tag)) {
+        paramRefl.comment = context.getJsDocComment(tag);
     }
 
     context.converter.trigger(
@@ -534,54 +519,8 @@ export function createTypeParamReflection(
     return paramRefl;
 }
 
-export function convertTemplateParameterNodes(
-    context: Context,
-    nodes: readonly ts.JSDocTemplateTag[] | undefined,
-) {
-    return nodes?.flatMap((node) => {
-        return node.typeParameters.map((param, index) => {
-            const paramRefl = new TypeParameterReflection(
-                param.name.text,
-                context.scope,
-                getVariance(param.modifiers),
-            );
-            const paramScope = context.withScope(paramRefl);
-            paramRefl.type = index || !node.constraint
-                ? void 0
-                : context.converter.convertType(
-                    paramScope,
-                    node.constraint.type,
-                );
-            paramRefl.default = param.default
-                ? context.converter.convertType(paramScope, param.default)
-                : void 0;
-            if (
-                param.modifiers?.some(
-                    (m) => m.kind === ts.SyntaxKind.ConstKeyword,
-                )
-            ) {
-                paramRefl.flags.setFlag(ReflectionFlag.Const, true);
-            }
-
-            context.registerReflection(paramRefl, param.symbol);
-
-            if (ts.isJSDocTemplateTag(param.parent)) {
-                paramRefl.comment = context.getJsDocComment(param.parent);
-            }
-
-            context.converter.trigger(
-                ConverterEvents.CREATE_TYPE_PARAMETER,
-                context,
-                paramRefl,
-                param,
-            );
-            return paramRefl;
-        });
-    });
-}
-
 function getVariance(
-    modifiers: ts.ModifiersArray | undefined,
+    modifiers: readonly ts.ModifierLike[] | undefined,
 ): VarianceModifier | undefined {
     const hasIn = modifiers?.some(
         (mod) => mod.kind === ts.SyntaxKind.InKeyword,

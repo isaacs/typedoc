@@ -1,4 +1,5 @@
-import ts from "typescript";
+import * as ts from "./ts.js";
+import { EOL } from "os";
 import { resolve } from "path";
 import { nicePath } from "./paths.js";
 import { ConsoleLogger, type Logger, LogLevel, type MinimalNode, type MinimalSourceFile } from "#utils";
@@ -35,10 +36,11 @@ export function diagnostic(logger: Logger, diagnostic: ts.Diagnostic) {
     const output = ts.formatDiagnosticsWithColorAndContext([diagnostic], {
         getCanonicalFileName: resolve,
         getCurrentDirectory: () => process.cwd(),
-        getNewLine: () => ts.sys.newLine,
+        getNewLine: () => EOL,
     });
 
-    switch (diagnostic.category) {
+    const category: ts.DiagnosticCategory = diagnostic.category;
+    switch (category) {
         case ts.DiagnosticCategory.Error:
             logger.log(output, LogLevel.Error);
             break;

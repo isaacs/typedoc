@@ -1,6 +1,6 @@
 import { assert, describe, test } from "ubqtest";
 import "../setup.js";
-import type { LineAndCharacter } from "typescript";
+import type { ts } from "#node-utils";
 import { MinimalSourceFile } from "#utils";
 
 describe("MinimalSourceFile", () => {
@@ -14,7 +14,7 @@ describe("MinimalSourceFile", () => {
     test("Should support calculating lines", () => {
         const sf = new MinimalSourceFile("abc\n123\n4\n5", "");
 
-        const check = (s: string, pos: LineAndCharacter) =>
+        const check = (s: string, pos: ts.LineAndCharacter) =>
             assert.deepEqual(sf.getLineAndCharacterOfPosition(sf.text.indexOf(s)), pos);
 
         check("a", { line: 0, character: 0 });

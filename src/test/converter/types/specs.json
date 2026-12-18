@@ -90,7 +90,7 @@
                             "type": "reference",
                             "target": 12,
                             "name": "T",
-                            "package": "typedoc",
+                            "package": "@isaacs/typedoc",
                             "refersToTypeParameter": true
                         },
                         "extendsType": {
@@ -119,12 +119,12 @@
                         "trueType": {
                             "type": "reference",
                             "target": {
-                                "packageName": "typedoc",
+                                "packageName": "@isaacs/typedoc",
                                 "packagePath": "src/test/converter/types/general.ts",
                                 "qualifiedName": "S"
                             },
                             "name": "S",
-                            "package": "typedoc",
+                            "package": "@isaacs/typedoc",
                             "refersToTypeParameter": true
                         },
                         "falseType": {
@@ -356,7 +356,7 @@
                                         "type": "reference",
                                         "target": 28,
                                         "name": "A",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -735,7 +735,7 @@
             "flags": {},
             "children": [
                 {
-                    "id": 48,
+                    "id": 44,
                     "name": "DoubleKey",
                     "variant": "declaration",
                     "kind": 2097152,
@@ -750,7 +750,7 @@
                     ],
                     "typeParameters": [
                         {
-                            "id": 49,
+                            "id": 45,
                             "name": "T",
                             "variant": "typeParam",
                             "kind": 131072,
@@ -768,9 +768,9 @@
                                     "operator": "keyof",
                                     "target": {
                                         "type": "reference",
-                                        "target": 49,
+                                        "target": 45,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 },
@@ -785,19 +785,19 @@
                             "indexType": {
                                 "type": "reference",
                                 "target": {
-                                    "packageName": "typedoc",
+                                    "packageName": "@isaacs/typedoc",
                                     "packagePath": "src/test/converter/types/mapped.ts",
                                     "qualifiedName": "K"
                                 },
                                 "name": "K",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             },
                             "objectType": {
                                 "type": "reference",
-                                "target": 49,
+                                "target": 45,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         },
@@ -809,12 +809,12 @@
                                     {
                                         "type": "reference",
                                         "target": {
-                                            "packageName": "typedoc",
+                                            "packageName": "@isaacs/typedoc",
                                             "packagePath": "src/test/converter/types/mapped.ts",
                                             "qualifiedName": "K"
                                         },
                                         "name": "K",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     },
                                     ""
@@ -823,12 +823,12 @@
                                     {
                                         "type": "reference",
                                         "target": {
-                                            "packageName": "typedoc",
+                                            "packageName": "@isaacs/typedoc",
                                             "packagePath": "src/test/converter/types/mapped.ts",
                                             "qualifiedName": "K"
                                         },
                                         "name": "K",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     },
                                     ""
@@ -838,7 +838,7 @@
                     }
                 },
                 {
-                    "id": 46,
+                    "id": 42,
                     "name": "Mappy",
                     "variant": "declaration",
                     "kind": 2097152,
@@ -853,7 +853,7 @@
                     ],
                     "typeParameters": [
                         {
-                            "id": 47,
+                            "id": 43,
                             "name": "T",
                             "variant": "typeParam",
                             "kind": 131072,
@@ -868,9 +868,9 @@
                             "operator": "keyof",
                             "target": {
                                 "type": "reference",
-                                "target": 47,
+                                "target": 43,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         },
@@ -879,26 +879,26 @@
                             "indexType": {
                                 "type": "reference",
                                 "target": {
-                                    "packageName": "typedoc",
+                                    "packageName": "@isaacs/typedoc",
                                     "packagePath": "src/test/converter/types/mapped.ts",
                                     "qualifiedName": "K"
                                 },
                                 "name": "K",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             },
                             "objectType": {
                                 "type": "reference",
-                                "target": 47,
+                                "target": 43,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
                     }
                 },
                 {
-                    "id": 42,
+                    "id": 46,
                     "name": "doubleKey",
                     "variant": "declaration",
                     "kind": 64,
@@ -913,7 +913,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 43,
+                            "id": 47,
                             "name": "doubleKey",
                             "variant": "signature",
                             "kind": 4096,
@@ -928,7 +928,7 @@
                             ],
                             "typeParameters": [
                                 {
-                                    "id": 44,
+                                    "id": 48,
                                     "name": "T",
                                     "variant": "typeParam",
                                     "kind": 131072,
@@ -937,16 +937,16 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 45,
+                                    "id": 49,
                                     "name": "arg",
                                     "variant": "param",
                                     "kind": 32768,
                                     "flags": {},
                                     "type": {
                                         "type": "reference",
-                                        "target": 44,
+                                        "target": 48,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 }
@@ -963,19 +963,19 @@
                                     "indexType": {
                                         "type": "reference",
                                         "target": {
-                                            "packageName": "typedoc",
+                                            "packageName": "@isaacs/typedoc",
                                             "packagePath": "src/test/converter/types/mapped.ts",
                                             "qualifiedName": "K"
                                         },
                                         "name": "K",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     },
                                     "objectType": {
                                         "type": "reference",
-                                        "target": 44,
+                                        "target": 48,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 },
@@ -987,12 +987,12 @@
                                             {
                                                 "type": "reference",
                                                 "target": {
-                                                    "packageName": "typedoc",
+                                                    "packageName": "@isaacs/typedoc",
                                                     "packagePath": "src/test/converter/types/mapped.ts",
                                                     "qualifiedName": "K"
                                                 },
                                                 "name": "K",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "refersToTypeParameter": true
                                             },
                                             ""
@@ -1001,12 +1001,12 @@
                                             {
                                                 "type": "reference",
                                                 "target": {
-                                                    "packageName": "typedoc",
+                                                    "packageName": "@isaacs/typedoc",
                                                     "packagePath": "src/test/converter/types/mapped.ts",
                                                     "qualifiedName": "K"
                                                 },
                                                 "name": "K",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "refersToTypeParameter": true
                                             },
                                             ""
@@ -1066,7 +1066,7 @@
                                         "type": "reference",
                                         "target": 40,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 }
@@ -1106,14 +1106,14 @@
                 {
                     "title": "Type Aliases",
                     "children": [
-                        48,
-                        46
+                        44,
+                        42
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        42,
+                        46,
                         38
                     ]
                 }
@@ -1242,7 +1242,7 @@
                             "type": "reference",
                             "target": 55,
                             "name": "x",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     }
                 },
@@ -1856,7 +1856,7 @@
                             "type": "reference",
                             "target": 72,
                             "name": "C",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     }
                 },
@@ -2094,13 +2094,13 @@
                                                         "type": "reference",
                                                         "target": 78,
                                                         "name": "FirstType",
-                                                        "package": "typedoc"
+                                                        "package": "@isaacs/typedoc"
                                                     },
                                                     {
                                                         "type": "reference",
                                                         "target": 80,
                                                         "name": "SecondType",
-                                                        "package": "typedoc"
+                                                        "package": "@isaacs/typedoc"
                                                     }
                                                 ]
                                             }
@@ -2138,13 +2138,13 @@
                                         "type": "reference",
                                         "target": 78,
                                         "name": "FirstType",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     {
                                         "type": "reference",
                                         "target": 82,
                                         "name": "ThirdType",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 ]
                             }
@@ -2178,13 +2178,13 @@
                                         "type": "reference",
                                         "target": 78,
                                         "name": "FirstType",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     {
                                         "type": "reference",
                                         "target": 80,
                                         "name": "SecondType",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 ]
                             }
@@ -2245,380 +2245,380 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "BigIntLiteral"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "BigIntLiteralType"
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "NegativeBigIntLiteral"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "NegativeBigIntLiteralType"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "NumArray"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "numArray"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "BigIntAlias"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "NegativeOne"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "negativeOne"
         },
         "11": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "FirstIfString"
         },
         "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/general.ts",
             "qualifiedName": "T"
         },
         "13": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": ""
         },
         "14": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "SymbolIndex"
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "SymbolIndex.__index"
         },
         "17": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "PartialIndex"
         },
         "18": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "PartialIndex.__index"
         },
         "20": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "UnionIndex"
         },
         "21": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "UnionIndex.__index"
         },
         "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "UnionIndex.__index"
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "ReadonlyIndex"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "ReadonlyIndex.__index"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "A"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "A.__computed"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "A.__computed"
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "A.__computed"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/index-signature.ts",
             "qualifiedName": "A.__computed"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": ""
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "mapped"
         },
         "39": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "mapped"
         },
         "40": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "T"
         },
         "41": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "arg"
         },
         "42": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/types/mapped.ts",
-            "qualifiedName": "doubleKey"
-        },
-        "43": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/types/mapped.ts",
-            "qualifiedName": "doubleKey"
-        },
-        "44": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/types/mapped.ts",
-            "qualifiedName": "T"
-        },
-        "45": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/types/mapped.ts",
-            "qualifiedName": "arg"
-        },
-        "46": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "Mappy"
         },
-        "47": {
-            "packageName": "typedoc",
+        "43": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "T"
         },
-        "48": {
-            "packageName": "typedoc",
+        "44": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "DoubleKey"
         },
-        "49": {
-            "packageName": "typedoc",
+        "45": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/mapped.ts",
             "qualifiedName": "T"
         },
+        "46": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/types/mapped.ts",
+            "qualifiedName": "doubleKey"
+        },
+        "47": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/types/mapped.ts",
+            "qualifiedName": "doubleKey"
+        },
+        "48": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/types/mapped.ts",
+            "qualifiedName": "T"
+        },
+        "49": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/types/mapped.ts",
+            "qualifiedName": "arg"
+        },
         "50": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/parens.ts",
             "qualifiedName": ""
         },
         "51": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/parens.ts",
             "qualifiedName": "ZZ"
         },
         "52": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/parens.ts",
             "qualifiedName": "__type"
         },
         "53": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/parens.ts",
             "qualifiedName": "__type.a"
         },
         "54": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/query.ts",
             "qualifiedName": ""
         },
         "55": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/query.ts",
             "qualifiedName": "x"
         },
         "56": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/query.ts",
             "qualifiedName": "TypeOfX"
         },
         "57": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": ""
         },
         "58": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "NamedTuple"
         },
         "59": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "namedTuple"
         },
         "60": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "WithRestType"
         },
         "61": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "withRestType"
         },
         "62": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "WithRestTypeNames"
         },
         "63": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "withRestTypeNames"
         },
         "64": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "WithOptionalElements"
         },
         "65": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "withOptionalElements"
         },
         "66": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "LeadingRest"
         },
         "67": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "leadingRest"
         },
         "68": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/tuple.ts",
             "qualifiedName": "Empty"
         },
         "69": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": ""
         },
         "70": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "a"
         },
         "71": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "B"
         },
         "72": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "C"
         },
         "74": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "__type.prop1"
         },
         "75": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "__type.prop2"
         },
         "76": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/type-operator.ts",
             "qualifiedName": "D"
         },
         "77": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": ""
         },
         "78": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "FirstType"
         },
         "79": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "FirstType.firstProperty"
         },
         "80": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "SecondType"
         },
         "81": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "SecondType.secondProperty"
         },
         "82": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "ThirdType"
         },
         "83": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "ThirdType.thirdUnionProperty"
         },
         "84": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "ThirdType.thirdIntersectionProperty"
         },
         "85": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/types/union-or-intersection.ts",
             "qualifiedName": "ThirdType.thirdComplexProperty"
         }

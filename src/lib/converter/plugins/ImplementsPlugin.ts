@@ -13,7 +13,7 @@ import {
 } from "#models";
 import { findPackageForPath, getHumanName } from "#node-utils";
 import { filterMap, type TranslatedString, zip } from "#utils";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import { ApplicationEvents } from "../../application-events.js";
 import { ConverterComponent } from "../components.js";
 import type { Context } from "../context.js";
@@ -359,8 +359,7 @@ export class ImplementsPlugin extends ConverterComponent {
             return;
         }
 
-        const declaration = symbol
-            .getDeclarations()
+        const declaration = ts.getDeclarations(symbol)
             ?.find(
                 (n): n is ts.ClassDeclaration | ts.InterfaceDeclaration =>
                     ts.isClassDeclaration(n) || ts.isInterfaceDeclaration(n),
@@ -429,13 +428,12 @@ export class ImplementsPlugin extends ConverterComponent {
 
             for (const expr of clause.types) {
                 const parentType = context.checker.getTypeAtLocation(
-                    reflection.flags.isStatic ? expr.expression : expr,
+                    reflection.flags.isStatic && ts.isExpressionWithTypeArguments(expr) ? expr.expression : expr,
                 );
 
                 const parentProperty = findProperty(reflection, parentType);
                 if (parentProperty) {
-                    const isInherit = property
-                        .getDeclarations()
+                    const isInherit = ts.getDeclarations(property)
                         ?.some((d) => d.parent !== info.declaration) ??
                         true;
 
@@ -566,13 +564,17 @@ export class ImplementsPlugin extends ConverterComponent {
     }
 }
 
-function getConstructorPackagePath(context: Context, clause: ts.ExpressionWithTypeArguments): string | undefined {
-    const symbol = context.getSymbolAtLocation(clause.expression);
+function getHeritageName(node: ts.HeritageClauseElement): ts.Node {
+    return ts.isExpressionWithTypeArguments(node) ? node.expression : node.typeName;
+}
+
+function getConstructorPackagePath(context: Context, clause: ts.HeritageClauseElement): string | undefined {
+    const symbol = context.getSymbolAtLocation(getHeritageName(clause));
     if (!symbol) return undefined;
 
     const resolvedSymbol = context.resolveAliasedSymbol(symbol);
 
-    const symbolPath = resolvedSymbol?.declarations?.[0]?.getSourceFile().fileName;
+    const symbolPath = ts.getDeclarations(resolvedSymbol)?.[0]?.getSourceFile().fileName;
     if (!symbolPath) return undefined;
 
     return findPackageForPath(symbolPath)?.[0];
@@ -619,11 +621,11 @@ function createLink(
     context: Context,
     reflection: DeclarationReflection,
     clause: ts.HeritageClause,
-    expr: ts.ExpressionWithTypeArguments,
+    expr: ts.HeritageClauseElement,
     symbol: ts.Symbol,
     isInherit: boolean,
 ) {
-    const name = `${expr.expression.getText()}.${getHumanName(symbol.name)}`;
+    const name = `${getHeritageName(expr).getText()}.${getHumanName(symbol.name)}`;
 
     // We should always have rootSymbols, but check just in case. We use the first
     // symbol here as TypeDoc's models don't have multiple symbols for the parent

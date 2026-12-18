@@ -1,4 +1,4 @@
-import ts from "typescript";
+import * as ts from "./ts.js";
 
 export function getQualifiedName(symbol: ts.Symbol, defaultName: string) {
     // Two implementation options for this one:
@@ -8,9 +8,9 @@ export function getQualifiedName(symbol: ts.Symbol, defaultName: string) {
     // The symbol.parent method is easier to check for now.
     let sym: ts.Symbol | undefined = symbol;
     const parts: string[] = [];
-    while (sym && !sym.declarations?.some(ts.isSourceFile)) {
+    while (sym && !sym.declarations.some((d) => d.kind === ts.SyntaxKind.SourceFile)) {
         parts.unshift(getHumanName(sym.name));
-        sym = sym.parent;
+        sym = sym.getParent();
     }
 
     return parts.join(".") || defaultName;

@@ -43,7 +43,7 @@
                     "type": "reference",
                     "target": 9,
                     "name": "T",
-                    "package": "typedoc",
+                    "package": "@isaacs/typedoc",
                     "refersToTypeParameter": true
                 },
                 "extendsType": {
@@ -86,12 +86,12 @@
             "type": {
                 "type": "reference",
                 "target": {
-                    "packageName": "typedoc",
+                    "packageName": "@isaacs/typedoc",
                     "packagePath": "src/test/converter/class/class.ts",
                     "qualifiedName": "TestClass"
                 },
                 "name": "TestClass",
-                "package": "typedoc"
+                "package": "@isaacs/typedoc"
             }
         },
         {
@@ -131,7 +131,7 @@
                     "type": "reference",
                     "target": 11,
                     "name": "T",
-                    "package": "typedoc",
+                    "package": "@isaacs/typedoc",
                     "refersToTypeParameter": true
                 },
                 "extendsType": {
@@ -153,19 +153,19 @@
                 "trueType": {
                     "type": "reference",
                     "target": {
-                        "packageName": "typedoc",
+                        "packageName": "@isaacs/typedoc",
                         "packagePath": "src/test/converter/alias/alias.ts",
                         "qualifiedName": "U"
                     },
                     "name": "U",
-                    "package": "typedoc",
+                    "package": "@isaacs/typedoc",
                     "refersToTypeParameter": true
                 },
                 "falseType": {
                     "type": "reference",
                     "target": 11,
                     "name": "T",
-                    "package": "typedoc",
+                    "package": "@isaacs/typedoc",
                     "refersToTypeParameter": true
                 }
             }
@@ -227,7 +227,7 @@
                                         "type": "reference",
                                         "target": 6,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 },
@@ -241,7 +241,7 @@
                                         "type": "reference",
                                         "target": 6,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 }
@@ -304,70 +304,70 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "0": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": ""
         },
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "TCompareFunction"
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "__type"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "__type"
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "a"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "b"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "T"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "TId"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "IsString"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "T"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "PromiseType"
         },
         "11": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "T"
         },
         "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/alias/alias.ts",
             "qualifiedName": "MergedCrossReference"
         }

@@ -1,6 +1,6 @@
 import { execSync } from "child_process";
 import { readdirSync, readFileSync, writeFileSync } from "fs";
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 function findDescendants(node, match) {
     const visitor = (node) => {
@@ -13,12 +13,10 @@ function findDescendants(node, match) {
 }
 
 function loadTags() {
-    const sourceFile = ts.createSourceFile(
+    const sourceFile = ts.getApi().createSourceFile(
         "tsdoc-defaults.ts",
         readFileSync("src/lib/utils/options/tsdoc-defaults.ts", "utf-8"),
-        ts.ScriptTarget.ES2022,
-        true,
-    );
+    ).sourceFile;
     const decls = {};
     for (const statement of sourceFile.statements) {
         if (ts.isVariableStatement(statement)) {
@@ -46,12 +44,9 @@ function loadTags() {
 }
 
 function loadEnLocale() {
-    const sourceFile = ts.createSourceFile(
-        "en.ts",
-        readFileSync("src/lib/internationalization/locales/en.ts", "utf-8"),
-        ts.ScriptTarget.ES2022,
-        true,
-    );
+    const sourceFile =
+        ts.getApi().createSourceFile("en.ts", readFileSync("src/lib/internationalization/locales/en.ts", "utf-8"))
+            .sourceFile;
     let indent;
     /** @type {ts.ObjectLiteralExpression | undefined} */
     const langObjectLiteral = findDescendants(sourceFile, ts.isObjectLiteralExpression);
@@ -115,12 +110,7 @@ function loadEnLocale() {
 
 function organizeLocale(langId) {
     const langSourcePath = `src/lib/internationalization/locales/${langId}.ts`;
-    const sourceFile = ts.createSourceFile(
-        `${langId}.ts`,
-        readFileSync(langSourcePath, "utf-8"),
-        ts.ScriptTarget.ES2022,
-        true,
-    );
+    const sourceFile = ts.getApi().createSourceFile(`${langId}.ts`, readFileSync(langSourcePath, "utf-8")).sourceFile;
     const sourceFileContent = sourceFile.getFullText();
     /** @type {ts.ObjectLiteralExpression | undefined} */
     const langObjectLiteral = findDescendants(sourceFile, ts.isObjectLiteralExpression);

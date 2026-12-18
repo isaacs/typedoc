@@ -1,4 +1,4 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 import {
     type CommentDisplayPart,
     type InlineTagDisplayPart,

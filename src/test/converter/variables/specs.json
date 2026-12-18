@@ -58,13 +58,13 @@
                                                 "type": "reference",
                                                 "target": 3,
                                                 "name": "T",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "qualifiedName": "Array.T",
                                                 "refersToTypeParameter": true
                                             }
                                         ],
                                         "name": "Array",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -135,7 +135,7 @@
                                         "type": "reference",
                                         "target": 9,
                                         "name": "Foo",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -190,7 +190,7 @@
                                         "type": "reference",
                                         "target": 12,
                                         "name": "FooList",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "inheritedFrom": {
                                         "type": "reference",
@@ -231,11 +231,11 @@
                                     "type": "reference",
                                     "target": 9,
                                     "name": "Foo",
-                                    "package": "typedoc"
+                                    "package": "@isaacs/typedoc"
                                 }
                             ],
                             "name": "Array",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 },
@@ -287,7 +287,7 @@
                                                             }
                                                         ],
                                                         "name": "Array",
-                                                        "package": "typedoc"
+                                                        "package": "@isaacs/typedoc"
                                                     }
                                                 },
                                                 {
@@ -344,7 +344,7 @@
                             }
                         ],
                         "name": "Array",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     },
                     "defaultValue": "{}"
                 }
@@ -383,7 +383,7 @@
             "flags": {},
             "children": [
                 {
-                    "id": 26,
+                    "id": 19,
                     "name": "destructArrayA",
                     "variant": "declaration",
                     "kind": 32,
@@ -402,7 +402,7 @@
                     }
                 },
                 {
-                    "id": 27,
+                    "id": 20,
                     "name": "destructArrayB",
                     "variant": "declaration",
                     "kind": 32,
@@ -421,7 +421,7 @@
                     }
                 },
                 {
-                    "id": 28,
+                    "id": 21,
                     "name": "destructArrayC",
                     "variant": "declaration",
                     "kind": 32,
@@ -450,7 +450,7 @@
                     "defaultValue": "10"
                 },
                 {
-                    "id": 32,
+                    "id": 25,
                     "name": "destructArrayWithIgnoresA",
                     "variant": "declaration",
                     "kind": 32,
@@ -469,7 +469,7 @@
                     }
                 },
                 {
-                    "id": 33,
+                    "id": 26,
                     "name": "destructArrayWithIgnoresRest",
                     "variant": "declaration",
                     "kind": 32,
@@ -497,7 +497,7 @@
                     }
                 },
                 {
-                    "id": 31,
+                    "id": 24,
                     "name": "destructArrayWithRest",
                     "variant": "declaration",
                     "kind": 32,
@@ -525,7 +525,7 @@
                     }
                 },
                 {
-                    "id": 29,
+                    "id": 22,
                     "name": "destructArrayWithRestA",
                     "variant": "declaration",
                     "kind": 32,
@@ -544,7 +544,7 @@
                     }
                 },
                 {
-                    "id": 30,
+                    "id": 23,
                     "name": "destructArrayWithRestB",
                     "variant": "declaration",
                     "kind": 32,
@@ -563,7 +563,7 @@
                     }
                 },
                 {
-                    "id": 23,
+                    "id": 16,
                     "name": "destructObjectA",
                     "variant": "declaration",
                     "kind": 32,
@@ -582,7 +582,7 @@
                     }
                 },
                 {
-                    "id": 24,
+                    "id": 17,
                     "name": "destructObjectB",
                     "variant": "declaration",
                     "kind": 32,
@@ -601,7 +601,7 @@
                     }
                 },
                 {
-                    "id": 25,
+                    "id": 18,
                     "name": "destructObjectC",
                     "variant": "declaration",
                     "kind": 32,
@@ -620,7 +620,7 @@
                     }
                 },
                 {
-                    "id": 16,
+                    "id": 27,
                     "name": "drawText",
                     "variant": "declaration",
                     "kind": 64,
@@ -635,7 +635,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 17,
+                            "id": 28,
                             "name": "drawText",
                             "variant": "signature",
                             "kind": 4096,
@@ -658,7 +658,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 18,
+                                    "id": 29,
                                     "name": "__namedParameters",
                                     "variant": "param",
                                     "kind": 32768,
@@ -666,14 +666,14 @@
                                     "type": {
                                         "type": "reflection",
                                         "declaration": {
-                                            "id": 19,
+                                            "id": 30,
                                             "name": "__type",
                                             "variant": "declaration",
                                             "kind": 65536,
                                             "flags": {},
                                             "children": [
                                                 {
-                                                    "id": 22,
+                                                    "id": 31,
                                                     "name": "bold",
                                                     "variant": "declaration",
                                                     "kind": 1024,
@@ -687,7 +687,7 @@
                                                     "defaultValue": "false"
                                                 },
                                                 {
-                                                    "id": 21,
+                                                    "id": 32,
                                                     "name": "location",
                                                     "variant": "declaration",
                                                     "kind": 1024,
@@ -710,7 +710,7 @@
                                                     "defaultValue": "..."
                                                 },
                                                 {
-                                                    "id": 20,
+                                                    "id": 33,
                                                     "name": "text",
                                                     "variant": "declaration",
                                                     "kind": 1024,
@@ -728,9 +728,9 @@
                                                 {
                                                     "title": "Properties",
                                                     "children": [
-                                                        22,
-                                                        21,
-                                                        20
+                                                        31,
+                                                        32,
+                                                        33
                                                     ]
                                                 }
                                             ]
@@ -750,23 +750,23 @@
                 {
                     "title": "Variables",
                     "children": [
+                        19,
+                        20,
+                        21,
+                        25,
                         26,
-                        27,
-                        28,
-                        32,
-                        33,
-                        31,
-                        29,
-                        30,
-                        23,
                         24,
-                        25
+                        22,
+                        23,
+                        16,
+                        17,
+                        18
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        16
+                        27
                     ]
                 }
             ],
@@ -2056,500 +2056,500 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "Array"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "Array.T"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "Array.T"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "complex"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "custom"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "Foo"
         },
         "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/array.ts",
             "qualifiedName": "FooList"
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": ""
         },
         "16": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/variables/destructuring.ts",
-            "qualifiedName": "drawText"
-        },
-        "17": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/variables/destructuring.ts",
-            "qualifiedName": "drawText"
-        },
-        "18": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/variables/destructuring.ts",
-            "qualifiedName": "__0"
-        },
-        "20": {
-            "packageName": "typedoc",
-            "packagePath": "",
-            "qualifiedName": "text"
-        },
-        "21": {
-            "packageName": "typedoc",
-            "packagePath": "",
-            "qualifiedName": "location"
-        },
-        "22": {
-            "packageName": "typedoc",
-            "packagePath": "",
-            "qualifiedName": "bold"
-        },
-        "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructObjectA"
         },
-        "24": {
-            "packageName": "typedoc",
+        "17": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructObjectB"
         },
-        "25": {
-            "packageName": "typedoc",
+        "18": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructObjectC"
         },
-        "26": {
-            "packageName": "typedoc",
+        "19": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayA"
         },
-        "27": {
-            "packageName": "typedoc",
+        "20": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayB"
         },
-        "28": {
-            "packageName": "typedoc",
+        "21": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayC"
         },
-        "29": {
-            "packageName": "typedoc",
+        "22": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayWithRestA"
         },
-        "30": {
-            "packageName": "typedoc",
+        "23": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayWithRestB"
         },
-        "31": {
-            "packageName": "typedoc",
+        "24": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayWithRest"
         },
-        "32": {
-            "packageName": "typedoc",
+        "25": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayWithIgnoresA"
         },
-        "33": {
-            "packageName": "typedoc",
+        "26": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/destructuring.ts",
             "qualifiedName": "destructArrayWithIgnoresRest"
         },
+        "27": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/variables/destructuring.ts",
+            "qualifiedName": "drawText"
+        },
+        "28": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/variables/destructuring.ts",
+            "qualifiedName": "drawText"
+        },
+        "29": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/variables/destructuring.ts",
+            "qualifiedName": "__0"
+        },
+        "31": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "",
+            "qualifiedName": "bold"
+        },
+        "32": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "",
+            "qualifiedName": "location"
+        },
+        "33": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "",
+            "qualifiedName": "text"
+        },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": ""
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "typeLiteral"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueZ"
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueY"
         },
         "39": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "40": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "41": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueX"
         },
         "42": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "43": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueZ"
         },
         "44": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueY"
         },
         "45": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "46": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "47": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "z"
         },
         "48": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "49": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.a"
         },
         "50": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.b"
         },
         "51": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueA"
         },
         "52": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueA"
         },
         "53": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type.valueB"
         },
         "54": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "callbackReturn"
         },
         "55": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object"
         },
         "56": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.success"
         },
         "57": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "58": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "59": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "successCallback"
         },
         "60": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "61": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "62": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.error"
         },
         "63": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "64": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "65": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "errorCallback"
         },
         "66": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "67": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "68": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.finally"
         },
         "69": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "70": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "71": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "finallyCallback"
         },
         "72": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "73": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__type"
         },
         "74": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": ""
         },
         "75": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "myConst"
         },
         "76": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "myLet"
         },
         "77": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "myVar"
         },
         "78": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "x"
         },
         "79": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "y"
         },
         "80": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "z"
         },
         "81": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "satisfies"
         },
         "82": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "__object"
         },
         "83": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "__object.a"
         },
         "84": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/variable.ts",
             "qualifiedName": "__object.b"
         },
         "85": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "objectLiteral"
         },
         "86": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object"
         },
         "87": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueZ"
         },
         "88": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueY"
         },
         "89": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "90": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "91": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueX"
         },
         "92": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object"
         },
         "93": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueZ"
         },
         "94": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueY"
         },
         "95": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "96": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__function"
         },
         "97": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "z"
         },
         "98": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object"
         },
         "99": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.a"
         },
         "100": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.b"
         },
         "101": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueA"
         },
         "102": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueA"
         },
         "103": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.valueB"
         },
         "104": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.[toStringTag]"
         },
         "105": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.literal"
         },
         "106": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/variables/literal.ts",
             "qualifiedName": "__object.literal2"
         }

@@ -14,7 +14,7 @@
             "flags": {},
             "children": [
                 {
-                    "id": 12,
+                    "id": 2,
                     "name": "InterfaceSource",
                     "variant": "declaration",
                     "kind": 256,
@@ -29,7 +29,7 @@
                     },
                     "children": [
                         {
-                            "id": 14,
+                            "id": 4,
                             "name": "property",
                             "variant": "declaration",
                             "kind": 1024,
@@ -64,15 +64,15 @@
                             ],
                             "type": {
                                 "type": "reference",
-                                "target": 13,
+                                "target": 3,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "qualifiedName": "InterfaceSource.T",
                                 "refersToTypeParameter": true
                             }
                         },
                         {
-                            "id": 15,
+                            "id": 5,
                             "name": "someMethod",
                             "variant": "declaration",
                             "kind": 2048,
@@ -87,7 +87,7 @@
                             ],
                             "signatures": [
                                 {
-                                    "id": 16,
+                                    "id": 6,
                                     "name": "someMethod",
                                     "variant": "signature",
                                     "kind": 4096,
@@ -110,7 +110,7 @@
                                     ],
                                     "parameters": [
                                         {
-                                            "id": 17,
+                                            "id": 7,
                                             "name": "arg",
                                             "variant": "param",
                                             "kind": 32768,
@@ -123,9 +123,9 @@
                                     ],
                                     "type": {
                                         "type": "reference",
-                                        "target": 13,
+                                        "target": 3,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "qualifiedName": "InterfaceSource.T",
                                         "refersToTypeParameter": true
                                     }
@@ -137,13 +137,13 @@
                         {
                             "title": "Properties",
                             "children": [
-                                14
+                                4
                             ]
                         },
                         {
                             "title": "Methods",
                             "children": [
-                                15
+                                5
                             ]
                         }
                     ],
@@ -157,7 +157,7 @@
                     ],
                     "typeParameters": [
                         {
-                            "id": 13,
+                            "id": 3,
                             "name": "T",
                             "variant": "typeParam",
                             "kind": 131072,
@@ -174,7 +174,7 @@
                     ]
                 },
                 {
-                    "id": 18,
+                    "id": 8,
                     "name": "InterfaceTarget",
                     "variant": "declaration",
                     "kind": 256,
@@ -189,7 +189,7 @@
                     },
                     "children": [
                         {
-                            "id": 20,
+                            "id": 10,
                             "name": "property",
                             "variant": "declaration",
                             "kind": 1024,
@@ -212,15 +212,15 @@
                             ],
                             "type": {
                                 "type": "reference",
-                                "target": 19,
+                                "target": 9,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "qualifiedName": "InterfaceTarget.T",
                                 "refersToTypeParameter": true
                             }
                         },
                         {
-                            "id": 21,
+                            "id": 11,
                             "name": "someMethod",
                             "variant": "declaration",
                             "kind": 2048,
@@ -235,7 +235,7 @@
                             ],
                             "signatures": [
                                 {
-                                    "id": 22,
+                                    "id": 12,
                                     "name": "someMethod",
                                     "variant": "signature",
                                     "kind": 4096,
@@ -258,7 +258,7 @@
                                     ],
                                     "parameters": [
                                         {
-                                            "id": 23,
+                                            "id": 13,
                                             "name": "arg",
                                             "variant": "param",
                                             "kind": 32768,
@@ -271,9 +271,9 @@
                                     ],
                                     "type": {
                                         "type": "reference",
-                                        "target": 19,
+                                        "target": 9,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "qualifiedName": "InterfaceTarget.T",
                                         "refersToTypeParameter": true
                                     }
@@ -285,13 +285,13 @@
                         {
                             "title": "Properties",
                             "children": [
-                                20
+                                10
                             ]
                         },
                         {
                             "title": "Methods",
                             "children": [
-                                21
+                                11
                             ]
                         }
                     ],
@@ -305,7 +305,7 @@
                     ],
                     "typeParameters": [
                         {
-                            "id": 19,
+                            "id": 9,
                             "name": "T",
                             "variant": "typeParam",
                             "kind": 131072,
@@ -322,7 +322,7 @@
                     ]
                 },
                 {
-                    "id": 2,
+                    "id": 14,
                     "name": "functionSource",
                     "variant": "declaration",
                     "kind": 64,
@@ -337,7 +337,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 3,
+                            "id": 15,
                             "name": "functionSource",
                             "variant": "signature",
                             "kind": 4096,
@@ -389,7 +389,7 @@
                             ],
                             "typeParameters": [
                                 {
-                                    "id": 4,
+                                    "id": 16,
                                     "name": "T",
                                     "variant": "typeParam",
                                     "kind": 131072,
@@ -406,7 +406,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 5,
+                                    "id": 17,
                                     "name": "arg1",
                                     "variant": "param",
                                     "kind": 32768,
@@ -421,14 +421,14 @@
                                     },
                                     "type": {
                                         "type": "reference",
-                                        "target": 4,
+                                        "target": 16,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 },
                                 {
-                                    "id": 6,
+                                    "id": 18,
                                     "name": "arg2",
                                     "variant": "param",
                                     "kind": 32768,
@@ -443,9 +443,9 @@
                                     },
                                     "type": {
                                         "type": "reference",
-                                        "target": 4,
+                                        "target": 16,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 }
@@ -458,7 +458,7 @@
                     ]
                 },
                 {
-                    "id": 7,
+                    "id": 19,
                     "name": "functionTargetLocal",
                     "variant": "declaration",
                     "kind": 64,
@@ -473,7 +473,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 8,
+                            "id": 20,
                             "name": "functionTargetLocal",
                             "variant": "signature",
                             "kind": 4096,
@@ -525,7 +525,7 @@
                             ],
                             "typeParameters": [
                                 {
-                                    "id": 9,
+                                    "id": 21,
                                     "name": "T",
                                     "variant": "typeParam",
                                     "kind": 131072,
@@ -542,7 +542,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 10,
+                                    "id": 22,
                                     "name": "arg1",
                                     "variant": "param",
                                     "kind": 32768,
@@ -557,14 +557,14 @@
                                     },
                                     "type": {
                                         "type": "reference",
-                                        "target": 9,
+                                        "target": 21,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 },
                                 {
-                                    "id": 11,
+                                    "id": 23,
                                     "name": "arg2",
                                     "variant": "param",
                                     "kind": 32768,
@@ -579,9 +579,9 @@
                                     },
                                     "type": {
                                         "type": "reference",
-                                        "target": 9,
+                                        "target": 21,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "refersToTypeParameter": true
                                     }
                                 }
@@ -598,15 +598,15 @@
                 {
                     "title": "Interfaces",
                     "children": [
-                        12,
-                        18
+                        2,
+                        8
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        2,
-                        7
+                        14,
+                        19
                     ]
                 }
             ],
@@ -666,13 +666,13 @@
                                         "type": "reference",
                                         "target": 32,
                                         "name": "MySubClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "inheritedFrom": {
                                         "type": "reference",
                                         "target": -1,
                                         "name": "My.constructor",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ],
@@ -680,7 +680,7 @@
                                 "type": "reference",
                                 "target": -1,
                                 "name": "My.constructor",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         },
                         {
@@ -765,7 +765,7 @@
                             "type": "reference",
                             "target": 30,
                             "name": "My",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 },
@@ -866,7 +866,7 @@
                                         "type": "reference",
                                         "target": 30,
                                         "name": "My",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -938,7 +938,7 @@
                         "type": "reference",
                         "target": 25,
                         "name": "MyCtor",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 }
             ],
@@ -982,185 +982,185 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "functionSource"
-        },
-        "3": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "functionSource"
-        },
-        "4": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "T"
-        },
-        "5": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "arg1"
-        },
-        "6": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "arg2"
-        },
-        "7": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "functionTargetLocal"
-        },
-        "8": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "functionTargetLocal"
-        },
-        "9": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "T"
-        },
-        "10": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "arg1"
-        },
-        "11": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
-            "qualifiedName": "arg2"
-        },
-        "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceSource"
         },
-        "13": {
-            "packageName": "typedoc",
+        "3": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceSource.T"
         },
-        "14": {
-            "packageName": "typedoc",
+        "4": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceSource.property"
         },
-        "15": {
-            "packageName": "typedoc",
+        "5": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceSource.someMethod"
         },
-        "16": {
-            "packageName": "typedoc",
+        "6": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceSource.someMethod"
         },
-        "17": {
-            "packageName": "typedoc",
+        "7": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "arg"
         },
-        "18": {
-            "packageName": "typedoc",
+        "8": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceTarget"
         },
-        "19": {
-            "packageName": "typedoc",
+        "9": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceTarget.T"
         },
-        "20": {
-            "packageName": "typedoc",
+        "10": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceTarget.property"
         },
-        "21": {
-            "packageName": "typedoc",
+        "11": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceTarget.someMethod"
         },
-        "22": {
-            "packageName": "typedoc",
+        "12": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "InterfaceTarget.someMethod"
         },
-        "23": {
-            "packageName": "typedoc",
+        "13": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
             "qualifiedName": "arg"
         },
+        "14": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "functionSource"
+        },
+        "15": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "functionSource"
+        },
+        "16": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "T"
+        },
+        "17": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "arg1"
+        },
+        "18": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "arg2"
+        },
+        "19": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "functionTargetLocal"
+        },
+        "20": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "functionTargetLocal"
+        },
+        "21": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "T"
+        },
+        "22": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "arg1"
+        },
+        "23": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/inheritance/inherit-doc.ts",
+            "qualifiedName": "arg2"
+        },
         "24": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": ""
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor.staticProp"
         },
         "27": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor"
         },
         "29": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "My"
         },
         "30": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "My"
         },
         "31": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "My.instanceProp"
         },
         "32": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MySubClass"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor.staticProp"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MyCtor.__new"
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "MySubClass"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inheritance/mergable-class.ts",
             "qualifiedName": "My.instanceProp"
         }

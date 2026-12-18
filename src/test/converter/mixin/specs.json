@@ -38,7 +38,7 @@
                                 "type": "reference",
                                 "target": 13,
                                 "name": "Base",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ]
@@ -161,7 +161,7 @@
                                 "type": "reference",
                                 "target": 64,
                                 "name": "SomeClassWithMixin",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "inheritedFrom": {
                                 "type": "reference",
@@ -409,7 +409,7 @@
                                             "type": "reference",
                                             "target": 27,
                                             "name": "Mixin1Type",
-                                            "package": "typedoc"
+                                            "package": "@isaacs/typedoc"
                                         }
                                     }
                                 }
@@ -420,14 +420,14 @@
                                     "type": "reference",
                                     "target": 27,
                                     "name": "Mixin1Type",
-                                    "package": "typedoc"
+                                    "package": "@isaacs/typedoc"
                                 }
                             },
                             "inheritedFrom": {
                                 "type": "reference",
                                 "target": -1,
                                 "name": "Mixin2(Mixin1Func(Base)).method1",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -435,7 +435,7 @@
                         "type": "reference",
                         "target": -1,
                         "name": "Mixin2(Mixin1Func(Base)).method1",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 },
                 {
@@ -482,7 +482,7 @@
                                         "type": "reference",
                                         "target": 43,
                                         "name": "Mixin2Type",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ],
@@ -490,13 +490,13 @@
                                 "type": "reference",
                                 "target": 43,
                                 "name": "Mixin2Type",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "inheritedFrom": {
                                 "type": "reference",
                                 "target": -1,
                                 "name": "Mixin2(Mixin1Func(Base)).method2",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -504,7 +504,7 @@
                         "type": "reference",
                         "target": -1,
                         "name": "Mixin2(Mixin1Func(Base)).method2",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 }
             ],
@@ -578,7 +578,7 @@
                                                                 }
                                                             ],
                                                             "name": "Mixin1Class",
-                                                            "package": "typedoc"
+                                                            "package": "@isaacs/typedoc"
                                                         }
                                                     }
                                                 ],
@@ -619,7 +619,7 @@
                                                             "type": "reference",
                                                             "target": 23,
                                                             "name": "Mixin1Class",
-                                                            "package": "typedoc"
+                                                            "package": "@isaacs/typedoc"
                                                         }
                                                     }
                                                 ]
@@ -631,7 +631,7 @@
                                                 "type": "reference",
                                                 "target": 13,
                                                 "name": "Base",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ]
@@ -642,7 +642,7 @@
                                 }
                             ],
                             "name": "Mixin2",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         },
                         {
                             "type": "reference",
@@ -654,7 +654,7 @@
                                         "type": "reference",
                                         "target": 13,
                                         "name": "Base",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 },
                                 {
@@ -663,7 +663,7 @@
                                 }
                             ],
                             "name": "Mixin1Class",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         },
                         {
                             "type": "reference",
@@ -675,7 +675,7 @@
                                 }
                             ],
                             "name": "Base",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 }
@@ -846,7 +846,7 @@
                                             "type": "reference",
                                             "target": 27,
                                             "name": "Mixin1Type",
-                                            "package": "typedoc"
+                                            "package": "@isaacs/typedoc"
                                         }
                                     }
                                 }
@@ -857,14 +857,14 @@
                                     "type": "reference",
                                     "target": 27,
                                     "name": "Mixin1Type",
-                                    "package": "typedoc"
+                                    "package": "@isaacs/typedoc"
                                 }
                             },
                             "inheritedFrom": {
                                 "type": "reference",
                                 "target": -1,
                                 "name": "Mixin.method1",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -872,7 +872,7 @@
                         "type": "reference",
                         "target": -1,
                         "name": "Mixin.method1",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 }
             ],
@@ -911,12 +911,12 @@
                                 "type": "reference",
                                 "target": 19,
                                 "name": "Mixin1Func",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
                     "name": "Mixin",
-                    "package": "typedoc"
+                    "package": "@isaacs/typedoc"
                 }
             ]
         },
@@ -1112,7 +1112,7 @@
                                             "type": "reference",
                                             "target": 27,
                                             "name": "Mixin1Type",
-                                            "package": "typedoc"
+                                            "package": "@isaacs/typedoc"
                                         }
                                     }
                                 }
@@ -1123,14 +1123,14 @@
                                     "type": "reference",
                                     "target": 27,
                                     "name": "Mixin1Type",
-                                    "package": "typedoc"
+                                    "package": "@isaacs/typedoc"
                                 }
                             },
                             "inheritedFrom": {
                                 "type": "reference",
                                 "target": -1,
                                 "name": "Mixin.method1",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -1138,7 +1138,7 @@
                         "type": "reference",
                         "target": -1,
                         "name": "Mixin.method1",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 },
                 {
@@ -1185,7 +1185,7 @@
                                         "type": "reference",
                                         "target": 43,
                                         "name": "Mixin2Type",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ],
@@ -1193,13 +1193,13 @@
                                 "type": "reference",
                                 "target": 43,
                                 "name": "Mixin2Type",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "inheritedFrom": {
                                 "type": "reference",
                                 "target": -1,
                                 "name": "Mixin.method2",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -1207,7 +1207,7 @@
                         "type": "reference",
                         "target": -1,
                         "name": "Mixin.method2",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 }
             ],
@@ -1248,12 +1248,12 @@
                                 "type": "reference",
                                 "target": 35,
                                 "name": "Mixin2",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
                     "name": "Mixin",
-                    "package": "typedoc"
+                    "package": "@isaacs/typedoc"
                 }
             ]
         },
@@ -1337,7 +1337,7 @@
                                 "type": "reference",
                                 "target": 10,
                                 "name": "A",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
@@ -1417,7 +1417,7 @@
                                 "type": "reference",
                                 "target": 5,
                                 "name": "A",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
@@ -1458,7 +1458,7 @@
                         "type": "reference",
                         "target": 1,
                         "name": "AnyFunction",
-                        "package": "typedoc"
+                        "package": "@isaacs/typedoc"
                     }
                 }
             ],
@@ -1482,7 +1482,7 @@
                                 "type": "reference",
                                 "target": 12,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         ],
@@ -1544,12 +1544,12 @@
                             "type": "reference",
                             "target": 55,
                             "name": "Mixin3",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     }
                 ],
                 "name": "Mixin",
-                "package": "typedoc"
+                "package": "@isaacs/typedoc"
             }
         },
         {
@@ -1604,11 +1604,11 @@
                                         "type": "reference",
                                         "target": 13,
                                         "name": "Base",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 ],
                                 "name": "AnyConstructor",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -1623,7 +1623,7 @@
                                 "type": "reference",
                                 "target": 21,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
@@ -1656,7 +1656,7 @@
                                                     }
                                                 ],
                                                 "name": "Mixin1Class",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ],
@@ -1697,7 +1697,7 @@
                                                 "type": "reference",
                                                 "target": 23,
                                                 "name": "Mixin1Class",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ]
@@ -1707,7 +1707,7 @@
                                 "type": "reference",
                                 "target": 21,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         ]
@@ -1770,19 +1770,19 @@
                                                 "type": "reference",
                                                 "target": 27,
                                                 "name": "Mixin1Type",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             },
                                             {
                                                 "type": "reference",
                                                 "target": 13,
                                                 "name": "Base",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         ]
                                     }
                                 ],
                                 "name": "AnyConstructor",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -1797,7 +1797,7 @@
                                 "type": "reference",
                                 "target": 37,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
@@ -1830,7 +1830,7 @@
                                                     }
                                                 ],
                                                 "name": "Mixin2",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ],
@@ -1871,7 +1871,7 @@
                                                 "type": "reference",
                                                 "target": 39,
                                                 "name": "Mixin2",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ]
@@ -1881,7 +1881,7 @@
                                 "type": "reference",
                                 "target": 37,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         ]
@@ -1949,7 +1949,7 @@
                                     }
                                 ],
                                 "name": "AnyConstructor",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ],
@@ -1964,7 +1964,7 @@
                                 "type": "reference",
                                 "target": 57,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         }
@@ -1997,7 +1997,7 @@
                                                     }
                                                 ],
                                                 "name": "Mixin3",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ],
@@ -2038,7 +2038,7 @@
                                                 "type": "reference",
                                                 "target": 59,
                                                 "name": "Mixin3",
-                                                "package": "typedoc"
+                                                "package": "@isaacs/typedoc"
                                             }
                                         }
                                     ]
@@ -2048,7 +2048,7 @@
                                 "type": "reference",
                                 "target": 57,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "refersToTypeParameter": true
                             }
                         ]
@@ -2090,410 +2090,410 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "0": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": ""
         },
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "AnyFunction"
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "__type"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "__type"
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "A"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "AnyConstructor"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "__type"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "__type"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "A"
         },
         "11": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin"
         },
         "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "T"
         },
         "13": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base"
         },
         "16": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseProperty"
         },
         "17": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "18": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "19": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Func"
         },
         "20": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Func"
         },
         "21": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "T"
         },
         "22": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "base"
         },
         "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class"
         },
         "24": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "",
             "qualifiedName": "Mixin1Class.prototype"
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "27": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Type"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.property1"
         },
         "29": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "30": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "31": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "arg"
         },
         "32": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseProperty"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "T"
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "base"
         },
         "39": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2"
         },
         "40": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "",
             "qualifiedName": "Mixin2.prototype"
         },
         "41": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2"
         },
         "42": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "43": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2Type"
         },
         "44": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.property2"
         },
         "45": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.method2"
         },
         "46": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.method2"
         },
         "47": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "arg"
         },
         "48": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.property1"
         },
         "49": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "50": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "51": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "arg"
         },
         "52": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseProperty"
         },
         "53": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "54": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "55": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin3"
         },
         "56": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin3"
         },
         "57": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "T"
         },
         "58": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "base"
         },
         "59": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin3"
         },
         "60": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "",
             "qualifiedName": "Mixin3.prototype"
         },
         "61": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin3"
         },
         "62": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "63": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin3"
         },
         "64": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "SomeClassWithMixin"
         },
         "65": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class"
         },
         "66": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "",
             "qualifiedName": "Mixin1Class.prototype"
         },
         "67": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class"
         },
         "68": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "input"
         },
         "71": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "SomeClassWithMixin.classWithMixinProperty"
         },
         "72": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "SomeClassWithMixin.classWithMixinMethod"
         },
         "73": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "SomeClassWithMixin.classWithMixinMethod"
         },
         "74": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.property2"
         },
         "75": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.method2"
         },
         "76": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin2.method2"
         },
         "77": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "arg"
         },
         "78": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.property1"
         },
         "79": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "80": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Mixin1Class.method1"
         },
         "81": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "arg"
         },
         "82": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseProperty"
         },
         "83": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         },
         "84": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/mixin/mixin.ts",
             "qualifiedName": "Base.baseMethod"
         }

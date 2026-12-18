@@ -1,4 +1,4 @@
-import ts from "typescript";
+import * as ts from "../ts.js";
 import { resolve } from "path";
 import { ParameterType } from "./declaration.js";
 import type { OutputSpecification } from "../index.js";
@@ -374,19 +374,25 @@ export class Options {
         const result = { ...options };
 
         if (overrides) {
-            const tsOptions = ts.convertCompilerOptionsFromJson(overrides, ".", "typedoc-overrides.json");
+            const tsOptions = ts.getApi().parseJsonConfigFileContent(
+                { compilerOptions: overrides, files: [] },
+                { configDirectory: "." },
+            );
+            // TS18002: The 'files' list in config file is empty.
+            const errors = tsOptions.errors.filter((error) => error.code !== 18002);
 
-            if (tsOptions.errors.length) {
-                for (const error of tsOptions.errors) {
+            if (errors.length) {
+                for (const error of errors) {
                     logger.error(
                         i18n.failed_to_apply_compilerOptions_overrides_0(
-                            ts.flattenDiagnosticMessageText(error.messageText, "\n"),
+                            ts.flattenDiagnosticMessage(error, "\n"),
                         ),
                     );
                 }
             } else {
+                const options = tsOptions.options as Record<string, unknown>;
                 for (const key in overrides) {
-                    result[key] = tsOptions.options[key];
+                    (result as Record<string, unknown>)[key] = options[key];
                 }
             }
         }

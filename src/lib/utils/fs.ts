@@ -319,7 +319,12 @@ export function findPackageForPath(sourcePath: string): readonly [packageName: s
         if (sourcePath[startIndex] === "@") {
             stopIndex = sourcePath.indexOf("/", stopIndex + 1);
         }
-        const packageName = sourcePath.substring(startIndex, stopIndex);
+        let packageName = sourcePath.substring(startIndex, stopIndex);
+        // TypeScript keeps its lib files in a package for each platform,
+        // for example @typescript/typescript-linux-x64.
+        if (/^@typescript\/typescript-[\w-]+$/.test(packageName)) {
+            packageName = "typescript";
+        }
         return [packageName, sourcePath.substring(0, stopIndex)];
     }
 

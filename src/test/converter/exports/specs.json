@@ -38,7 +38,7 @@
                                 "type": "reference",
                                 "target": 20,
                                 "name": "GH1453Helper",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         },
                         {
@@ -83,7 +83,7 @@
                                 "type": "reference",
                                 "target": 17,
                                 "name": "__module",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "defaultValue": "Mod"
                         },
@@ -107,7 +107,7 @@
                                 "type": "reference",
                                 "target": 18,
                                 "name": "a",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "defaultValue": "Mod.a"
                         },
@@ -131,7 +131,7 @@
                                 "type": "reference",
                                 "target": 17,
                                 "name": "__module",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "defaultValue": "Mod"
                         }
@@ -288,7 +288,7 @@
                     "target": 18
                 },
                 {
-                    "id": 46,
+                    "id": 42,
                     "name": "b",
                     "variant": "reference",
                     "kind": 4194304,
@@ -312,7 +312,7 @@
                     "target": 18
                 },
                 {
-                    "id": 42,
+                    "id": 44,
                     "name": "c",
                     "variant": "reference",
                     "kind": 4194304,
@@ -344,7 +344,7 @@
                     "target": 20
                 },
                 {
-                    "id": 43,
+                    "id": 45,
                     "name": "Mod",
                     "variant": "reference",
                     "kind": 4194304,
@@ -360,7 +360,7 @@
                     "target": 17
                 },
                 {
-                    "id": 45,
+                    "id": 47,
                     "name": "Mod2",
                     "variant": "reference",
                     "kind": 4194304,
@@ -384,7 +384,7 @@
                     "target": 17
                 },
                 {
-                    "id": 44,
+                    "id": 46,
                     "name": "ModDefault",
                     "variant": "reference",
                     "kind": 4194304,
@@ -400,7 +400,7 @@
                     "target": 40
                 },
                 {
-                    "id": 47,
+                    "id": 43,
                     "name": "ThisModule",
                     "variant": "reference",
                     "kind": 4194304,
@@ -434,13 +434,13 @@
                     "title": "References",
                     "children": [
                         34,
-                        46,
                         42,
-                        36,
-                        43,
-                        45,
                         44,
-                        47
+                        36,
+                        45,
+                        47,
+                        46,
+                        43
                     ]
                 }
             ],
@@ -593,7 +593,7 @@
             "flags": {},
             "children": [
                 {
-                    "id": 8,
+                    "id": 4,
                     "name": "x",
                     "variant": "declaration",
                     "kind": 32,
@@ -615,7 +615,7 @@
                     "defaultValue": "5"
                 },
                 {
-                    "id": 4,
+                    "id": 5,
                     "name": "add",
                     "variant": "declaration",
                     "kind": 64,
@@ -630,7 +630,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 5,
+                            "id": 6,
                             "name": "add",
                             "variant": "signature",
                             "kind": 4096,
@@ -645,7 +645,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 6,
+                                    "id": 7,
                                     "name": "x",
                                     "variant": "param",
                                     "kind": 32768,
@@ -656,7 +656,7 @@
                                     }
                                 },
                                 {
-                                    "id": 7,
+                                    "id": 8,
                                     "name": "y",
                                     "variant": "param",
                                     "kind": 32768,
@@ -679,13 +679,13 @@
                 {
                     "title": "Variables",
                     "children": [
-                        8
+                        4
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        4
+                        5
                     ]
                 }
             ],
@@ -980,230 +980,230 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-assignment.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-default.ts",
             "qualifiedName": ""
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-with-local.ts",
             "qualifiedName": ""
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-with-local.ts",
-            "qualifiedName": "add"
+            "qualifiedName": "x"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-with-local.ts",
             "qualifiedName": "add"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/exports/export-with-local.ts",
+            "qualifiedName": "add"
+        },
+        "7": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-with-local.ts",
             "qualifiedName": "x"
         },
-        "7": {
-            "packageName": "typedoc",
+        "8": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-with-local.ts",
             "qualifiedName": "y"
         },
-        "8": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/exports/export-with-local.ts",
-            "qualifiedName": "x"
-        },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": ""
         },
         "11": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453"
         },
         "12": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453.Module"
         },
         "13": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453.TypedModule"
         },
         "14": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453.Member"
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453.TypedMember"
         },
         "16": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "GH1453.Foo"
         },
         "17": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": ""
         },
         "18": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "a"
         },
         "20": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "GH1453Helper"
         },
         "21": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/no-doc-members.ts",
             "qualifiedName": ""
         },
         "22": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/no-doc-members.ts",
             "qualifiedName": "abc"
         },
         "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-assignment.ts",
             "qualifiedName": "add"
         },
         "24": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-assignment.ts",
             "qualifiedName": "add"
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-assignment.ts",
             "qualifiedName": "x"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-assignment.ts",
             "qualifiedName": "y"
         },
         "27": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "add"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "add"
         },
         "29": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "x"
         },
         "30": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "y"
         },
         "31": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "default"
         },
         "32": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "default"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export.ts",
             "qualifiedName": "a"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "a"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "GH1453Helper"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "b"
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "c"
         },
         "39": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "ThisModule"
         },
         "40": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "default"
         },
         "41": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "default"
         },
         "42": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/exports/export.ts",
-            "qualifiedName": "c"
-        },
-        "43": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/exports/export.ts",
-            "qualifiedName": "Mod"
-        },
-        "44": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/exports/export.ts",
-            "qualifiedName": "ModDefault"
-        },
-        "45": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/exports/export.ts",
-            "qualifiedName": "Mod2"
-        },
-        "46": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "b"
         },
-        "47": {
-            "packageName": "typedoc",
+        "43": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/mod.ts",
             "qualifiedName": "ThisModule"
         },
+        "44": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/exports/export.ts",
+            "qualifiedName": "c"
+        },
+        "45": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/exports/export.ts",
+            "qualifiedName": "Mod"
+        },
+        "46": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/exports/export.ts",
+            "qualifiedName": "ModDefault"
+        },
+        "47": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/exports/export.ts",
+            "qualifiedName": "Mod2"
+        },
         "48": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/exports/export-default.ts",
             "qualifiedName": "x"
         }

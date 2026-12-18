@@ -2,7 +2,7 @@ import { ReflectionKind } from "#models";
 import { CommentStyle, nicePath } from "#node-utils";
 import { assertNever, filter, firstDefined, i18n, type Logger } from "#utils";
 import { ok } from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import { resolveAliasedSymbol } from "../utilities/symbols.js";
 
 const variablePropertyKinds = [
@@ -259,7 +259,7 @@ export function discoverComment(
     kind: ReflectionKind,
     logger: Logger,
     commentStyle: CommentStyle,
-    checker: ts.TypeChecker,
+    checker: ts.Checker,
     declarationWarnings: boolean,
 ): DiscoveredComment | undefined {
     const discovered = discoverCommentWorker(
@@ -292,7 +292,7 @@ function discoverCommentWorker(
     kind: ReflectionKind,
     logger: Logger,
     commentStyle: CommentStyle,
-    checker: ts.TypeChecker,
+    checker: ts.Checker,
     declarationWarnings: boolean,
     wanted: ts.SyntaxKind[],
 ): DiscoveredComment | undefined {
@@ -302,9 +302,9 @@ function discoverCommentWorker(
 
     // For a module comment, we want the first one defined in the file,
     // not the last one, since that will apply to the import or declaration.
-    const reverse = !symbol.declarations?.some(ts.isSourceFile);
+    const reverse = !ts.getDeclarations(symbol)?.some(ts.isSourceFile);
 
-    const wantedDeclarations = filter(symbol.declarations, (decl) => wanted.includes(decl.kind));
+    const wantedDeclarations = filter(ts.getDeclarations(symbol), (decl) => wanted.includes(decl.kind));
 
     const commentNodes = wantedDeclarations.flatMap((decl) => declarationToCommentNodes(decl, checker));
 
@@ -371,7 +371,7 @@ function discoverCommentWorker(
                 const locations = discovered.map(
                     ({ file, ranges: [{ pos }] }) => {
                         const path = nicePath(file.fileName);
-                        const line = ts.getLineAndCharacterOfPosition(file, pos).line +
+                        const line = file.getLineAndCharacterOfPosition(pos).line +
                             1;
                         return `${path}:${line}`;
                     },
@@ -389,8 +389,8 @@ function discoverCommentWorker(
 }
 
 export function discoverSignatureComment(
-    declaration: ts.SignatureDeclaration | ts.JSDocSignature,
-    checker: ts.TypeChecker,
+    declaration: ts.SignatureDeclaration,
+    checker: ts.Checker,
     commentStyle: CommentStyle,
 ): DiscoveredComment | undefined {
     for (
@@ -399,16 +399,16 @@ export function discoverSignatureComment(
             inheritedFromParentDeclaration,
         } of declarationToCommentNodes(declaration, checker)
     ) {
-        if (ts.isJSDocSignature(node)) {
-            const comment = node.parent.parent;
-            ok(ts.isJSDoc(comment));
-
+        // In JavaScript, the parser makes signatures from @callback and
+        // @overload tags. The whole JSDoc comment describes the signature.
+        const comment = ts.getReparsedJSDoc(node);
+        if (comment) {
             return {
                 file: node.getSourceFile(),
                 ranges: [
                     {
                         kind: ts.SyntaxKind.MultiLineCommentTrivia,
-                        pos: comment.pos,
+                        pos: ts.getJSDocStart(comment) ?? comment.pos,
                         end: comment.end,
                     },
                 ],
@@ -424,12 +424,12 @@ export function discoverSignatureComment(
         );
         comments.reverse();
 
-        const comment = comments.find((ranges) => permittedRange(text, ranges, commentStyle));
-        if (comment) {
+        const ranges = comments.find((ranges) => permittedRange(text, ranges, commentStyle));
+        if (ranges) {
             return {
                 file: node.getSourceFile(),
-                ranges: comment,
-                jsDoc: findJsDocForComment(node, comment),
+                ranges,
+                jsDoc: findJsDocForComment(node, ranges),
                 inheritedFromParentDeclaration,
             };
         }
@@ -451,7 +451,7 @@ function findJsDocForComment(
             }
         }
 
-        return jsDocs.find((doc) => doc.pos === ranges[0].pos);
+        return jsDocs.find((doc) => ts.getJSDocStart(doc) === ranges[0].pos);
     }
 }
 
@@ -484,7 +484,7 @@ function isTopmostModuleDeclaration(node: ts.ModuleDeclaration): boolean {
  */
 function getRootModuleDeclaration(node: ts.ModuleDeclaration): ts.Node {
     while (node.parent.kind === ts.SyntaxKind.ModuleDeclaration) {
-        const parent = node.parent;
+        const parent = node.parent as ts.ModuleDeclaration;
         if (node.name.pos === parent.name.end + 1) {
             node = parent;
         } else {
@@ -555,7 +555,7 @@ function declarationToCommentNodeIgnoringParents(
 
 function declarationToCommentNodes(
     node: ts.Declaration,
-    checker: ts.TypeChecker,
+    checker: ts.Checker,
 ): ReadonlyArray<{ node: ts.Node; inheritedFromParentDeclaration: boolean }> {
     const commentNode = declarationToCommentNodeIgnoringParents(node);
 
@@ -579,7 +579,7 @@ function declarationToCommentNodes(
     if (ts.isMethodDeclaration(node)) {
         const symbol = checker.getSymbolAtLocation(node.name || node);
         if (symbol) {
-            overloadIndex = symbol.declarations
+            overloadIndex = ts.getDeclarations(symbol)
                 ?.filter((d) => d.kind === node.kind)
                 .indexOf(node);
             ok(overloadIndex !== -1, "Should always find declaration");
@@ -591,11 +591,11 @@ function declarationToCommentNodes(
         if (!seenSymbols.has(symbol)) {
             seenSymbols.add(symbol);
             if (overloadIndex === undefined) {
-                return symbol.declarations?.map(
+                return ts.getDeclarations(symbol)?.map(
                     (node) => declarationToCommentNodeIgnoringParents(node) || node,
                 );
-            } else if (symbol.declarations?.[overloadIndex]) {
-                const parentSigNode = symbol.declarations[overloadIndex];
+            } else if (ts.getDeclarations(symbol)?.[overloadIndex]) {
+                const parentSigNode = ts.getDeclarations(symbol)[overloadIndex];
                 return [
                     declarationToCommentNodeIgnoringParents(parentSigNode) ||
                     parentSigNode,
@@ -614,8 +614,9 @@ function declarationToCommentNodes(
     // #2999 automatically pick up comments from the value symbol for shorthand assignments
     if (ts.isShorthandPropertyAssignment(node)) {
         const sourceSymbol = checker.getShorthandAssignmentValueSymbol(node);
-        if (sourceSymbol?.valueDeclaration) {
-            const commentNode = declarationToCommentNodeIgnoringParents(sourceSymbol.valueDeclaration);
+        const sourceDeclaration = ts.getValueDeclaration(sourceSymbol);
+        if (sourceDeclaration) {
+            const commentNode = declarationToCommentNodeIgnoringParents(sourceDeclaration);
             if (commentNode) {
                 result.push(
                     {
@@ -628,8 +629,9 @@ function declarationToCommentNodes(
 
         // #3003 even more magic for handling an imported symbol which appears in a shorthand property assignment
         const originalSymbol = sourceSymbol && resolveAliasedSymbol(sourceSymbol, checker);
-        if (originalSymbol !== sourceSymbol && originalSymbol?.valueDeclaration) {
-            const commentNode = declarationToCommentNodeIgnoringParents(originalSymbol?.valueDeclaration);
+        const originalDeclaration = ts.getValueDeclaration(originalSymbol);
+        if (originalSymbol !== sourceSymbol && originalDeclaration) {
+            const commentNode = declarationToCommentNodeIgnoringParents(originalDeclaration);
             if (commentNode) {
                 result.push(
                     {
@@ -648,9 +650,9 @@ function declarationToCommentNodes(
         node.name
     ) {
         const symbol = checker.getSymbolAtLocation(node.name);
-        if (symbol && symbol.declarations![0] !== node) {
+        if (symbol && ts.getDeclarations(symbol)[0] !== node) {
             result.push({
-                node: symbol.declarations![0],
+                node: ts.getDeclarations(symbol)[0],
                 inheritedFromParentDeclaration: true,
             });
         }
@@ -661,7 +663,7 @@ function declarationToCommentNodes(
 
 // Lifted from the TS source, with a couple minor modifications
 function findBaseOfDeclaration<T>(
-    checker: ts.TypeChecker,
+    checker: ts.Checker,
     declaration: ts.Declaration,
     cb: (symbol: ts.Symbol) => T[] | undefined,
 ): T[] | undefined {
@@ -671,20 +673,28 @@ function findBaseOfDeclaration<T>(
     if (!classOrInterfaceDeclaration) return;
 
     const isStaticMember = ts.getCombinedModifierFlags(declaration) & ts.ModifierFlags.Static;
+    const name = ts.getSymbolOfNode(declaration)?.name;
+    if (name === undefined) return;
+
     return firstDefined(
-        ts.getAllSuperTypeNodes(classOrInterfaceDeclaration),
+        getAllSuperTypeNodes(classOrInterfaceDeclaration),
         (superTypeNode) => {
             const baseType = checker.getTypeAtLocation(superTypeNode);
-            const type = isStaticMember && baseType.symbol
-                ? checker.getTypeOfSymbol(baseType.symbol)
+            const baseSymbol = baseType.getSymbol();
+            const type = isStaticMember && baseSymbol
+                ? checker.getTypeOfSymbol(baseSymbol)
                 : baseType;
-            const symbol = checker.getPropertyOfType(
-                type,
-                declaration.symbol!.name,
-            );
+            const symbol = type.getProperty(name);
             return symbol ? cb(symbol) : undefined;
         },
     );
+}
+
+function getAllSuperTypeNodes(node: ts.Node): ts.Node[] {
+    if (ts.isClassDeclaration(node) || ts.isClassExpression(node) || ts.isInterfaceDeclaration(node)) {
+        return node.heritageClauses?.flatMap((clause) => [...clause.types]) ?? [];
+    }
+    return [];
 }
 
 /**

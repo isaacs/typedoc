@@ -157,6 +157,8 @@ export {
 export * as Internationalization from "./internationalization/index.js";
 // Re-exported here so that declaration merging works as expected
 export type { TranslatableStrings } from "./internationalization/internationalization.js";
-export { TypeScript };
-
-import TypeScript from "typescript";
+/**
+ * The TypeScript API which TypeDoc uses. It has the exports of
+ * `typescript/sync` and `typescript/ast`, and some helper functions.
+ */
+export { ts as TypeScript } from "#node-utils";

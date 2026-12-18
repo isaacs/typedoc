@@ -1,28 +1,29 @@
-// Converter functions for JSDoc defined types
+// Converter functions for types which JSDoc comments define
 // @typedef
 // @callback
+// TypeScript makes a JSTypeAliasDeclaration node from each of these tags.
 
 import { ok } from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import { DeclarationReflection, IntrinsicType, ReflectionKind, ReflectionType, SignatureReflection } from "#models";
 import type { Context } from "./context.js";
 import { ConverterEvents } from "./converter-events.js";
 import {
     convertConstructSignatures,
     convertParameterNodes,
-    convertTemplateParameterNodes,
+    convertTypeParameterNodes,
     createSignature,
 } from "./factories/signature.js";
 import { i18n } from "#utils";
 import { convertIndexSignatures } from "./factories/index-signature.js";
 
 // This is almost convertTypeAliasAsInterface, but unfortunately needs to be separate
-// due to type parameters being different in JSDoc comments
+// due to comments being different in JSDoc comments
 function convertJsDocAliasAsInterface(
     context: Context,
     symbol: ts.Symbol,
     exportSymbol: ts.Symbol | undefined,
-    declaration: ts.JSDocTypedefTag | ts.JSDocEnumTag,
+    declaration: ts.JSTypeAliasDeclaration,
 ): undefined {
     const reflection = context.createDeclarationReflection(
         ReflectionKind.Interface,
@@ -32,9 +33,9 @@ function convertJsDocAliasAsInterface(
     context.finalizeDeclarationReflection(reflection);
     const rc = context.withScope(reflection);
 
-    const type = context.checker.getTypeAtLocation(declaration);
+    const type = context.checker.getDeclaredTypeOfSymbol(symbol);
 
-    if (type.getFlags() & ts.TypeFlags.Union) {
+    if (type.flags & ts.TypeFlags.Union) {
         context.logger.warn(
             i18n.converting_union_as_interface(),
             declaration,
@@ -47,7 +48,7 @@ function convertJsDocAliasAsInterface(
     }
 
     // And type parameters
-    convertTemplateParameters(rc, declaration.parent);
+    convertTemplateParameters(rc, declaration);
 
     // And maybe call signatures
     context.checker
@@ -64,18 +65,26 @@ function convertJsDocAliasAsInterface(
 export function convertJsDocAlias(
     context: Context,
     symbol: ts.Symbol,
-    declaration: ts.JSDocTypedefTag | ts.JSDocEnumTag,
+    declaration: ts.JSTypeAliasDeclaration,
     exportSymbol?: ts.Symbol,
 ) {
-    if (
-        declaration.typeExpression &&
-        ts.isJSDocTypeLiteral(declaration.typeExpression)
-    ) {
-        convertJsDocInterface(context, declaration, symbol, exportSymbol);
+    const tag = ts.getReparsedJSDocTag(declaration);
+    ok(tag && (ts.isJSDocTypedefTag(tag) || ts.isJSDocCallbackTag(tag)));
+
+    if (ts.isJSDocCallbackTag(tag)) {
+        convertJsDocCallback(context, symbol, declaration, tag, exportSymbol);
         return;
     }
 
-    const comment = context.getJsDocComment(declaration);
+    if (
+        tag.typeExpression &&
+        ts.isJSDocTypeLiteral(tag.typeExpression)
+    ) {
+        convertJsDocInterface(context, declaration, tag, symbol, exportSymbol);
+        return;
+    }
+
+    const comment = context.getJsDocComment(tag);
     if (comment?.hasModifier("@interface")) {
         return convertJsDocAliasAsInterface(
             context,
@@ -107,21 +116,22 @@ export function convertJsDocAlias(
 
     reflection.type = context.converter.convertType(
         context.withScope(reflection),
-        declaration.typeExpression?.type,
+        declaration.type,
     );
 
     convertTemplateParameters(
         context.withScope(reflection),
-        declaration.parent,
+        declaration,
     );
 
     context.finalizeDeclarationReflection(reflection);
 }
 
-export function convertJsDocCallback(
+function convertJsDocCallback(
     context: Context,
     symbol: ts.Symbol,
-    declaration: ts.JSDocCallbackTag,
+    declaration: ts.JSTypeAliasDeclaration,
+    tag: ts.JSDocCallbackTag,
     exportSymbol?: ts.Symbol,
 ) {
     const alias = context.createDeclarationReflection(
@@ -129,18 +139,20 @@ export function convertJsDocCallback(
         symbol,
         exportSymbol,
     );
-    alias.comment = context.getJsDocComment(declaration);
+    alias.comment = context.getJsDocComment(tag);
     context.finalizeDeclarationReflection(alias);
 
     const ac = context.withScope(alias);
 
-    alias.type = convertJsDocSignature(ac, declaration.typeExpression);
-    convertTemplateParameters(ac, declaration.parent);
+    ok(ts.isFunctionTypeNode(declaration.type));
+    alias.type = convertJsDocSignature(ac, declaration.type);
+    convertTemplateParameters(ac, declaration);
 }
 
 function convertJsDocInterface(
     context: Context,
-    declaration: ts.JSDocTypedefTag | ts.JSDocEnumTag,
+    declaration: ts.JSTypeAliasDeclaration,
+    tag: ts.JSDocTypedefTag,
     symbol: ts.Symbol,
     exportSymbol?: ts.Symbol,
 ) {
@@ -149,7 +161,7 @@ function convertJsDocInterface(
         symbol,
         exportSymbol,
     );
-    reflection.comment = context.getJsDocComment(declaration);
+    reflection.comment = context.getJsDocComment(tag);
     context.finalizeDeclarationReflection(reflection);
 
     const rc = context.withScope(reflection);
@@ -159,11 +171,11 @@ function convertJsDocInterface(
         context.converter.convertSymbol(rc, s);
     }
 
-    convertTemplateParameters(rc, declaration.parent);
+    convertTemplateParameters(rc, declaration);
 }
 
-function convertJsDocSignature(context: Context, node: ts.JSDocSignature) {
-    const symbol = context.getSymbolAtLocation(node) ?? node.symbol;
+function convertJsDocSignature(context: Context, node: ts.FunctionTypeNode) {
+    const symbol = context.getSymbolAtLocation(node) ?? ts.getSymbolOfNode(node);
     const type = context.getTypeAtLocation(node);
     if (!symbol || !type) {
         return new IntrinsicType("Function");
@@ -197,14 +209,14 @@ function convertJsDocSignature(context: Context, node: ts.JSDocSignature) {
     reflection.signatures = [signature];
     signature.type = context.converter.convertType(
         signatureCtx,
-        node.type?.typeExpression?.type,
+        node.type,
     );
     signature.parameters = convertParameterNodes(
         signatureCtx,
         signature,
         node.parameters,
     );
-    signature.typeParameters = convertTemplateParameterNodes(
+    signature.typeParameters = convertTypeParameterNodes(
         context.withScope(reflection),
         node.typeParameters,
     );
@@ -212,50 +224,44 @@ function convertJsDocSignature(context: Context, node: ts.JSDocSignature) {
     return new ReflectionType(reflection);
 }
 
-function convertTemplateParameters(context: Context, node: ts.JSDoc) {
+function convertTemplateParameters(context: Context, node: ts.JSTypeAliasDeclaration) {
     ok(context.scope instanceof DeclarationReflection);
-    context.scope.typeParameters = convertTemplateParameterNodes(
+    context.scope.typeParameters = convertTypeParameterNodes(
         context,
-        node.tags?.filter(ts.isJSDocTemplateTag),
+        node.typeParameters,
     );
 }
 
 function getTypedefReExportTarget(
     context: Context,
-    declaration: ts.JSDocTypedefTag | ts.JSDocEnumTag,
+    declaration: ts.JSTypeAliasDeclaration,
 ): ts.Symbol | undefined {
-    const typeExpression = declaration.typeExpression;
+    const type = declaration.type;
     if (
-        !ts.isJSDocTypedefTag(declaration) ||
-        !typeExpression ||
-        ts.isJSDocTypeLiteral(typeExpression) ||
-        !ts.isImportTypeNode(typeExpression.type) ||
-        !typeExpression.type.qualifier ||
-        !ts.isIdentifier(typeExpression.type.qualifier)
+        !ts.isImportTypeNode(type) ||
+        !type.qualifier ||
+        !ts.isIdentifier(type.qualifier)
     ) {
         return;
     }
 
-    const targetSymbol = context.expectSymbolAtLocation(
-        typeExpression.type.qualifier,
-    );
-    const decl = targetSymbol.declarations?.[0];
+    const targetSymbol = context.expectSymbolAtLocation(type.qualifier);
+    const decl = ts.getDeclarations(targetSymbol)[0] as ts.Declaration | undefined;
 
     if (
         !decl ||
         !(
             ts.isTypeAliasDeclaration(decl) ||
             ts.isInterfaceDeclaration(decl) ||
-            ts.isJSDocTypedefTag(decl) ||
-            ts.isJSDocCallbackTag(decl)
+            ts.isJSTypeAliasDeclaration(decl)
         )
     ) {
         return;
     }
 
-    const targetParams = ts.getEffectiveTypeParameterDeclarations(decl);
-    const localParams = ts.getEffectiveTypeParameterDeclarations(declaration);
-    const localArgs = typeExpression.type.typeArguments || [];
+    const targetParams = decl.typeParameters ?? [];
+    const localParams = declaration.typeParameters ?? [];
+    const localArgs = type.typeArguments ?? [];
 
     // If we have type parameters, ensure they are forwarding parameters with no transformations.
     // This doesn't check constraints since they aren't checked in JSDoc types.

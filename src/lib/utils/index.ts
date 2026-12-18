@@ -15,6 +15,7 @@ export * from "./paths.js";
 export { loadPlugins } from "./plugins.js";
 export { getSortFunction } from "./sort.js";
 export type { SortStrategy } from "./sort.js";
+export * as ts from "./ts.js";
 
 export * as Configuration from "./options/index.js";
 export {

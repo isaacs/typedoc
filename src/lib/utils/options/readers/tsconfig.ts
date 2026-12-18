@@ -1,7 +1,5 @@
 import { dirname, join, resolve } from "path";
 
-import ts from "typescript";
-
 import type { Options, OptionsReader } from "../options.js";
 import { isFile } from "../../fs.js";
 import { ok } from "assert";
@@ -9,7 +7,7 @@ import { i18n, type Logger, type TagString, type TranslatedString, unique, Valid
 import { nicePath, normalizePath } from "../../paths.js";
 import { createRequire } from "module";
 import { tsdocBlockTags, tsdocInlineTags, tsdocModifierTags } from "../tsdoc-defaults.js";
-import { findTsConfigFile, getTypeDocOptionsFromTsConfig, readTsConfig } from "../../tsconfig.js";
+import { findTsConfigFile, getTypeDocOptionsFromTsConfig, readJsonConfigFile, readTsConfig } from "../../tsconfig.js";
 import { diagnostics } from "../../loggers.js";
 
 function isSupportForTags(obj: unknown): obj is Record<TagString, boolean | undefined> {
@@ -191,10 +189,7 @@ export class TSConfigReader implements OptionsReader {
         }
         this.seenTsdocPaths.add(path);
 
-        const { config, error } = ts.readConfigFile(
-            normalizePath(path),
-            ts.sys.readFile,
-        );
+        const { config, error } = readJsonConfigFile(normalizePath(path));
 
         if (error) {
             logger.error(i18n.failed_read_tsdoc_json_0(nicePath(path)));

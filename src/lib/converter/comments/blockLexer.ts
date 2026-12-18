@@ -1,4 +1,4 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 import { type Token, TokenSyntaxKind } from "./lexer.js";
 import { resolveAliasedSymbol } from "../utilities/symbols.js";
 import type { Context } from "../context.js";
@@ -11,7 +11,7 @@ export function* lexBlockComment(
         throw new Error("unreachable");
     },
     jsDoc?: ts.JSDoc,
-    checker?: ts.TypeChecker,
+    checker?: ts.Checker,
 ): Generator<Token, undefined, undefined> {
     // Wrapper around our real lex function to collapse adjacent text tokens.
     let textToken: Token | undefined;
@@ -85,7 +85,7 @@ function* lexBlockComment2(
     linkTags: ReadonlyArray<
         ts.JSDocLink | ts.JSDocLinkCode | ts.JSDocLinkPlain
     >,
-    checker: ts.TypeChecker | undefined,
+    checker: ts.Checker | undefined,
     createSymbolId: Context["createSymbolId"],
 ): Generator<Token, undefined, undefined> {
     pos += 2; // Leading '/*'
@@ -357,12 +357,10 @@ function* lexBlockComment2(
         ) {
             const link = linkTags[linkTagIndex];
             if (link.name) {
-                const tsTarget = checker?.getSymbolAtLocation(
-                    getRightmostName(link.name),
-                );
+                const tsTarget = checker && getLinkTarget(checker, link.name, file);
                 if (tsTarget) {
                     token.tsLinkTarget = createSymbolId(
-                        resolveAliasedSymbol(tsTarget, checker!),
+                        resolveAliasedSymbol(tsTarget, checker),
                     );
                     token.tsLinkText = link.text.replace(/^\s*\|\s*/, "");
                 }
@@ -493,10 +491,18 @@ function discoverIndent(
     return [commentHasStars, indent];
 }
 
-function getRightmostName(name: ts.EntityName | ts.JSDocMemberName) {
-    if (ts.isJSDocMemberName(name)) {
-        return name.right;
+function getLinkTarget(checker: ts.Checker, name: ts.EntityName, file: string) {
+    // TypeScript parses `A#b` as a qualified name, and resolves it
+    // as `A.b`. In a link, `#` refers to an instance member.
+    if (ts.isQualifiedName(name) && file.substring(name.left.end, name.right.end).trimStart().startsWith("#")) {
+        const parent = checker.getSymbolAtLocation(getRightmostName(name.left));
+        return parent && checker.getPropertyOfType(checker.getDeclaredTypeOfSymbol(parent), name.right.text);
     }
+
+    return checker.getSymbolAtLocation(getRightmostName(name));
+}
+
+function getRightmostName(name: ts.EntityName) {
     if (ts.isQualifiedName(name)) {
         return name.right;
     }

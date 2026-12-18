@@ -1,17 +1,16 @@
 import { assert, beforeAll, describe, test } from "ubqtest";
 import "../../setup.js";
 import { join } from "path";
-import ts from "typescript";
+import { readJsonConfigFile } from "#node-utils";
 import { TSDocDefaults as defaults } from "#node-utils";
 import { fileURLToPath } from "url";
 import { TYPEDOC_ROOT } from "../../../lib/utils/general.js";
 import { readFile } from "../../../lib/utils/fs.js";
 
 describe("tsdoc-defaults.ts", () => {
-    const tsdoc = ts.readConfigFile(
+    const tsdoc = readJsonConfigFile(
         join(fileURLToPath(import.meta.url), "../../../../../tsdoc.json"),
-        ts.sys.readFile,
-    );
+    ) as { config?: { tagDefinitions?: unknown }; error?: unknown };
     const tagDefinitions = tsdoc.config?.tagDefinitions as Array<{
         tagName: string;
         syntaxKind: "block" | "modifier" | "inline";

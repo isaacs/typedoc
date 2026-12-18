@@ -2,9 +2,9 @@ import type { Options } from "./options/options.js";
 import { assertNever, type GlobString, i18n, type Logger, type NormalizedPath } from "#utils";
 import * as FS from "fs";
 import { join, relative, resolve } from "path";
-import ts from "typescript";
+import * as ts from "./ts.js";
 import { addInferredDeclarationMapPaths, resolveDeclarationMaps } from "./declaration-maps.js";
-import { discoverPackageJson, glob, inferPackageEntryPointPaths, isDir } from "./fs.js";
+import { discoverPackageJson, glob, inferPackageEntryPointPaths, isDir, isFile } from "./fs.js";
 import { expandPackages } from "./package-manifest.js";
 import { deriveRootDir, getCommonDirectory, MinimatchSet, nicePath, normalizePath } from "./paths.js";
 
@@ -409,15 +409,12 @@ function getEntryPrograms(
         options.getProjectReferences().length === 0;
 
     const rootProgram = noTsConfigFound
-        ? ts.createProgram({
-            rootNames: inputFiles,
-            options: options.getCompilerOptions(logger),
-        })
-        : ts.createProgram({
-            rootNames: options.getFileNames(),
-            options: options.getCompilerOptions(logger),
-            projectReferences: options.getProjectReferences(),
-        });
+        ? ts.getApi().createProgram(inputFiles, options.getCompilerOptions(logger))
+        : ts.getApi().createProgram(
+            options.getFileNames(),
+            options.getCompilerOptions(logger),
+            { projectReferences: options.getProjectReferences() },
+        );
 
     addInferredDeclarationMapPaths(
         options.getCompilerOptions(logger),
@@ -431,24 +428,26 @@ function getEntryPrograms(
         logger.verbose(
             "tsconfig appears to be a solution style tsconfig - creating programs for references",
         );
-        const resolvedReferences = rootProgram.getResolvedProjectReferences();
-        for (const ref of resolvedReferences ?? []) {
-            if (!ref) continue; // This indicates bad configuration... will be reported later.
+        for (const ref of rootProgram.getProjectReferences() ?? []) {
+            const configFile = isDir(ref.path) ? join(ref.path, "tsconfig.json") : ref.path;
+            // A reference which cannot be read is bad configuration. It will be reported later.
+            if (!isFile(configFile)) continue;
+            const commandLine = ts.getApi().parseConfigFile(configFile);
 
             programs.push(
-                ts.createProgram({
-                    options: options.fixCompilerOptions(
-                        ref.commandLine.options,
+                ts.getApi().createProgram(
+                    commandLine.fileNames,
+                    options.fixCompilerOptions(
+                        commandLine.options,
                         logger,
                     ),
-                    rootNames: ref.commandLine.fileNames,
-                    projectReferences: ref.commandLine.projectReferences,
-                }),
+                    { projectReferences: commandLine.projectReferences },
+                ),
             );
 
             addInferredDeclarationMapPaths(
-                ref.commandLine.options,
-                ref.commandLine.fileNames,
+                commandLine.options,
+                commandLine.fileNames,
             );
         }
     }

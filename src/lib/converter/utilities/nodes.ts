@@ -1,4 +1,4 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 export function isNamedNode(node: unknown): node is {
     readonly name:

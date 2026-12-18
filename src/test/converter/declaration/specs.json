@@ -37,7 +37,7 @@
                                         "type": "reference",
                                         "target": 2,
                                         "name": "Decl",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -161,7 +161,7 @@
                                         "type": "reference",
                                         "target": 8,
                                         "name": "Exported",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -208,7 +208,7 @@
                                         "type": "reference",
                                         "target": 11,
                                         "name": "NotExported",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -277,11 +277,12 @@
                         "type": "reference",
                         "target": {
                             "packageName": "typescript",
-                            "packagePath": "lib/typescript.d.ts",
-                            "qualifiedName": "ts.server.ActionSet"
+                            "packagePath": "src/api/sync/api.ts",
+                            "qualifiedName": "Program"
                         },
-                        "name": "ts.server.ActionSet",
-                        "package": "typescript"
+                        "name": "ts.Program",
+                        "package": "typescript",
+                        "qualifiedName": "Program"
                     }
                 }
             ],
@@ -313,50 +314,50 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/declaration.d.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/declaration.d.ts",
             "qualifiedName": "Decl"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/declaration.d.ts",
             "qualifiedName": "Decl.prop"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/declaration.d.ts",
             "qualifiedName": "x"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/export-declaration.d.ts",
             "qualifiedName": ""
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/export-declaration.d.ts",
             "qualifiedName": "Exported"
         },
         "11": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/export-declaration.d.ts",
             "qualifiedName": "NotExported"
         },
         "14": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/external.d.ts",
             "qualifiedName": ""
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/declaration/external.d.ts",
             "qualifiedName": "ActionSet"
         }

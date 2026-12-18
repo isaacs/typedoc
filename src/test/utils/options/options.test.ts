@@ -5,7 +5,7 @@ import "../../setup.js";
 import type { DeclarationOption, EmitStrategy } from "../../../lib/utils/options/index.js";
 import { LogLevel } from "#utils";
 import { TestLogger } from "../../TestLogger.js";
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 describe("Options", () => {
     let options: Options & {

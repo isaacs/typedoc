@@ -1,10 +1,10 @@
+import * as FS from "fs";
 import * as Path from "path";
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 import { type ProjectReflection, ReflectionSymbolId } from "#models";
 import {
     AbstractComponent,
-    diagnostic,
     diagnostics,
     type DocumentationEntryPoint,
     EntryPointStrategy,
@@ -73,6 +73,10 @@ export interface ApplicationEvents {
     validateProject: [ProjectReflection];
     generateOutputsBegin: [ProjectReflection];
     generateOutputsEnd: [ProjectReflection];
+}
+
+function clearScreen() {
+    process.stdout.write("\x1B[2J\x1B[3J\x1B[H");
 }
 
 /**
@@ -474,7 +478,7 @@ export class Application extends AbstractComponent<
         return project;
     }
 
-    private watchers = new Map<string, ts.FileWatcher>();
+    private watchers = new Map<string, { close(): void }>();
     private _watchFile?: (path: string, shouldRestart?: boolean) => void;
     private criticalFiles = new Set<string>();
 
@@ -521,7 +525,7 @@ export class Application extends AbstractComponent<
             !this.options.getValue("preserveWatchOutput") &&
             this.logger instanceof FancyConsoleLogger
         ) {
-            ts.sys.clearScreen?.();
+            clearScreen();
         }
 
         this.logger.verbose(
@@ -563,35 +567,6 @@ export class Application extends AbstractComponent<
         const tsconfigFile = findTsConfigFile(this.options.getValue("tsconfig")) ??
             "tsconfig.json";
 
-        // We don't want to do it the first time to preserve initial debug status messages. They'll be lost
-        // after the user saves a file, but better than nothing...
-        let firstStatusReport = true;
-
-        const host = ts.createWatchCompilerHost(
-            tsconfigFile,
-            this.options.fixCompilerOptions({}, this.logger),
-            ts.sys,
-            ts.createEmitAndSemanticDiagnosticsBuilderProgram,
-            (d) => diagnostic(this.logger, d),
-            (status, newLine, _options, errorCount) => {
-                if (
-                    !firstStatusReport &&
-                    errorCount === void 0 &&
-                    !this.options.getValue("preserveWatchOutput") &&
-                    this.logger instanceof FancyConsoleLogger
-                ) {
-                    ts.sys.clearScreen?.();
-                }
-                firstStatusReport = false;
-                this.logger.info(
-                    ts.flattenDiagnosticMessageText(
-                        status.messageText,
-                        newLine,
-                    ) as TranslatedString,
-                );
-            },
-        );
-
         let successFinished = true;
         let currentProgram: ts.Program | undefined;
         let lastProgram = currentProgram;
@@ -602,26 +577,25 @@ export class Application extends AbstractComponent<
                 `Watching ${nicePath(path)}, shouldRestart=${shouldRestart}`,
             );
             if (this.watchers.has(path)) return;
-            this.watchers.set(
-                path,
-                host.watchFile(
-                    path,
-                    (file) => {
-                        if (shouldRestart) {
-                            restartMain(file);
-                        } else if (!currentProgram) {
-                            currentProgram = lastProgram;
-                            this.logger.info(
-                                i18n.file_0_changed_rebuilding(
-                                    nicePath(file),
-                                ),
-                            );
-                        }
-                        if (successFinished) void runSuccess();
-                    },
-                    2000,
-                ),
-            );
+            const listener = (curr: FS.Stats, prev: FS.Stats) => {
+                // Node.js calls the listener one time if the file does
+                // not exist. That is not a change. Option readers can
+                // also register a directory in which they look for files.
+                if (curr.mtimeMs === prev.mtimeMs || curr.isDirectory()) return;
+                if (shouldRestart) {
+                    restartMain(path);
+                } else if (!currentProgram) {
+                    currentProgram = lastProgram;
+                    this.logger.info(
+                        i18n.file_0_changed_rebuilding(
+                            nicePath(path),
+                        ),
+                    );
+                }
+                if (successFinished) void runSuccess();
+            };
+            FS.watchFile(path, { interval: 2000 }, listener);
+            this.watchers.set(path, { close: () => FS.unwatchFile(path, listener) });
         };
 
         /** resolver for the returned promise  */
@@ -634,7 +608,7 @@ export class Application extends AbstractComponent<
             restarting = true;
             currentProgram = undefined;
             this.clearWatches();
-            tsWatcher.close();
+            closeSourceWatchers();
         };
 
         const runSuccess = async () => {
@@ -658,10 +632,13 @@ export class Application extends AbstractComponent<
 
                 // We don't want to re-initialize the repository if nothing has changed to avoid
                 // unnecessary subprocess calls.
-                const lastFiles = lastProgram?.getSourceFiles().map(s => s.fileName).sort().join("\0");
-                const currentFiles = currentProgram.getSourceFiles().map(s => s.fileName).sort().join("\0");
+                const lastFiles = lastProgram?.getSourceFileNames().toSorted().join("\0");
+                const currentFiles = currentProgram.getSourceFileNames().toSorted().join("\0");
 
                 // Save for possible re-run due to non-.ts file change
+                if (lastProgram !== currentProgram) {
+                    lastProgram?.dispose();
+                }
                 lastProgram = currentProgram;
 
                 this.logger.resetErrors();
@@ -689,19 +666,79 @@ export class Application extends AbstractComponent<
             }
         };
 
-        const origAfterProgramCreate = host.afterProgramCreate;
-        host.afterProgramCreate = (program) => {
-            if (
-                !restarting &&
-                ts.getPreEmitDiagnostics(program.getProgram()).length === 0
-            ) {
-                currentProgram = program.getProgram();
-                void runSuccess();
+        // TypeScript has no watch API, so this function watches the
+        // directories of the source files and makes a new program when
+        // a file changes.
+        const sourceWatchers: FS.FSWatcher[] = [];
+        let buildTimer: NodeJS.Timeout | undefined;
+
+        const closeSourceWatchers = () => {
+            clearTimeout(buildTimer);
+            for (const watcher of sourceWatchers.splice(0)) {
+                watcher.close();
             }
-            origAfterProgramCreate?.(program);
         };
 
-        const tsWatcher = ts.createWatchProgram(host);
+        const scheduleBuild = (file: string) => {
+            clearTimeout(buildTimer);
+            buildTimer = setTimeout(() => {
+                if (
+                    !this.options.getValue("preserveWatchOutput") &&
+                    this.logger instanceof FancyConsoleLogger
+                ) {
+                    clearScreen();
+                }
+                this.logger.info(i18n.file_0_changed_rebuilding(nicePath(file)));
+                build();
+            }, 250);
+        };
+
+        const build = () => {
+            closeSourceWatchers();
+            const parsed = ts.getApi().parseConfigFile(Path.resolve(tsconfigFile));
+            const program = ts.getApi().createProgram(
+                parsed.fileNames,
+                this.options.fixCompilerOptions(parsed.options, this.logger),
+                { projectReferences: parsed.projectReferences },
+            );
+
+            const sourceFiles = new Set<string>(program.getSourceFileNames());
+            const dirs = new Set([Path.dirname(Path.resolve(tsconfigFile))]);
+            for (const file of sourceFiles) {
+                if (!file.includes("/node_modules/")) {
+                    dirs.add(Path.dirname(file));
+                }
+            }
+            for (const dir of dirs) {
+                const watcher = FS.watch(dir, (_event, name) => {
+                    if (!name) return;
+                    const file = normalizePath(Path.join(dir, name));
+                    // A new file is only of interest if it is TypeScript
+                    // source. This ignores files that the program emits.
+                    if (
+                        sourceFiles.has(file) ||
+                        file === normalizePath(Path.resolve(tsconfigFile)) ||
+                        (/\.[cm]?tsx?$/.test(name) && !/\.d\.[cm]?ts$/.test(name))
+                    ) {
+                        scheduleBuild(file);
+                    }
+                });
+                // The watcher reports an error if the directory is removed.
+                watcher.on("error", () => watcher.close());
+                sourceWatchers.push(watcher);
+            }
+
+            const errors = [...parsed.errors, ...ts.getPreEmitDiagnostics(program)];
+            diagnostics(this.logger, errors);
+            if (errors.length === 0) {
+                currentProgram = program;
+                void runSuccess();
+            } else {
+                program.dispose();
+            }
+        };
+
+        build();
 
         // Don't return to caller until the watch needs to restart
         return await new Promise((res) => {
@@ -1048,7 +1085,7 @@ export class Application extends AbstractComponent<
 
         const programs = unique(entryPoints.map(e => e.program));
         const possibleRepoDirs = unique(
-            programs.map(p => p.getSourceFiles().map(s => Path.dirname(s.fileName)).flat()).flat(),
+            programs.flatMap(p => p.getSourceFileNames().map(s => Path.dirname(s))),
         );
 
         await this.repositories.initializeRepositoriesForDirs(possibleRepoDirs);

@@ -1,5 +1,5 @@
 import { ok } from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 import type { FileRegistry } from "#models";
 import {
@@ -641,7 +641,7 @@ export class Converter extends AbstractComponent<Application, ConverterEvents> {
      * information at this point since comment discovery hasn't happened.
      * @internal
      */
-    shouldIgnore(symbol: ts.Symbol, checker: ts.TypeChecker) {
+    shouldIgnore(symbol: ts.Symbol, checker: ts.Checker) {
         symbol = resolveAliasedSymbol(symbol, checker);
         if (this.isExcluded(symbol)) {
             return true;
@@ -656,15 +656,15 @@ export class Converter extends AbstractComponent<Application, ConverterEvents> {
         );
         const cache = this.excludeCache;
 
-        return (symbol.getDeclarations() ?? []).some((node) => cache.matchesAny(node.getSourceFile().fileName));
+        return (ts.getDeclarations(symbol) ?? []).some((node) => cache.matchesAny(node.getSourceFile().fileName));
     }
 
     /** @internal */
-    isExternal(symbol: ts.Symbol, checker: ts.TypeChecker) {
+    isExternal(symbol: ts.Symbol, checker: ts.Checker) {
         this.externalPatternCache ??= new MinimatchSet(this.externalPattern);
         const cache = this.externalPatternCache;
 
-        const declarations = resolveAliasedSymbol(symbol, checker).getDeclarations();
+        const declarations = ts.getDeclarations(resolveAliasedSymbol(symbol, checker));
 
         // `undefined` has no declarations, if someone does `export default undefined`
         // the symbol ends up as having no declarations (the export symbol does, but
@@ -817,7 +817,7 @@ function getSymbolForModuleLike(
     context: Context,
     node: ts.SourceFile | ts.ModuleBlock,
 ) {
-    const symbol = context.checker.getSymbolAtLocation(node) ?? node.symbol;
+    const symbol = context.checker.getSymbolAtLocation(node) ?? ts.getSymbolOfNode(node);
 
     if (symbol) {
         return symbol;
@@ -829,15 +829,14 @@ function getSymbolForModuleLike(
     const sourceFile = node.getSourceFile();
     const globalSymbols = context.checker
         .getSymbolsInScope(node, ts.SymbolFlags.ModuleMember)
-        .filter((s) => s.getDeclarations()?.some((d) => d.getSourceFile() === sourceFile));
+        .filter((s) => ts.getDeclarations(s)?.some((d) => d.getSourceFile() === sourceFile));
 
     // Detect declaration files with declare module "foo" as their only export
     // and lift that up one level as the source file symbol
     if (
         globalSymbols.length === 1 &&
-        globalSymbols[0]
-            .getDeclarations()
-            ?.every(
+        ts.getDeclarations(globalSymbols[0])
+            .every(
                 (declaration) =>
                     ts.isModuleDeclaration(declaration) &&
                     ts.isStringLiteral(declaration.name),
@@ -856,7 +855,7 @@ function getExports(
 
     // The generated docs aren't great, but you really ought not be using
     // this in the first place... so it's better than nothing.
-    const exportEq = symbol?.exports?.get("export=" as ts.__String);
+    const exportEq = symbol?.getExports().get("export=" as ts.__String);
     if (exportEq) {
         // JS users might also have exported types here.
         // We need to filter for types because otherwise static methods can show up as both
@@ -881,7 +880,9 @@ function getExports(
             const globalDecl = node.statements.find(
                 (s) =>
                     ts.isModuleDeclaration(s) &&
-                    s.flags & ts.NodeFlags.GlobalAugmentation,
+                    s.keyword === ts.SyntaxKind.ModuleKeyword &&
+                    ts.isIdentifier(s.name) &&
+                    s.name.text === "global",
             );
 
             if (globalDecl) {
@@ -890,7 +891,7 @@ function getExports(
                     result = context.checker
                         .getExportsOfModule(globalSymbol)
                         .filter((exp) =>
-                            exp.declarations?.some(
+                            ts.getDeclarations(exp)?.some(
                                 (d) => d.getSourceFile() === node,
                             )
                         )
@@ -904,8 +905,7 @@ function getExports(
         result = context.checker
             .getSymbolsInScope(node, ts.SymbolFlags.ModuleMember)
             .filter((s) =>
-                s
-                    .getDeclarations()
+                ts.getDeclarations(s)
                     ?.some((d) => d.getSourceFile() === sourceFile)
             );
     }
@@ -925,8 +925,7 @@ function getExports(
 
 function isDirectExport(symbol: ts.Symbol, file: ts.SourceFile): boolean {
     return (
-        symbol
-            .getDeclarations()
+        ts.getDeclarations(symbol)
             ?.every((decl) => decl.getSourceFile() === file) ?? false
     );
 }

@@ -1,5 +1,5 @@
 import { ok as assert } from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 import {
     Comment,
@@ -42,8 +42,8 @@ export class Context {
     /**
      * The TypeChecker instance returned by the TypeScript compiler.
      */
-    get checker(): ts.TypeChecker {
-        return this.program.getTypeChecker();
+    get checker(): ts.Checker {
+        return this.program.getProject().checker;
     }
 
     /**
@@ -120,24 +120,20 @@ export class Context {
             // ignore
         }
         if (!nodeType) {
-            if (node.symbol) {
-                nodeType = this.checker.getDeclaredTypeOfSymbol(node.symbol);
-                // The TS types lie due to ts.SourceFile
-            } else if (node.parent?.symbol) {
-                nodeType = this.checker.getDeclaredTypeOfSymbol(
-                    node.parent.symbol,
-                );
-                // The TS types lie due to ts.SourceFile
-            } else if (node.parent?.parent?.symbol) {
-                nodeType = this.checker.getDeclaredTypeOfSymbol(
-                    node.parent.parent.symbol,
-                );
+            // The TS types lie due to ts.SourceFile
+            const symbol = ts.getSymbolOfNode(node) ??
+                (node.parent as ts.Node | undefined && ts.getSymbolOfNode(node.parent)) ??
+                (node.parent?.parent as ts.Node | undefined && ts.getSymbolOfNode(node.parent.parent));
+            if (symbol) {
+                nodeType = this.checker.getDeclaredTypeOfSymbol(symbol);
             }
         }
         return nodeType;
     }
 
     getSymbolAtLocation(node: ts.Node): ts.Symbol | undefined {
+        // The checker makes nodes which are not in a source file.
+        if (node.pos < 0) return;
         let symbol = this.checker.getSymbolAtLocation(node);
         if (!symbol && isNamedNode(node)) {
             symbol = this.checker.getSymbolAtLocation(node.name);
@@ -148,10 +144,7 @@ export class Context {
     expectSymbolAtLocation(node: ts.Node): ts.Symbol {
         const symbol = this.getSymbolAtLocation(node);
         if (!symbol) {
-            const { line } = ts.getLineAndCharacterOfPosition(
-                node.getSourceFile(),
-                node.pos,
-            );
+            const { line } = node.getSourceFile().getLineAndCharacterOfPosition(node.pos);
             throw new Error(
                 `Expected a symbol for node with kind ${ts.SyntaxKind[node.kind]} at ${node.getSourceFile().fileName}:${
                     line + 1
@@ -239,7 +232,7 @@ export class Context {
         const path = reflection.kindOf(
                 ReflectionKind.Namespace | ReflectionKind.Module,
             )
-            ? symbol?.declarations?.find(ts.isSourceFile)?.fileName
+            ? (ts.getDeclarations(symbol).find(ts.isSourceFile) as ts.SourceFile | undefined)?.fileName
             : undefined;
 
         if (path) {
@@ -282,7 +275,7 @@ export class Context {
             symbol.flags & ts.SymbolFlags.TypeParameter
         );
 
-        const symbolPath = symbol.declarations?.[0]?.getSourceFile().fileName;
+        const symbolPath = ts.getDeclarations(symbol)?.[0]?.getSourceFile().fileName;
         if (!symbolPath) return ref;
 
         ref.package = findPackageForPath(symbolPath)?.[0];
@@ -334,8 +327,9 @@ export class Context {
                 reflection.kindOf(ReflectionKind.SomeMember)
             ) {
                 const saved = this.project["symbolToReflectionIdMap"].get(id);
-                const parentSymbolReflection = symbol.parent &&
-                    this.getReflectionFromSymbol(symbol.parent);
+                const parentSymbol = symbol.getParent();
+                const parentSymbolReflection = parentSymbol &&
+                    this.getReflectionFromSymbol(parentSymbol);
 
                 if (
                     typeof saved === "object" &&
@@ -403,14 +397,7 @@ export class Context {
         );
     }
 
-    getJsDocComment(
-        declaration:
-            | ts.JSDocPropertyLikeTag
-            | ts.JSDocCallbackTag
-            | ts.JSDocTypedefTag
-            | ts.JSDocTemplateTag
-            | ts.JSDocEnumTag,
-    ) {
+    getJsDocComment(declaration: Parameters<typeof getJsDocComment>[0]) {
         return getJsDocComment(
             declaration,
             this.createCommentContext(),
@@ -418,7 +405,7 @@ export class Context {
     }
 
     getSignatureComment(
-        declaration: ts.SignatureDeclaration | ts.JSDocSignature,
+        declaration: ts.SignatureDeclaration,
     ) {
         return getSignatureComment(
             declaration,

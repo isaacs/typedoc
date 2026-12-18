@@ -1,7 +1,7 @@
 // @ts-check
 
 import { writeFileSync } from "fs";
-import { Internationalization } from "typedoc";
+import { Internationalization } from "@isaacs/typedoc";
 import { addTypeDocOptions, Configuration, ParameterType, SORT_STRATEGIES } from "#node-utils";
 
 const i18n = new Internationalization.Internationalization();

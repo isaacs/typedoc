@@ -6,12 +6,12 @@ import { createRequire } from "module";
 // to be something specific here as in either case it will be within TypeDoc's package.
 const req = createRequire(import.meta.url);
 
-export const TYPEDOC_ROOT = dirname(req.resolve("typedoc/package.json"));
+export const TYPEDOC_ROOT = dirname(req.resolve("@isaacs/typedoc/package.json"));
 export const TYPESCRIPT_ROOT = dirname(req.resolve("typescript"));
 
-export const TYPEDOC_VERSION: string = req("typedoc/package.json").version;
+export const TYPEDOC_VERSION: string = req("@isaacs/typedoc/package.json").version;
 
-export const SUPPORTED_TYPESCRIPT_VERSIONS = (req("typedoc/package.json").peerDependencies.typescript as string)
+export const SUPPORTED_TYPESCRIPT_VERSIONS = (req("@isaacs/typedoc/package.json").peerDependencies.typescript as string)
     .split("||")
     .map((version: string) => version.replace(/^\s*|\.x\s*$/g, ""));
 

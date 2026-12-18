@@ -53,7 +53,7 @@
                                         "type": "reference",
                                         "target": 1,
                                         "name": "DemoProps",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ],
@@ -61,7 +61,7 @@
                                 "type": "reference",
                                 "target": 4,
                                 "name": "Demo",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ]
@@ -232,60 +232,60 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "0": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": ""
         },
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "DemoProps"
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "DemoProps.name"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "DemoProps.age"
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo.__constructor"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "props"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo.foo"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo.render"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/react/react.tsx",
             "qualifiedName": "Demo.render"
         }

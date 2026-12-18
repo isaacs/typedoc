@@ -1,4 +1,4 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 /**
  * Return the default value of the given node.

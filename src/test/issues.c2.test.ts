@@ -1793,7 +1793,7 @@ describe("Issue Tests", () => {
     test("#2725 respects symbol IDs when resolving links with user configured resolver", () => {
         app.options.setValue("externalSymbolLinkMappings", {
             typescript: {
-                "ts.Node": "https://typescriptlang.org",
+                Node: "https://typescriptlang.org",
             },
         });
         const project = convert();
@@ -2013,7 +2013,9 @@ describe("Issue Tests", () => {
     test("#2909 handles array export declarations", () => {
         const project = convert();
         const exp = query(project, "export=");
-        assert.deepEqual(exp.type?.toString(), "never[]");
+        // TypeScript 7 gives the type `any[]` to an empty array in a
+        // JavaScript file.
+        assert.deepEqual(exp.type?.toString(), "any[]");
     });
 
     test("#2914 does not categorize @class constructor if class is categorized", () => {

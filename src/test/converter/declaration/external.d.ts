@@ -1,3 +1,3 @@
-import ts = require("typescript");
+import ts = require("typescript/sync");
 
-export const ActionSet: ts.server.ActionSet;
+export const ActionSet: ts.Program;

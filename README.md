@@ -1,5 +1,20 @@
 # TypeDoc
 
+> [!NOTE]
+>
+> # This is a slop fork
+>
+> I really like typedoc, use it in all my projects. But it
+> doesn't suport TypeScript v7, and it's looking like doing that
+> right is taking a while. It's a labor of love, and I'd prefer
+> not to burden the author, so I'm using this for now.
+>
+> It's not intended to replace TypeDoc, and Claude gets all the
+> credit for the port, and [Gerrit0](https://github.com/gerrit0)
+> for TypeDoc itself.
+>
+> -- [@isaacs](https://github.com/isaacs)
+
 Documentation generator for TypeScript projects.
 
 ## Documentation

@@ -3,7 +3,7 @@ import { rm } from "node:fs/promises";
 import { type Reflection, resetReflectionID } from "#models";
 import { HtmlAttributeParser, loadTestHighlighter, ParserState } from "#node-utils";
 import { assert, JSX } from "#utils";
-import { DefaultTheme, KindRouter, PageEvent, PageKind, type RenderTemplate } from "typedoc";
+import { DefaultTheme, KindRouter, PageEvent, PageKind, type RenderTemplate } from "@isaacs/typedoc";
 import { getConverter2App, getConverter2Project } from "../programs.js";
 
 function shouldIgnoreElement(el: JSX.Element) {

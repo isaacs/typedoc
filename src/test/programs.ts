@@ -3,7 +3,7 @@ import {
     getCommonDirectory,
     normalizePath,
     OptionDefaults,
-    readFile,
+    readJsonConfigFile,
     TSConfigReader,
     type TypeDocOptions,
     ValidatingFileRegistry,
@@ -18,8 +18,8 @@ import {
     ProjectReflection,
     RepositoryManager,
     SourceReference,
-} from "typedoc";
-import ts from "typescript";
+} from "@isaacs/typedoc";
+import { ts } from "#node-utils";
 import { fileURLToPath } from "url";
 
 let converterApp: Application | undefined;
@@ -111,7 +111,7 @@ export function getConverterApp() {
 export function getConverterProgram() {
     if (!converterProgram) {
         const app = getConverterApp();
-        converterProgram = ts.createProgram(
+        converterProgram = ts.getApi().createProgram(
             app.options.getFileNames(),
             app.options.getCompilerOptions(app.logger),
         );
@@ -133,8 +133,8 @@ export function getConverter2App() {
 
         // This is a base-bones version of the TypeDocReader's read method
         // which doesn't handle a JS config, so can be done synchronously
-        const result = ts.readConfigFile(join(getConverter2Base(), "typedoc.json"), readFile);
-        for (const [name, value] of Object.entries(result.config)) {
+        const result = readJsonConfigFile(join(getConverter2Base(), "typedoc.json"));
+        for (const [name, value] of Object.entries(result.config as object)) {
             converter2App.options.setValue(name as never, value as never, getConverter2Base());
         }
 
@@ -150,7 +150,7 @@ export function getConverter2App() {
 export function getConverter2Program() {
     if (!converter2Program) {
         const app = getConverter2App();
-        converter2Program = ts.createProgram(
+        converter2Program = ts.getApi().createProgram(
             app.options.getFileNames(),
             app.options.getCompilerOptions(app.logger),
         );

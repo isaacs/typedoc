@@ -1,5 +1,5 @@
 import assert from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import {
     ArrayType,
     ConditionalType,
@@ -37,7 +37,7 @@ import { isObjectType, isTypeReference } from "./utilities/nodes.js";
 import { removeUndefined } from "./utilities/reflections.js";
 
 export interface TypeConverter<
-    TNode extends ts.TypeNode = ts.TypeNode,
+    TNode extends ts.Node = ts.TypeNode,
     TType extends ts.Type = ts.Type,
 > {
     kind: TNode["kind"][];
@@ -101,7 +101,7 @@ export function loadConverters() {
                 continue;
             }
             assert(!converters.has(key));
-            converters.set(key, actor);
+            converters.set(key, actor as TypeConverter);
         }
     }
 }
@@ -151,9 +151,9 @@ export function convertType(
     // We need to check it here, not just in the union checker, because typeToTypeNode
     // will use the origin when serializing
     // aliasSymbol check is important - #2468
-    if (typeOrNode.isUnion() && typeOrNode.origin && !typeOrNode.aliasSymbol) {
+    if (typeOrNode.isUnionType() && typeOrNode.getOrigin() && !typeOrNode.getAliasSymbol()) {
         // Don't increment typeConversionDepth as this is a transparent step to the user.
-        return convertType(context, typeOrNode.origin);
+        return convertType(context, typeOrNode.getOrigin());
     }
 
     // IgnoreErrors is important, without it, we can't assert that we will get a node.
@@ -177,7 +177,7 @@ export function convertType(
         // Hacky fix for #2011, need to find a better way to choose the converter.
         if (
             converter === intersectionConverter &&
-            !typeOrNode.isIntersection()
+            !typeOrNode.isIntersectionType()
         ) {
             converter = typeLiteralConverter;
         }
@@ -204,7 +204,8 @@ const arrayConverter: TypeConverter<ts.ArrayTypeNode, ts.TypeReference> = {
         return new ArrayType(convertType(context, node.elementType));
     },
     convertType(context, type) {
-        const params = type.aliasTypeArguments || context.checker.getTypeArguments(type);
+        const aliasArgs = type.getAliasTypeArguments();
+        const params = aliasArgs.length ? aliasArgs : context.checker.getTypeArguments(type);
         // This is *almost* always true... except for when this type is in the constraint of a type parameter see GH#1408
         // assert(params.length === 1);
         assert(params.length > 0);
@@ -227,10 +228,10 @@ const conditionalConverter: TypeConverter<
     },
     convertType(context, type) {
         return new ConditionalType(
-            convertType(context, type.checkType),
-            convertType(context, type.extendsType),
-            convertType(context, type.resolvedTrueType),
-            convertType(context, type.resolvedFalseType),
+            convertType(context, type.getCheckType()),
+            convertType(context, type.getExtendsType()),
+            convertType(context, type.getTrueType()),
+            convertType(context, type.getFalseType()),
         );
     },
 };
@@ -238,7 +239,7 @@ const conditionalConverter: TypeConverter<
 const constructorConverter: TypeConverter<ts.ConstructorTypeNode, ts.Type> = {
     kind: [ts.SyntaxKind.ConstructorType],
     convert(context, node) {
-        const symbol = context.getSymbolAtLocation(node) ?? node.symbol;
+        const symbol = context.getSymbolAtLocation(node) ?? ts.getSymbolOfNode(node);
         const type = context.getTypeAtLocation(node);
         if (!symbol || !type) {
             return new IntrinsicType("Function");
@@ -352,7 +353,7 @@ const exprWithTypeArgsConverter: TypeConverter<
 const functionTypeConverter: TypeConverter<ts.FunctionTypeNode, ts.Type> = {
     kind: [ts.SyntaxKind.FunctionType],
     convert(context, node) {
-        const symbol = context.getSymbolAtLocation(node) ?? node.symbol;
+        const symbol = context.getSymbolAtLocation(node) ?? ts.getSymbolOfNode(node);
         const type = context.getTypeAtLocation(node);
         if (!symbol || !type) {
             return new IntrinsicType("Function");
@@ -468,8 +469,8 @@ const indexedAccessConverter: TypeConverter<
     },
     convertType(context, type) {
         return new IndexedAccessType(
-            convertType(context, type.objectType),
-            convertType(context, type.indexType),
+            convertType(context, type.getObjectType()),
+            convertType(context, type.getIndexType()),
         );
     },
 };
@@ -485,7 +486,7 @@ const inferredConverter: TypeConverter<ts.InferTypeNode> = {
     convertType(context, type) {
         return new InferredType(
             type.getSymbol()!.name,
-            maybeConvertType(context, type.getConstraint()),
+            maybeConvertType(context, context.checker.getBaseConstraintOfType(type)),
         );
     },
 };
@@ -502,7 +503,7 @@ const intersectionConverter: TypeConverter<
     },
     convertType(context, type) {
         return new IntersectionType(
-            type.types.map((type) => convertType(context, type)),
+            type.getTypes().map((type) => convertType(context, type)),
         );
     },
 };
@@ -607,7 +608,7 @@ const predicateConverter: TypeConverter<ts.TypePredicateNode, ts.Type> = {
 const typeLiteralConverter = {
     kind: [ts.SyntaxKind.TypeLiteral],
     convert(context, node) {
-        const symbol = context.getSymbolAtLocation(node) ?? node.symbol;
+        const symbol = context.getSymbolAtLocation(node) ?? ts.getSymbolOfNode(node);
         const type = context.getTypeAtLocation(node);
         if (!symbol || !type) {
             return new IntrinsicType("Object");
@@ -721,7 +722,13 @@ const queryConverter: TypeConverter<ts.TypeQueryNode> = {
     convertType(context, type, node) {
         // Order matters here - check the node location first so that if the typeof is targeting
         // an instantiation expression we get the user's exprName.
-        const symbol = context.getSymbolAtLocation(node.exprName) || type.getSymbol();
+        let symbol = context.getSymbolAtLocation(node.exprName) || type.getSymbol();
+        if (symbol?.name === "__instantiationExpression") {
+            // The checker makes this symbol for `typeof Foo<T>`. It has
+            // the declarations of the symbol of `Foo`.
+            const declaration = ts.getDeclarations(symbol)[0] as ts.Declaration | undefined;
+            symbol = (declaration && ts.getSymbolOfNode(declaration)) || symbol;
+        }
         assert(
             symbol,
             `Query type failed to get a symbol for: ${
@@ -777,10 +784,9 @@ const referenceConverter: TypeConverter<
         return ref;
     },
     convertType(context, type, node, originalNode) {
-        // typeName.symbol handles the case where this is a union which happens to refer
-        // to an enumeration. TS doesn't put the symbol on the type for some reason, but
-        // does add it to the constructed type node.
-        const symbol = type.aliasSymbol ?? type.getSymbol() ?? node.typeName.symbol;
+        // A union of all members of an enumeration has no symbol, so get
+        // the symbol of the enumeration from the members.
+        const symbol = type.getAliasSymbol() ?? type.getSymbol() ?? getEnumOfUnion(type);
         if (!symbol) {
             // This happens when we get a reference to a type parameter
             // created within a mapped type, `K` in: `{ [K in T]: string }`
@@ -824,16 +830,18 @@ const referenceConverter: TypeConverter<
         if ((type.flags & ts.TypeFlags.Substitution) && name === "NoInfer" && ref.package === "typescript") {
             // NoInfer<T>
             ref.typeArguments = [
-                convertType(context, (type as ts.SubstitutionType).baseType),
+                convertType(context, (type as ts.SubstitutionType).getBaseType()),
             ];
         } else if (type.flags & ts.TypeFlags.StringMapping) {
             ref.typeArguments = [
-                convertType(context, (type as ts.StringMappingType).type),
+                convertType(context, (type as ts.StringMappingType).getTarget()),
             ];
         } else {
-            const args = type.aliasSymbol
-                ? type.aliasTypeArguments
-                : (type as ts.TypeReference).typeArguments;
+            const args = type.getAliasSymbol()
+                ? type.getAliasTypeArguments()
+                : type.isTypeReference()
+                ? context.checker.getTypeArguments(type)
+                : undefined;
 
             const maxArgLength = originalNode && ts.isTypeReferenceNode(originalNode)
                 ? (originalNode.typeArguments?.length ?? 0)
@@ -878,13 +886,7 @@ const namedTupleMemberConverter: TypeConverter<ts.NamedTupleMember> = {
 //                              ^^^^^^ type
 const mappedConverter: TypeConverter<
     ts.MappedTypeNode,
-    ts.Type & {
-        // Beware! Internal TS API here.
-        templateType: ts.Type;
-        typeParameter: ts.TypeParameter;
-        constraintType: ts.Type;
-        nameType?: ts.Type;
-    }
+    ts.MappedType
 > = {
     kind: [ts.SyntaxKind.MappedType],
     convert(context, node) {
@@ -905,17 +907,18 @@ const mappedConverter: TypeConverter<
     convertType(context, type, node) {
         // This can happen if a generic function does not have a return type annotated.
         const optionalModifier = kindToModifier(node.questionToken?.kind);
-        const templateType = convertType(context, type.templateType);
+        const templateType = convertType(context, type.getTemplateType());
+        const nameType = type.getNameType();
 
         return new MappedType(
-            type.typeParameter.symbol.name || "__type",
-            convertType(context, type.typeParameter.getConstraint()),
+            type.getTypeParameter().getSymbol()?.name || "__type",
+            convertType(context, context.checker.getBaseConstraintOfType(type.getTypeParameter())),
             optionalModifier === "+"
                 ? removeUndefined(templateType)
                 : templateType,
             kindToModifier(node.readonlyToken?.kind),
             optionalModifier,
-            type.nameType ? convertType(context, type.nameType) : void 0,
+            nameType ? convertType(context, nameType) : void 0,
         );
     },
 };
@@ -930,9 +933,9 @@ const literalTypeConverter: TypeConverter<ts.LiteralTypeNode, ts.LiteralType> = 
                     node.literal.kind === ts.SyntaxKind.TrueKeyword,
                 );
             case ts.SyntaxKind.StringLiteral:
-                return new LiteralType(node.literal.text);
+                return new LiteralType((node.literal as ts.LiteralExpression).text);
             case ts.SyntaxKind.NumericLiteral:
-                return new LiteralType(Number(node.literal.text));
+                return new LiteralType(Number((node.literal as ts.LiteralExpression).text));
             case ts.SyntaxKind.NullKeyword:
                 return new LiteralType(null);
             case ts.SyntaxKind.PrefixUnaryExpression: {
@@ -956,7 +959,7 @@ const literalTypeConverter: TypeConverter<ts.LiteralTypeNode, ts.LiteralType> = 
                     BigInt(node.literal.getText().replace("n", "")),
                 );
             case ts.SyntaxKind.NoSubstitutionTemplateLiteral:
-                return new LiteralType(node.literal.text);
+                return new LiteralType((node.literal as ts.LiteralExpression).text);
         }
 
         return requestBugReport(context, node.literal);
@@ -964,9 +967,9 @@ const literalTypeConverter: TypeConverter<ts.LiteralTypeNode, ts.LiteralType> = 
     convertType(_context, type, node) {
         switch (node.literal.kind) {
             case ts.SyntaxKind.StringLiteral:
-                return new LiteralType(node.literal.text);
+                return new LiteralType((node.literal as ts.LiteralExpression).text);
             case ts.SyntaxKind.NumericLiteral:
-                return new LiteralType(+node.literal.text);
+                return new LiteralType(+(node.literal as ts.LiteralExpression).text);
             case ts.SyntaxKind.TrueKeyword:
             case ts.SyntaxKind.FalseKeyword:
                 return new LiteralType(
@@ -974,14 +977,6 @@ const literalTypeConverter: TypeConverter<ts.LiteralTypeNode, ts.LiteralType> = 
                 );
             case ts.SyntaxKind.NullKeyword:
                 return new LiteralType(null);
-        }
-
-        if (typeof type.value === "object") {
-            return new LiteralType(
-                BigInt(
-                    `${type.value.negative ? "-" : ""}${type.value.base10Value}`,
-                ),
-            );
         }
 
         return new LiteralType(type.value);
@@ -1002,9 +997,9 @@ const templateLiteralConverter: TypeConverter<
         );
     },
     convertType(context, type) {
-        assert(type.texts.length === type.types.length + 1);
+        assert(type.texts.length === type.getTypes().length + 1);
         const parts: [SomeType, string][] = [];
-        for (const [a, b] of zip(type.types, type.texts.slice(1))) {
+        for (const [a, b] of zip(type.getTypes(), type.texts.slice(1))) {
             parts.push([convertType(context, a), b]);
         }
 
@@ -1029,13 +1024,13 @@ const tupleConverter = {
         return new TupleType(elements);
     },
     convertType(context, type, node) {
-        const types = type.typeArguments?.slice(0, node.elements.length);
+        const types = context.checker.getTypeArguments(type).slice(0, node.elements.length);
         let elements = types?.map((type) => convertType(context, type));
 
-        if (type.target.labeledElementDeclarations) {
-            const namedDeclarations = type.target.labeledElementDeclarations;
+        const namedDeclarations = type.getTarget().labeledElementDeclarations;
+        if (namedDeclarations) {
             elements = elements?.map((el, i) => {
-                const namedDecl = namedDeclarations[i];
+                const namedDecl = namedDeclarations[i]?.resolve();
                 return namedDecl
                     ? new NamedTupleMember(
                         namedDecl.name.getText(),
@@ -1047,7 +1042,7 @@ const tupleConverter = {
         }
 
         elements = elements?.map((el, i) => {
-            if (type.target.elementFlags[i] & ts.ElementFlags.Variable) {
+            if (type.getTarget().elementFlags[i] & ts.ElementFlags.Variable) {
                 // In the node case, we don't need to add the wrapping Array type... but we do here.
                 if (el instanceof NamedTupleMember) {
                     return new RestType(
@@ -1063,7 +1058,7 @@ const tupleConverter = {
             }
 
             if (
-                type.target.elementFlags[i] & ts.ElementFlags.Optional &&
+                type.getTarget().elementFlags[i] & ts.ElementFlags.Optional &&
                 !(el instanceof NamedTupleMember)
             ) {
                 return new OptionalType(removeUndefined(el));
@@ -1108,8 +1103,7 @@ const typeOperatorConverter: TypeConverter<ts.TypeOperatorNode> = {
         // keyof will only show up with generic functions, otherwise it gets eagerly
         // resolved to a union of strings.
         if (node.operator === ts.SyntaxKind.KeyOfKeyword) {
-            // There's probably an interface for this somewhere... I couldn't find it.
-            const targetType = (type as ts.Type & { type: ts.Type }).type;
+            const targetType = (type as ts.IndexType).getTarget();
             return new TypeOperatorType(
                 convertType(context, targetType),
                 "keyof",
@@ -1130,7 +1124,7 @@ const unionConverter: TypeConverter<ts.UnionTypeNode, ts.UnionType> = {
         );
     },
     convertType(context, type) {
-        const types = type.types.map((type) => convertType(context, type));
+        const types = type.getTypes().map((type) => convertType(context, type));
         normalizeUnion(types);
         sortUnion(types);
 
@@ -1176,14 +1170,27 @@ const jsDocAllTypeConverter: TypeConverter<ts.JSDocAllType> = {
     convertType: requestBugReport,
 };
 
+function getEnumOfUnion(type: ts.Type): ts.Symbol | undefined {
+    if (!type.isUnionType()) return;
+    let result: ts.Symbol | undefined;
+    for (const member of type.getTypes()) {
+        const parent = member.getSymbol()?.getParent();
+        if (!parent || (result && result !== parent)) return;
+        result = parent;
+    }
+    return result && (result.flags & ts.SymbolFlags.Enum) ? result : undefined;
+}
+
 function requestBugReport(context: Context, nodeOrType: ts.Node | ts.Type) {
     if ("kind" in nodeOrType) {
         const kindName = ts.SyntaxKind[nodeOrType.kind];
         context.logger.warn(
-            `Failed to convert type node with kind: ${kindName} and text ${nodeOrType.getText()}. Please report a bug.` as TranslatedString,
-            nodeOrType,
+            `Failed to convert type node with kind: ${kindName} and text ${
+                ts.getNodeText(nodeOrType)
+            }. Please report a bug.` as TranslatedString,
+            nodeOrType.pos < 0 ? undefined : nodeOrType,
         );
-        return new UnknownType(nodeOrType.getText());
+        return new UnknownType(ts.getNodeText(nodeOrType));
     } else {
         const typeString = context.checker.typeToString(nodeOrType);
         context.logger.warn(
@@ -1195,7 +1202,7 @@ function requestBugReport(context: Context, nodeOrType: ts.Node | ts.Type) {
 
 function resolveReference(type: ts.Type) {
     if (isObjectType(type) && type.objectFlags & ts.ObjectFlags.Reference) {
-        return (type as ts.TypeReference).target;
+        return (type as ts.TypeReference).getTarget();
     }
     return type;
 }
@@ -1277,21 +1284,19 @@ function normalizeUnion(types: SomeType[]) {
 }
 
 function convertTypeInlined(context: Context, type: ts.Type): SomeType {
-    if (type.isUnion()) {
-        const types = type.types.map(type => convertType(context, type));
+    if (type.isUnionType()) {
+        const types = type.getTypes().map(type => convertType(context, type));
         return new UnionType(types);
     }
 
-    if (type.isIntersection()) {
-        const types = type.types.map(type => convertType(context, type));
+    if (type.isIntersectionType()) {
+        const types = type.getTypes().map(type => convertType(context, type));
         return new IntersectionType(types);
     }
 
-    if (type.isLiteral()) {
+    if (type.isLiteralType()) {
         return new LiteralType(
-            typeof type.value === "object"
-                ? BigInt(type.value.base10Value) * (type.value.negative ? -1n : 1n)
-                : type.value,
+            type.value,
         );
     }
 
@@ -1300,7 +1305,7 @@ function convertTypeInlined(context: Context, type: ts.Type): SomeType {
         return new ArrayType(elementType);
     }
     if (isTypeReference(type) && context.checker.isTupleType(type)) {
-        const tupleNode = context.checker.typeToTypeNode(type.target, void 0, ts.NodeBuilderFlags.IgnoreErrors)!;
+        const tupleNode = context.checker.typeToTypeNode(type.getTarget(), void 0, ts.NodeBuilderFlags.IgnoreErrors)!;
         if (ts.isTupleTypeNode(tupleNode)) {
             return tupleConverter.convertType(context, type as ts.TupleTypeReference, tupleNode);
         }

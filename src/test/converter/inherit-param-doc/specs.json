@@ -30,7 +30,7 @@
                                 "type": "reference",
                                 "target": 10,
                                 "name": "Class1",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ]
@@ -196,7 +196,7 @@
                     "type": "reference",
                     "target": 1,
                     "name": "Base",
-                    "package": "typedoc"
+                    "package": "@isaacs/typedoc"
                 }
             ]
         },
@@ -224,7 +224,7 @@
                                 "type": "reference",
                                 "target": 19,
                                 "name": "Class2",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ]
@@ -411,7 +411,7 @@
                     "type": "reference",
                     "target": 1,
                     "name": "Base",
-                    "package": "typedoc"
+                    "package": "@isaacs/typedoc"
                 }
             ]
         },
@@ -439,7 +439,7 @@
                                 "type": "reference",
                                 "target": 29,
                                 "name": "Class3",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         }
                     ]
@@ -626,7 +626,7 @@
                     "type": "reference",
                     "target": 1,
                     "name": "Base",
-                    "package": "typedoc"
+                    "package": "@isaacs/typedoc"
                 }
             ]
         },
@@ -842,170 +842,170 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "0": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": ""
         },
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Base"
         },
         "2": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Base.method1"
         },
         "3": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Base.method1"
         },
         "4": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "5": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "b"
         },
         "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Base.method2"
         },
         "7": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Base.method2"
         },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "b"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class1"
         },
         "13": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class1.method1"
         },
         "14": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class1.method1"
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "16": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "b"
         },
         "17": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class1.method2"
         },
         "18": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class1.method2"
         },
         "19": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class2"
         },
         "22": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class2.method1"
         },
         "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class2.method1"
         },
         "24": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "b"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class2.method2"
         },
         "27": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class2.method2"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "29": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class3"
         },
         "32": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class3.method1"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class3.method1"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "c"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class3.method2"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "Class3.method2"
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/inherit-param-doc/inherit-param-doc.ts",
             "qualifiedName": "a"
         }

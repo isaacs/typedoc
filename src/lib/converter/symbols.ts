@@ -1,5 +1,5 @@
 import assert from "assert";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import {
     DeclarationReflection,
     IntrinsicType,
@@ -21,7 +21,7 @@ import {
     createSignature,
     createTypeParamReflection,
 } from "./factories/signature.js";
-import { convertJsDocAlias, convertJsDocCallback } from "./jsdoc.js";
+import { convertJsDocAlias } from "./jsdoc.js";
 import { getHeritageTypes } from "./utilities/nodes.js";
 import { removeUndefined } from "./utilities/reflections.js";
 import { resolveAliasedSymbol } from "./utilities/symbols.js";
@@ -156,6 +156,12 @@ function _convertSymbolNow(context: Context, symbol: ts.Symbol, exportSymbol: ts
         flags = removeFlag(flags, ts.SymbolFlags.ValueModule);
     }
 
+    if (hasAllFlags(symbol.flags, ts.SymbolFlags.Alias)) {
+        // `module.exports = x` in JavaScript is an alias for `x`.
+        // It is not a namespace.
+        flags = removeFlag(flags, ts.SymbolFlags.NamespaceModule);
+    }
+
     if (
         hasAnyFlag(
             symbol.flags,
@@ -249,7 +255,7 @@ function convertEnumMember(
     );
 
     const defaultValue = context.checker.getConstantValue(
-        symbol.getDeclarations()![0] as ts.EnumMember,
+        ts.getDeclarations(symbol)[0],
     );
 
     if (defaultValue !== undefined) {
@@ -272,8 +278,7 @@ function convertNamespace(
 
     // This can happen in JS land where "class" functions get tagged as a namespace too
     if (
-        symbol
-            .getDeclarations()
+        ts.getDeclarations(symbol)
             ?.some((d) => ts.isModuleDeclaration(d) || ts.isSourceFile(d)) !==
             true
     ) {
@@ -284,7 +289,7 @@ function convertNamespace(
         }
     }
 
-    if (symbol.declarations?.some(ts.isFunctionDeclaration)) {
+    if (ts.getDeclarations(symbol)?.some(ts.isFunctionDeclaration)) {
         exportFlags |= ts.SymbolFlags.PropertyOrAccessor;
     }
 
@@ -301,7 +306,7 @@ function convertNamespace(
         let nameOverride: string | undefined;
 
         // #2778 - always treat declare module "foo" as a module, not a namespace
-        const declareModule = symbol.declarations?.find(
+        const declareModule = ts.getDeclarations(symbol)?.find(
             (mod): mod is ts.ModuleDeclaration => ts.isModuleDeclaration(mod) && ts.isStringLiteral(mod.name),
         );
         if (declareModule) {
@@ -331,24 +336,17 @@ function convertTypeAlias(
     symbol: ts.Symbol,
     exportSymbol?: ts.Symbol,
 ): undefined {
-    const declaration = symbol
-        .getDeclarations()
+    const declaration = ts.getDeclarations(symbol)
         ?.find(
             (
                 d,
             ): d is
                 | ts.TypeAliasDeclaration
-                | ts.JSDocTypedefTag
-                | ts.JSDocCallbackTag
-                | ts.JSDocEnumTag =>
-                ts.isTypeAliasDeclaration(d) ||
-                ts.isJSDocTypedefTag(d) ||
-                ts.isJSDocCallbackTag(d) ||
-                ts.isJSDocEnumTag(d),
+                | ts.JSTypeAliasDeclaration => ts.isTypeAliasDeclaration(d),
         );
     assert(declaration);
 
-    if (ts.isTypeAliasDeclaration(declaration)) {
+    if (!ts.isJSTypeAliasDeclaration(declaration)) {
         const comment = context.getComment(symbol, ReflectionKind.TypeAlias);
 
         if (comment?.hasModifier("@reexport")) {
@@ -356,7 +354,8 @@ function convertTypeAlias(
                 // Note: Get the symbol from the typeName here, NOT the type! The type refers to this alias,
                 // not the type alias we want to convert.
                 const type = context.getTypeAtLocation(declaration.type.typeName);
-                const aliasedSymbol = type?.aliasSymbol ?? type?.getSymbol() ?? declaration.type.typeName.symbol;
+                const aliasedSymbol = type?.getAliasSymbol() ?? type?.getSymbol() ??
+                    context.getSymbolAtLocation(declaration.type.typeName);
                 if (aliasedSymbol) {
                     convertSymbol(context, aliasedSymbol, exportSymbol || symbol);
                     return;
@@ -421,13 +420,8 @@ function convertTypeAlias(
         reflection.typeParameters = declaration.typeParameters?.map((param) =>
             createTypeParamReflection(param, context.withScope(reflection))
         );
-    } else if (
-        ts.isJSDocTypedefTag(declaration) ||
-        ts.isJSDocEnumTag(declaration)
-    ) {
-        convertJsDocAlias(context, symbol, declaration, exportSymbol);
     } else {
-        convertJsDocCallback(context, symbol, declaration, exportSymbol);
+        convertJsDocAlias(context, symbol, declaration, exportSymbol);
     }
 }
 
@@ -517,7 +511,7 @@ function convertTypeAliasAsInterface(
 
     const type = context.checker.getTypeAtLocation(declaration);
 
-    if (type.getFlags() & ts.TypeFlags.Union) {
+    if (type.flags & ts.TypeFlags.Union) {
         context.logger.warn(
             i18n.converting_union_as_interface(),
             declaration,
@@ -529,11 +523,7 @@ function convertTypeAliasAsInterface(
 
     // And type arguments
     if (declaration.typeParameters) {
-        reflection.typeParameters = declaration.typeParameters.map((param) => {
-            const declaration = param.symbol?.declarations?.[0];
-            assert(declaration && ts.isTypeParameterDeclaration(declaration));
-            return createTypeParamReflection(declaration, rc);
-        });
+        reflection.typeParameters = declaration.typeParameters.map((param) => createTypeParamReflection(param, rc));
     }
 
     // And maybe call signatures
@@ -571,7 +561,7 @@ function convertFunctionOrMethod(
         }
     }
 
-    const declarations = symbol.getDeclarations()?.filter(ts.isFunctionLike) ?? [];
+    const declarations = ts.getDeclarations(symbol)?.filter(ts.isFunctionLike) ?? [];
 
     // Don't do anything if we inherited this method and it is private.
     if (
@@ -586,13 +576,12 @@ function convertFunctionOrMethod(
         return;
     }
 
-    const locationDeclaration = symbol.parent
-        ?.getDeclarations()
+    const locationDeclaration = ts.getDeclarations(symbol.getParent())
         ?.find(
             (d) => ts.isClassDeclaration(d) || ts.isInterfaceDeclaration(d),
         ) ??
-        symbol.parent?.getDeclarations()?.[0]?.getSourceFile() ??
-        symbol.getDeclarations()?.[0]?.getSourceFile();
+        ts.getDeclarations(symbol.getParent())?.[0]?.getSourceFile() ??
+        ts.getDeclarations(symbol)?.[0]?.getSourceFile();
     assert(locationDeclaration, "Missing declaration context");
 
     const type = context.checker.getTypeOfSymbolAtLocation(
@@ -612,9 +601,9 @@ function convertFunctionOrMethod(
         void 0,
     );
 
-    if (symbol.declarations?.length && isMethod) {
+    if (ts.getDeclarations(symbol)?.length && isMethod) {
         // All method signatures must have the same modifier flags.
-        setModifiers(symbol, symbol.declarations[0], reflection);
+        setModifiers(symbol, ts.getDeclarations(symbol)[0], reflection);
     }
     context.finalizeDeclarationReflection(reflection);
 
@@ -643,8 +632,7 @@ function convertClassOrInterface(
         void 0,
     );
 
-    const classDeclaration = symbol
-        .getDeclarations()
+    const classDeclaration = ts.getDeclarations(symbol)
         ?.find((d) => ts.isClassDeclaration(d) || ts.isFunctionDeclaration(d));
     if (classDeclaration) setModifiers(symbol, classDeclaration, reflection);
 
@@ -655,8 +643,7 @@ function convertClassOrInterface(
     assert(instanceType.isClassOrInterface());
 
     // We might do some inheritance - do this first so that it's set when converting properties
-    const declarations = symbol
-        .getDeclarations()
+    const declarations = ts.getDeclarations(symbol)
         ?.filter(
             (d): d is ts.InterfaceDeclaration | ts.ClassDeclaration =>
                 ts.isInterfaceDeclaration(d) || ts.isClassDeclaration(d),
@@ -665,7 +652,7 @@ function convertClassOrInterface(
     const extendedTypes = getHeritageTypes(
         declarations,
         ts.SyntaxKind.ExtendsKeyword,
-    ).map((t) => context.converter.convertType(reflectionContext, t));
+    ).map((t) => context.converter.convertType(reflectionContext, t as ts.Node as ts.TypeNode));
     if (extendedTypes.length) {
         reflection.extendedTypes = extendedTypes;
     }
@@ -673,7 +660,7 @@ function convertClassOrInterface(
     const implementedTypes = getHeritageTypes(
         declarations,
         ts.SyntaxKind.ImplementsKeyword,
-    ).map((t) => context.converter.convertType(reflectionContext, t));
+    ).map((t) => context.converter.convertType(reflectionContext, t as ts.Node as ts.TypeNode));
     if (implementedTypes.length) {
         reflection.implementedTypes = implementedTypes;
     }
@@ -681,9 +668,10 @@ function convertClassOrInterface(
     context.finalizeDeclarationReflection(reflection);
 
     // Convert type parameters early so that we get access them when converting the constructors if any
-    if (instanceType.typeParameters) {
-        reflection.typeParameters = instanceType.typeParameters.map((param) => {
-            const declaration = param.symbol.declarations?.[0];
+    const typeParameters = instanceType.getTypeParameters();
+    if (typeParameters.length) {
+        reflection.typeParameters = typeParameters.map((param) => {
+            const declaration = ts.getDeclarations(param.getSymbol())[0] as ts.Declaration | undefined;
             assert(declaration && ts.isTypeParameterDeclaration(declaration));
             return createTypeParamReflection(declaration, reflectionContext);
         });
@@ -710,17 +698,18 @@ function convertClassOrInterface(
         reflectionContext.shouldBeStatic = false;
 
         const ctors = staticType.getConstructSignatures();
+        const ctorDeclaration = ctors[0]?.declaration?.resolve();
 
         const constructMember = reflectionContext.createDeclarationReflection(
             ReflectionKind.Constructor,
-            ctors[0]?.declaration?.symbol,
+            ctorDeclaration && ts.getSymbolOfNode(ctorDeclaration),
             void 0,
             "constructor",
         );
 
         // Modifiers are the same for all constructors
-        if (ctors.length && ctors[0].declaration) {
-            setModifiers(symbol, ctors[0].declaration, constructMember);
+        if (ctorDeclaration) {
+            setModifiers(symbol, ctorDeclaration, constructMember);
         }
 
         context.finalizeDeclarationReflection(constructMember);
@@ -779,7 +768,7 @@ function convertProperty(
         return convertVariable(context, symbol, exportSymbol);
     }
 
-    const declarations = symbol.getDeclarations() ?? [];
+    const declarations = ts.getDeclarations(symbol) ?? [];
 
     // Don't do anything if we inherited this property and it is private.
     if (
@@ -803,7 +792,7 @@ function convertProperty(
         type.getCallSignatures().length &&
         declarations.length &&
         declarations.every(
-            (decl) => ts.isMethodSignature(decl) || ts.isMethodDeclaration(decl),
+            (decl) => ts.isMethodSignatureDeclaration(decl) || ts.isMethodDeclaration(decl),
         )
     ) {
         return convertFunctionOrMethod(context, symbol, exportSymbol);
@@ -828,6 +817,15 @@ function convertProperty(
         }
     }
 
+    // The assignment of a function to a property, `fn.prop = () => {}`,
+    // makes a method.
+    if (
+        declarations.length &&
+        declarations.every((decl) => ts.isPropertyAccessExpression(decl) && shouldAutomaticallyConvertAsFunction(decl))
+    ) {
+        return convertFunctionOrMethod(context, symbol, exportSymbol);
+    }
+
     const reflection = context.createDeclarationReflection(
         context.scope.kindOf(ReflectionKind.VariableContainer)
             ? ReflectionKind.Variable
@@ -836,14 +834,14 @@ function convertProperty(
         exportSymbol,
     );
 
-    const declaration = symbol.getDeclarations()?.[0];
+    const declaration = ts.getDeclarations(symbol)?.[0];
     let parameterTypeNode: ts.TypeNode | undefined;
 
     if (
         declaration &&
         (ts.isPropertyDeclaration(declaration) ||
-            ts.isPropertySignature(declaration) ||
-            ts.isParameter(declaration) ||
+            ts.isPropertySignatureDeclaration(declaration) ||
+            ts.isParameterDeclaration(declaration) ||
             ts.isPropertyAccessExpression(declaration) ||
             ts.isPropertyAssignment(declaration))
     ) {
@@ -896,13 +894,12 @@ function convertArrowAsMethod(
 
     const rc = context.withScope(reflection);
 
-    const locationDeclaration = symbol.parent
-        ?.getDeclarations()
+    const locationDeclaration = ts.getDeclarations(symbol.getParent())
         ?.find(
             (d) => ts.isClassDeclaration(d) || ts.isInterfaceDeclaration(d),
         ) ??
-        symbol.parent?.getDeclarations()?.[0]?.getSourceFile() ??
-        symbol.getDeclarations()?.[0]?.getSourceFile();
+        ts.getDeclarations(symbol.getParent())?.[0]?.getSourceFile() ??
+        ts.getDeclarations(symbol)?.[0]?.getSourceFile();
     assert(locationDeclaration, "Missing declaration context");
 
     const type = context.checker.getTypeOfSymbolAtLocation(
@@ -933,7 +930,7 @@ function convertConstructor(context: Context, symbol: ts.Symbol): undefined {
 
     const reflectionContext = context.withScope(reflection);
 
-    const declarations = symbol.getDeclarations()?.filter(ts.isConstructorDeclaration) ?? [];
+    const declarations = ts.getDeclarations(symbol)?.filter(ts.isConstructorDeclaration) ?? [];
     const signatures = declarations.map((decl) => {
         const sig = context.checker.getSignatureFromDeclaration(decl);
         assert(sig);
@@ -1019,7 +1016,7 @@ function convertVariable(
         return convertTypeAliasFromValueDeclaration(context, symbol, exportSymbol, ReflectionKind.Variable);
     }
 
-    const declaration = symbol.getDeclarations()?.[0];
+    const declaration = ts.getDeclarations(symbol)?.[0];
 
     const comment = context.getComment(symbol, ReflectionKind.Variable);
     const type = declaration
@@ -1103,7 +1100,7 @@ function convertVariable(
 }
 
 function isEnumLike(
-    checker: ts.TypeChecker,
+    checker: ts.Checker,
     type: ts.Type,
     location?: ts.Node,
 ) {
@@ -1137,13 +1134,13 @@ function convertVariableAsEnum(
     context.finalizeDeclarationReflection(reflection);
     const rc = context.withScope(reflection);
 
-    const declaration = symbol.valueDeclaration;
+    const declaration = ts.getValueDeclaration(symbol);
     if (!declaration) {
         context.logger.error(
             i18n.converting_0_as_enum_requires_value_declaration(
                 symbol.name,
             ),
-            symbol.declarations?.[0],
+            ts.getDeclarations(symbol)?.[0],
         );
         return;
     }
@@ -1198,11 +1195,10 @@ function convertVariableAsFunction(
     symbol: ts.Symbol,
     exportSymbol?: ts.Symbol,
 ) {
-    const declaration = symbol
-        .getDeclarations()
+    const declaration = ts.getDeclarations(symbol)
         ?.find(ts.isVariableDeclaration);
 
-    const accessDeclaration = declaration ?? symbol.valueDeclaration;
+    const accessDeclaration = declaration ?? ts.getValueDeclaration(symbol);
 
     const type = accessDeclaration
         ? context.checker.getTypeOfSymbolAtLocation(symbol, accessDeclaration)
@@ -1267,7 +1263,7 @@ function convertFunctionProperties(
         type.getProperties().length &&
         (hasAllFlags(symbol.flags, nsFlags) ||
             !hasAnyFlag(symbol.flags, nsFlags)) &&
-        !symbol.declarations?.some(ts.isModuleDeclaration)
+        !ts.getDeclarations(symbol)?.some(ts.isModuleDeclaration)
     ) {
         convertSymbols(context, type.getProperties());
 
@@ -1291,19 +1287,19 @@ function convertSymbolAsClass(
 
     context.finalizeDeclarationReflection(reflection);
 
-    if (!symbol.valueDeclaration) {
+    if (!ts.getValueDeclaration(symbol)) {
         context.logger.error(
             i18n.converting_0_as_class_requires_value_declaration(
                 symbol.name,
             ),
-            symbol.declarations?.[0],
+            ts.getDeclarations(symbol)?.[0],
         );
         return;
     }
 
     const type = context.checker.getTypeOfSymbolAtLocation(
         symbol,
-        symbol.valueDeclaration,
+        ts.getValueDeclaration(symbol)!,
     );
 
     rc.shouldBeStatic = true;
@@ -1321,16 +1317,17 @@ function convertSymbolAsClass(
 
     const ctors = type.getConstructSignatures();
     if (ctors.length) {
+        const ctorDeclaration = ctors[0]?.declaration?.resolve();
         const constructMember = rc.createDeclarationReflection(
             ReflectionKind.Constructor,
-            ctors[0]?.declaration?.symbol,
+            ctorDeclaration && ts.getSymbolOfNode(ctorDeclaration),
             void 0,
             "constructor",
         );
 
         // Modifiers are the same for all constructors
-        if (ctors.length && ctors[0].declaration) {
-            setModifiers(symbol, ctors[0].declaration, constructMember);
+        if (ctorDeclaration) {
+            setModifiers(symbol, ctorDeclaration, constructMember);
         }
 
         context.finalizeDeclarationReflection(constructMember);
@@ -1356,7 +1353,7 @@ function convertSymbolAsClass(
             i18n.converting_0_as_class_without_construct_signatures(
                 reflection.getFriendlyFullName(),
             ),
-            symbol.valueDeclaration,
+            ts.getValueDeclaration(symbol),
         );
     }
 
@@ -1379,7 +1376,7 @@ function convertAccessor(
     );
     const rc = context.withScope(reflection);
 
-    const declaration = symbol.getDeclarations()?.[0];
+    const declaration = ts.getDeclarations(symbol)?.[0];
     if (declaration) {
         setModifiers(symbol, declaration, reflection);
 
@@ -1400,7 +1397,7 @@ function convertAccessor(
 
     context.finalizeDeclarationReflection(reflection);
 
-    const getDeclaration = symbol.getDeclarations()?.find(ts.isGetAccessor);
+    const getDeclaration = ts.getDeclarations(symbol)?.find(ts.isGetAccessorDeclaration);
     if (getDeclaration) {
         const signature = context.checker.getSignatureFromDeclaration(getDeclaration);
         if (signature) {
@@ -1414,7 +1411,7 @@ function convertAccessor(
         }
     }
 
-    const setDeclaration = symbol.getDeclarations()?.find(ts.isSetAccessor);
+    const setDeclaration = ts.getDeclarations(symbol)?.find(ts.isSetAccessorDeclaration);
     if (setDeclaration) {
         const signature = context.checker.getSignatureFromDeclaration(setDeclaration);
         if (signature) {
@@ -1435,7 +1432,7 @@ function isInherited(context: Context, symbol: ts.Symbol) {
     // types don't get symbols if they are inferred.
     if (!parentSymbol) return false;
 
-    const parents = parentSymbol.declarations?.slice() || [];
+    const parents = ts.getDeclarations(parentSymbol)?.slice() || [];
     const constructorDecls = parents.flatMap((parent) =>
         ts.isClassDeclaration(parent)
             ? parent.members.filter(ts.isConstructorDeclaration)
@@ -1444,7 +1441,7 @@ function isInherited(context: Context, symbol: ts.Symbol) {
     parents.push(...constructorDecls);
 
     return (
-        parents.some((d) => symbol.getDeclarations()?.some((d2) => d2.parent === d)) === false
+        parents.some((d) => ts.getDeclarations(symbol)?.some((d2) => d2.parent === d)) === false
     );
 }
 
@@ -1463,7 +1460,7 @@ function setModifiers(
     if (
         ts.isMethodDeclaration(declaration) ||
         ts.isPropertyDeclaration(declaration) ||
-        ts.isAccessor(declaration)
+        ts.isAccessorDeclaration(declaration)
     ) {
         if (ts.isPrivateIdentifier(declaration.name)) {
             reflection.setFlag(ReflectionFlag.Private);
@@ -1484,7 +1481,7 @@ function setModifiers(
     );
     reflection.setFlag(
         ReflectionFlag.Readonly,
-        hasAllFlags(ts.getCheckFlags(symbol), ts.CheckFlags.Readonly) ||
+        hasAllFlags(symbol.checkFlags, ts.CheckFlags.Readonly) ||
             hasAllFlags(modifiers, ts.ModifierFlags.Readonly),
     );
     reflection.setFlag(
@@ -1516,7 +1513,9 @@ function setSymbolModifiers(symbol: ts.Symbol, reflection: Reflection) {
 function shouldAutomaticallyConvertAsFunction(node: ts.Declaration): boolean {
     // const fn = () => {}
     if (ts.isVariableDeclaration(node)) {
-        if (node.type || !node.initializer) return false;
+        // In JavaScript, the parser makes the type node from a JSDoc tag.
+        const hasType = node.type && !(node.type.flags & ts.NodeFlags.Reparsed);
+        if (hasType || !node.initializer) return false;
 
         return isFunctionLikeInitializer(node.initializer);
     }
@@ -1561,9 +1560,9 @@ function isFunctionLikeInitializer(node: ts.Expression): boolean {
 function isTypeOnlyExport(symbol: ts.Symbol | undefined): boolean {
     if (!symbol) return false;
 
-    const declaration = symbol.declarations?.[0];
+    const declaration = ts.getDeclarations(symbol)?.[0];
     if (!declaration) return false;
     if (!ts.isExportSpecifier(declaration)) return false;
 
-    return declaration.isTypeOnly || declaration.parent.parent.isTypeOnly;
+    return declaration.isTypeOnly || (declaration.parent.parent as ts.ExportDeclaration).isTypeOnly;
 }

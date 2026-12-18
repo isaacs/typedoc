@@ -1,6 +1,6 @@
 import { afterEach, assert, describe, test } from "ubqtest";
 import "./setup.js";
-import ts from "typescript";
+import { ts } from "#node-utils";
 import type { CommentParserConfig } from "../lib/converter/comments/index.js";
 
 import { lexBlockComment } from "../lib/converter/comments/blockLexer.js";

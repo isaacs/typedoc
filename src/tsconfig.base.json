@@ -8,9 +8,9 @@
         // can't be fully resolved by TypeScript
         "customConditions": ["typedoc-ts"],
 
-        // Add our `ts` internal types
+        // Add our local type declarations
         "typeRoots": ["../node_modules/@types", "./@types"],
-        "types": ["node", "lunr", "shiki", "ts-internal"],
+        "types": ["node", "lunr", "shiki"],
         // Speed up dev compilation time
         "incremental": true,
         "skipLibCheck": false,

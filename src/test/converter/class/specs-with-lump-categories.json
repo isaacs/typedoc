@@ -293,7 +293,7 @@
                     ]
                 },
                 {
-                    "id": 6,
+                    "id": 2,
                     "name": "fakePrivateVariable",
                     "variant": "declaration",
                     "kind": 32,
@@ -324,7 +324,7 @@
                     "defaultValue": "\"test\""
                 },
                 {
-                    "id": 7,
+                    "id": 3,
                     "name": "fakeProtectedVariable",
                     "variant": "declaration",
                     "kind": 32,
@@ -355,7 +355,7 @@
                     "defaultValue": "\"test\""
                 },
                 {
-                    "id": 2,
+                    "id": 4,
                     "name": "fakePrivateFunction",
                     "variant": "declaration",
                     "kind": 64,
@@ -372,7 +372,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 3,
+                            "id": 5,
                             "name": "fakePrivateFunction",
                             "variant": "signature",
                             "kind": 4096,
@@ -403,7 +403,7 @@
                     ]
                 },
                 {
-                    "id": 4,
+                    "id": 6,
                     "name": "fakeProtectedFunction",
                     "variant": "declaration",
                     "kind": 64,
@@ -420,7 +420,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 5,
+                            "id": 7,
                             "name": "fakeProtectedFunction",
                             "variant": "signature",
                             "kind": 4096,
@@ -461,15 +461,15 @@
                 {
                     "title": "Variables",
                     "children": [
-                        6,
-                        7
+                        2,
+                        3
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        2,
-                        4
+                        4,
+                        6
                     ]
                 }
             ],
@@ -596,7 +596,7 @@
                                         "type": "reference",
                                         "target": 86,
                                         "name": "Abstract",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -687,7 +687,7 @@
                                         "type": "reference",
                                         "target": 75,
                                         "name": "ComputedNames",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -825,7 +825,7 @@
                                         "type": "reference",
                                         "target": 63,
                                         "name": "TestAbstractClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -951,7 +951,7 @@
                                         "type": "reference",
                                         "target": 69,
                                         "name": "TestAbstractClassImplementation",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "inheritedFrom": {
                                         "type": "reference",
@@ -1072,7 +1072,7 @@
                             "type": "reference",
                             "target": 63,
                             "name": "TestAbstractClass",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 },
@@ -1149,7 +1149,7 @@
                                         "type": "reference",
                                         "target": 22,
                                         "name": "TestClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -1243,7 +1243,7 @@
                                 "type": "reference",
                                 "target": 22,
                                 "name": "TestClass",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             }
                         },
                         {
@@ -1747,7 +1747,7 @@
                                         "type": "reference",
                                         "target": 38,
                                         "name": "TestSubClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "overwrites": {
                                         "type": "reference",
@@ -1913,7 +1913,7 @@
                                 "type": "reference",
                                 "target": 22,
                                 "name": "TestClass",
-                                "package": "typedoc"
+                                "package": "@isaacs/typedoc"
                             },
                             "inheritedFrom": {
                                 "type": "reference",
@@ -2248,7 +2248,7 @@
                             "type": "reference",
                             "target": 22,
                             "name": "TestClass",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 },
@@ -2276,7 +2276,7 @@
                                         "type": "reference",
                                         "target": 82,
                                         "name": "Ts38PrivateFields",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -2378,7 +2378,7 @@
                                         "type": "reference",
                                         "target": 86,
                                         "name": "Abstract",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -2535,7 +2535,7 @@
                                         "type": "reference",
                                         "target": 95,
                                         "name": "Vector2",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -2786,7 +2786,7 @@
                                         "type": "reference",
                                         "target": 104,
                                         "name": "Vector3",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "overwrites": {
                                         "type": "reference",
@@ -2966,7 +2966,7 @@
                             "type": "reference",
                             "target": 95,
                             "name": "Vector2",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 }
@@ -2997,7 +2997,7 @@
             "flags": {},
             "children": [
                 {
-                    "id": 129,
+                    "id": 116,
                     "name": "DecoratedClass",
                     "variant": "declaration",
                     "kind": 128,
@@ -3012,29 +3012,29 @@
                     },
                     "children": [
                         {
-                            "id": 130,
+                            "id": 117,
                             "name": "constructor",
                             "variant": "declaration",
                             "kind": 512,
                             "flags": {},
                             "signatures": [
                                 {
-                                    "id": 131,
+                                    "id": 118,
                                     "name": "DecoratedClass",
                                     "variant": "signature",
                                     "kind": 16384,
                                     "flags": {},
                                     "type": {
                                         "type": "reference",
-                                        "target": 129,
+                                        "target": 116,
                                         "name": "DecoratedClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
                         },
                         {
-                            "id": 132,
+                            "id": 119,
                             "name": "decoratedMethod",
                             "variant": "declaration",
                             "kind": 2048,
@@ -3049,7 +3049,7 @@
                             ],
                             "signatures": [
                                 {
-                                    "id": 133,
+                                    "id": 120,
                                     "name": "decoratedMethod",
                                     "variant": "signature",
                                     "kind": 4096,
@@ -3082,13 +3082,13 @@
                         {
                             "title": "Constructors",
                             "children": [
-                                130
+                                117
                             ]
                         },
                         {
                             "title": "Methods",
                             "children": [
-                                132
+                                119
                             ]
                         }
                     ],
@@ -3102,7 +3102,7 @@
                     ]
                 },
                 {
-                    "id": 116,
+                    "id": 121,
                     "name": "decoratorAtom",
                     "variant": "declaration",
                     "kind": 64,
@@ -3117,7 +3117,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 117,
+                            "id": 122,
                             "name": "decoratorAtom",
                             "variant": "signature",
                             "kind": 4096,
@@ -3140,7 +3140,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 118,
+                                    "id": 123,
                                     "name": "target",
                                     "variant": "param",
                                     "kind": 32768,
@@ -3157,7 +3157,7 @@
                                     }
                                 },
                                 {
-                                    "id": 119,
+                                    "id": 124,
                                     "name": "propertyKey",
                                     "variant": "param",
                                     "kind": 32768,
@@ -3177,7 +3177,7 @@
                                     }
                                 },
                                 {
-                                    "id": 120,
+                                    "id": 125,
                                     "name": "descriptor",
                                     "variant": "param",
                                     "kind": 32768,
@@ -3208,7 +3208,7 @@
                     ]
                 },
                 {
-                    "id": 124,
+                    "id": 129,
                     "name": "decoratorWithOptions",
                     "variant": "declaration",
                     "kind": 64,
@@ -3223,7 +3223,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 125,
+                            "id": 130,
                             "name": "decoratorWithOptions",
                             "variant": "signature",
                             "kind": 4096,
@@ -3246,7 +3246,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 126,
+                                    "id": 131,
                                     "name": "options",
                                     "variant": "param",
                                     "kind": 32768,
@@ -3262,14 +3262,14 @@
                                     "type": {
                                         "type": "reflection",
                                         "declaration": {
-                                            "id": 127,
+                                            "id": 132,
                                             "name": "__type",
                                             "variant": "declaration",
                                             "kind": 65536,
                                             "flags": {},
                                             "children": [
                                                 {
-                                                    "id": 128,
+                                                    "id": 133,
                                                     "name": "name",
                                                     "variant": "declaration",
                                                     "kind": 1024,
@@ -3300,7 +3300,7 @@
                                                 {
                                                     "title": "Properties",
                                                     "children": [
-                                                        128
+                                                        133
                                                     ]
                                                 }
                                             ]
@@ -3322,7 +3322,7 @@
                     ]
                 },
                 {
-                    "id": 121,
+                    "id": 126,
                     "name": "decoratorWithParam",
                     "variant": "declaration",
                     "kind": 64,
@@ -3337,7 +3337,7 @@
                     ],
                     "signatures": [
                         {
-                            "id": 122,
+                            "id": 127,
                             "name": "decoratorWithParam",
                             "variant": "signature",
                             "kind": 4096,
@@ -3360,7 +3360,7 @@
                             ],
                             "parameters": [
                                 {
-                                    "id": 123,
+                                    "id": 128,
                                     "name": "value",
                                     "variant": "param",
                                     "kind": 32768,
@@ -3397,15 +3397,15 @@
                 {
                     "title": "Classes",
                     "children": [
-                        129
+                        116
                     ]
                 },
                 {
                     "title": "Functions",
                     "children": [
-                        116,
-                        124,
-                        121
+                        121,
+                        129,
+                        126
                     ]
                 }
             ],
@@ -3449,7 +3449,7 @@
                                         "type": "reference",
                                         "target": 162,
                                         "name": "EventDispatcher",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -4176,7 +4176,7 @@
                                                 "type": "reference",
                                                 "target": 168,
                                                 "name": "T",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "qualifiedName": "GenericClass.T",
                                                 "refersToTypeParameter": true
                                             }
@@ -4190,13 +4190,13 @@
                                                 "type": "reference",
                                                 "target": 168,
                                                 "name": "T",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "qualifiedName": "GenericClass.T",
                                                 "refersToTypeParameter": true
                                             }
                                         ],
                                         "name": "GenericClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -4229,7 +4229,7 @@
                                 "type": "reference",
                                 "target": 168,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "qualifiedName": "GenericClass.T",
                                 "refersToTypeParameter": true
                             }
@@ -4264,7 +4264,7 @@
                                     "type": "reference",
                                     "target": 168,
                                     "name": "T",
-                                    "package": "typedoc",
+                                    "package": "@isaacs/typedoc",
                                     "qualifiedName": "GenericClass.T",
                                     "refersToTypeParameter": true
                                 }
@@ -4322,7 +4322,7 @@
                                         "type": "reference",
                                         "target": 168,
                                         "name": "T",
-                                        "package": "typedoc",
+                                        "package": "@isaacs/typedoc",
                                         "qualifiedName": "GenericClass.T",
                                         "refersToTypeParameter": true
                                     }
@@ -4461,7 +4461,7 @@
                                         "type": "reference",
                                         "target": 177,
                                         "name": "NonGenericClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     },
                                     "inheritedFrom": {
                                         "type": "reference",
@@ -4659,7 +4659,7 @@
                                 }
                             ],
                             "name": "GenericClass",
-                            "package": "typedoc"
+                            "package": "@isaacs/typedoc"
                         }
                     ]
                 }
@@ -4713,7 +4713,7 @@
                                         "type": "reference",
                                         "target": 186,
                                         "name": "GetterSetter",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -5114,7 +5114,7 @@
                                                     "type": "reference",
                                                     "target": 206,
                                                     "name": "TestClass",
-                                                    "package": "typedoc"
+                                                    "package": "@isaacs/typedoc"
                                                 }
                                             }
                                         }
@@ -5127,13 +5127,13 @@
                                                 "type": "reference",
                                                 "target": 212,
                                                 "name": "T",
-                                                "package": "typedoc",
+                                                "package": "@isaacs/typedoc",
                                                 "qualifiedName": "GenericClass.T",
                                                 "refersToTypeParameter": true
                                             }
                                         ],
                                         "name": "GenericClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -5156,7 +5156,7 @@
                                 "type": "reference",
                                 "target": 212,
                                 "name": "T",
-                                "package": "typedoc",
+                                "package": "@isaacs/typedoc",
                                 "qualifiedName": "GenericClass.T",
                                 "refersToTypeParameter": true
                             }
@@ -5198,7 +5198,7 @@
                                     "type": "reference",
                                     "target": 206,
                                     "name": "TestClass",
-                                    "package": "typedoc"
+                                    "package": "@isaacs/typedoc"
                                 }
                             }
                         }
@@ -5253,7 +5253,7 @@
                                         "type": "reference",
                                         "target": 206,
                                         "name": "TestClass",
-                                        "package": "typedoc"
+                                        "package": "@isaacs/typedoc"
                                     }
                                 }
                             ]
@@ -5357,975 +5357,975 @@
             ]
         }
     ],
-    "packageName": "typedoc",
+    "packageName": "@isaacs/typedoc",
     "symbolIdMap": {
         "1": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": ""
         },
         "2": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/access.ts",
-            "qualifiedName": "fakePrivateFunction"
-        },
-        "3": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/access.ts",
-            "qualifiedName": "fakePrivateFunction"
-        },
-        "4": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/access.ts",
-            "qualifiedName": "fakeProtectedFunction"
-        },
-        "5": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/access.ts",
-            "qualifiedName": "fakeProtectedFunction"
-        },
-        "6": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "fakePrivateVariable"
         },
-        "7": {
-            "packageName": "typedoc",
+        "3": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "fakeProtectedVariable"
         },
+        "4": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/access.ts",
+            "qualifiedName": "fakePrivateFunction"
+        },
+        "5": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/access.ts",
+            "qualifiedName": "fakePrivateFunction"
+        },
+        "6": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/access.ts",
+            "qualifiedName": "fakeProtectedFunction"
+        },
+        "7": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/access.ts",
+            "qualifiedName": "fakeProtectedFunction"
+        },
         "8": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass"
         },
         "9": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.privateStaticGetter"
         },
         "10": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.privateStaticGetter"
         },
         "13": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakePrivateProperty"
         },
         "14": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakeProtectedProperty"
         },
         "15": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakePrivateMethod"
         },
         "16": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakePrivateMethod"
         },
         "17": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakeProtectedMethod"
         },
         "18": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.fakeProtectedMethod"
         },
         "19": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.privateArrow"
         },
         "20": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/access.ts",
             "qualifiedName": "PrivateClass.privateArrow"
         },
         "21": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": ""
         },
         "22": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass"
         },
         "23": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticProperty"
         },
         "24": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticMethod"
         },
         "25": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticMethod"
         },
         "26": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.__constructor"
         },
         "27": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass"
         },
         "28": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.publicProperty"
         },
         "29": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.privateProperty"
         },
         "30": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.publicMethod"
         },
         "31": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.publicMethod"
         },
         "32": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.protectedMethod"
         },
         "33": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.protectedMethod"
         },
         "34": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.privateMethod"
         },
         "35": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.privateMethod"
         },
         "36": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.arrowMethod"
         },
         "37": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.arrowMethod"
         },
         "38": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass"
         },
         "39": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticProperty"
         },
         "40": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticMethod"
         },
         "41": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.staticMethod"
         },
         "42": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.__constructor"
         },
         "43": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass"
         },
         "44": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "p1"
         },
         "45": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "p2"
         },
         "46": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "p3"
         },
         "47": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "p4"
         },
         "48": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.publicMethod"
         },
         "49": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.publicMethod"
         },
         "50": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.protectedMethod"
         },
         "51": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.protectedMethod"
         },
         "52": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.p2"
         },
         "53": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.p3"
         },
         "54": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.p4"
         },
         "55": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.mergedMethod"
         },
         "56": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.mergedMethod"
         },
         "57": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.publicProperty"
         },
         "58": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.arrowMethod"
         },
         "59": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestClass.arrowMethod"
         },
         "60": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass"
         },
         "61": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.staticMergedMethod"
         },
         "62": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestSubClass.staticMergedMethod"
         },
         "63": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClass"
         },
         "66": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClass.myAbstractProperty"
         },
         "67": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClass.myAbstractMethod"
         },
         "68": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClass.myAbstractMethod"
         },
         "69": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClassImplementation"
         },
         "72": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClassImplementation.myAbstractProperty"
         },
         "73": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClassImplementation.myAbstractMethod"
         },
         "74": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "TestAbstractClassImplementation.myAbstractMethod"
         },
         "75": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "ComputedNames"
         },
         "78": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "ComputedNames.literal2"
         },
         "79": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "ComputedNames.y"
         },
         "80": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "ComputedNames.[toStringTag]"
         },
         "81": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "ComputedNames.literal"
         },
         "82": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "Ts38PrivateFields"
         },
         "85": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "Ts38PrivateFields.#foo"
         },
         "86": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "Abstract"
         },
         "89": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "Abstract.needsImpl"
         },
         "90": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "Abstract.needsImpl"
         },
         "91": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "AbstractMe"
         },
         "92": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "__type"
         },
         "93": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/class.ts",
             "qualifiedName": "__type"
         },
         "94": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": ""
         },
         "95": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2"
         },
         "96": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2.__constructor"
         },
         "97": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2"
         },
         "98": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "x"
         },
         "99": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "y"
         },
         "100": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "name"
         },
         "101": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2.x"
         },
         "102": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2.y"
         },
         "103": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2.name"
         },
         "104": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3"
         },
         "105": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3.__constructor"
         },
         "106": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3"
         },
         "107": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "x"
         },
         "108": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "y"
         },
         "109": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "z"
         },
         "110": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "name"
         },
         "111": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3.y"
         },
         "112": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3.z"
         },
         "113": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector3.name"
         },
         "114": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/constructor-properties.ts",
             "qualifiedName": "Vector2.x"
         },
         "115": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/decorators.ts",
             "qualifiedName": ""
         },
         "116": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorAtom"
-        },
-        "117": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorAtom"
-        },
-        "118": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "target"
-        },
-        "119": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "propertyKey"
-        },
-        "120": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "descriptor"
-        },
-        "121": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorWithParam"
-        },
-        "122": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorWithParam"
-        },
-        "123": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "value"
-        },
-        "124": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorWithOptions"
-        },
-        "125": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "decoratorWithOptions"
-        },
-        "126": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "options"
-        },
-        "127": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "__type"
-        },
-        "128": {
-            "packageName": "typedoc",
-            "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "__type.name"
-        },
-        "129": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/decorators.ts",
             "qualifiedName": "DecoratedClass"
         },
-        "132": {
-            "packageName": "typedoc",
+        "119": {
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/decorators.ts",
             "qualifiedName": "DecoratedClass.decoratedMethod"
+        },
+        "120": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "DecoratedClass.decoratedMethod"
+        },
+        "121": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorAtom"
+        },
+        "122": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorAtom"
+        },
+        "123": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "target"
+        },
+        "124": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "propertyKey"
+        },
+        "125": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "descriptor"
+        },
+        "126": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorWithParam"
+        },
+        "127": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorWithParam"
+        },
+        "128": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "value"
+        },
+        "129": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorWithOptions"
+        },
+        "130": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "decoratorWithOptions"
+        },
+        "131": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "options"
+        },
+        "132": {
+            "packageName": "@isaacs/typedoc",
+            "packagePath": "src/test/converter/class/decorators.ts",
+            "qualifiedName": "__type"
         },
         "133": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/decorators.ts",
-            "qualifiedName": "DecoratedClass.decoratedMethod"
+            "qualifiedName": "__type.name"
         },
         "134": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": ""
         },
         "135": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test"
         },
         "136": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test.on"
         },
         "137": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test.on"
         },
         "138": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "event"
         },
         "139": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "handler"
         },
         "140": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "141": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "142": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "e"
         },
         "143": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test.on"
         },
         "144": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "event"
         },
         "145": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "handler"
         },
         "146": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "147": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "148": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "e"
         },
         "149": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test.on"
         },
         "150": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "event"
         },
         "151": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "handler"
         },
         "152": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "153": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "154": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "e"
         },
         "155": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "Test.on"
         },
         "156": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "event"
         },
         "157": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "handler"
         },
         "158": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "159": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "__type"
         },
         "160": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events-overloads.ts",
             "qualifiedName": "e"
         },
         "161": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events.ts",
             "qualifiedName": ""
         },
         "162": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events.ts",
             "qualifiedName": "EventDispatcher"
         },
         "163": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/events.ts",
             "qualifiedName": "EventDispatcher.EVENT_CLICK"
         },
         "166": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": ""
         },
         "167": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass"
         },
         "168": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.T"
         },
         "169": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.__constructor"
         },
         "170": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass"
         },
         "171": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.T"
         },
         "172": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "value"
         },
         "173": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.value"
         },
         "174": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.values"
         },
         "175": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.getValue"
         },
         "176": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.getValue"
         },
         "177": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "NonGenericClass"
         },
         "178": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.__constructor"
         },
         "179": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "NonGenericClass"
         },
         "180": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "value"
         },
         "181": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.value"
         },
         "182": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.values"
         },
         "183": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.getValue"
         },
         "184": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/generic-class.ts",
             "qualifiedName": "GenericClass.getValue"
         },
         "185": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": ""
         },
         "186": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter"
         },
         "189": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter._name"
         },
         "190": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.name"
         },
         "191": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.name"
         },
         "192": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.name"
         },
         "193": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "value"
         },
         "194": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.readOnlyName"
         },
         "195": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.readOnlyName"
         },
         "196": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.writeOnlyName"
         },
         "197": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.writeOnlyName"
         },
         "198": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "value"
         },
         "199": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "GetterSetter.autoAccessor"
         },
         "200": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "Ts51UnrelatedAccessorTypes"
         },
         "201": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "Ts51UnrelatedAccessorTypes.prop"
         },
         "202": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "Ts51UnrelatedAccessorTypes.prop"
         },
         "203": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "Ts51UnrelatedAccessorTypes.prop"
         },
         "204": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/getter-setter.ts",
             "qualifiedName": "value"
         },
         "205": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": ""
         },
         "206": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "TestClass"
         },
         "209": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "TestClass.a"
         },
         "210": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "TestClass.b"
         },
         "211": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "GenericClass"
         },
         "212": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "GenericClass.T"
         },
         "215": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "GenericClass.T"
         },
         "216": {
-            "packageName": "typedoc",
+            "packageName": "@isaacs/typedoc",
             "packagePath": "src/test/converter/class/type-operator.ts",
             "qualifiedName": "GenericClass.c"
         }

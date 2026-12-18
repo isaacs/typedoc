@@ -99,7 +99,7 @@ function createJsBuild() {
         format: "esm",
         target: "node18",
         external: [
-            "typedoc",
+            "@isaacs/typedoc",
 
             // These imports shouldn't be bundled as they each have their own
             // individual bundle which they'll be resolved to.
@@ -115,6 +115,7 @@ function createJsBuild() {
             "minimatch",
             "yaml",
             "typescript",
+            "typescript/*",
         ],
     });
 }
@@ -247,7 +248,12 @@ export const format = task({
 
 export const rebuildSpecs = task({
     name: "specs",
-    run: () => execa("tsx", ["scripts/rebuild_specs.js"]),
+    // The renderer specs need static/main.js.
+    dependencies: [buildBrowser],
+    run: () =>
+        execa("tsx", ["--tsconfig", "src/lib/tsconfig.json", "scripts/rebuild_specs.js"], {
+            env: { NODE_OPTIONS: "--conditions=typedoc-ts" },
+        }),
 });
 
 export const buildSite = task({

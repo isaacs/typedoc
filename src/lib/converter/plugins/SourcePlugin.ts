@@ -1,4 +1,4 @@
-import ts from "typescript";
+import { ts } from "#node-utils";
 
 import { DeclarationReflection, ReflectionKind, SignatureReflection, SourceReference } from "#models";
 import { getCommonDirectory, normalizePath, Option } from "#node-utils";
@@ -73,7 +73,7 @@ export class SourcePlugin extends ConverterComponent {
         if (this.disableSources || reflection.kindOf(ReflectionKind.TypeLiteral)) return;
 
         const symbol = context.getSymbolFromReflection(reflection);
-        for (const node of symbol?.declarations || []) {
+        for (const node of ts.getDeclarations(symbol) || []) {
             const sourceFile = node.getSourceFile();
             const fileName = normalizePath(sourceFile.fileName);
             this.fileNames.add(fileName);
@@ -82,10 +82,7 @@ export class SourcePlugin extends ConverterComponent {
             if (ts.isSourceFile(node)) {
                 position = { character: 0, line: 0 };
             } else {
-                position = ts.getLineAndCharacterOfPosition(
-                    sourceFile,
-                    getLocationNode(node).getStart(),
-                );
+                position = sourceFile.getLineAndCharacterOfPosition(getLocationNode(node).getStart());
             }
 
             reflection.sources ||= [];
@@ -113,10 +110,7 @@ export class SourcePlugin extends ConverterComponent {
         const fileName = normalizePath(sourceFile.fileName);
         this.fileNames.add(fileName);
 
-        const position = ts.getLineAndCharacterOfPosition(
-            sourceFile,
-            getLocationNode(sig).getStart(),
-        );
+        const position = sourceFile.getLineAndCharacterOfPosition(getLocationNode(sig).getStart());
 
         reflection.sources ||= [];
         reflection.sources.push(
@@ -177,11 +171,11 @@ function replaceSourcesWithParentSources(
     }
 
     const symbol = context.getSymbolFromReflection(refl.parent);
-    if (!symbol?.declarations) {
+    if (!ts.getDeclarations(symbol)) {
         return false;
     }
 
-    for (const decl of symbol.declarations) {
+    for (const decl of ts.getDeclarations(symbol)) {
         const file = decl.getSourceFile();
         const pos = file.getLineAndCharacterOfPosition(decl.pos);
         const end = file.getLineAndCharacterOfPosition(decl.end);
