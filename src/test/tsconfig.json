@@ -2,6 +2,7 @@
     "extends": "../tsconfig.base.json",
     "compilerOptions": {
         "rootDir": ".",
+        "allowImportingTsExtensions": true,
         "outDir": "../../dist/test"
     },
     "references": [

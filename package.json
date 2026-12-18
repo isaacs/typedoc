@@ -52,6 +52,7 @@
     },
     "devDependencies": {
         "@eslint/js": "^10.0.1",
+        "@swc/core": "^1.16.31",
         "@types/lunr": "^2.3.7",
         "@types/markdown-it": "^14.1.2",
         "@types/mocha": "^10.0.10",
@@ -66,7 +67,8 @@
         "semver": "^7.8.5",
         "tsx": "4.23.0",
         "typescript": "6.0.3",
-        "typescript-eslint": "^8.62.1"
+        "typescript-eslint": "^8.62.1",
+        "ubqtest": "^1.10.0"
     },
     "files": [
         "/bin",
@@ -146,5 +148,8 @@
         "ignoredBuiltDependencies": [
             "puppeteer"
         ]
+    },
+    "ubq": {
+        "transform": "swc"
     }
 }

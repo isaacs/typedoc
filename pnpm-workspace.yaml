@@ -1,0 +1,7 @@
+allowBuilds:
+  '@swc/core': false
+  dprint: true
+  esbuild: true
+  puppeteer: false
+minimumReleaseAgeExclude:
+  - ubqtest@1.10.0
