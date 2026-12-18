@@ -58,7 +58,7 @@ TypeDoc has tests for individual utilities and some components, but the majority
 
 If changing the behavior of a converter or resolver, it should be possible to modify one of the existing tests under `src/test/converter`.
 Bug fixes or feature additions which need to change one of the `specs*.json` files should run `pnpm rebuild_specs [converter|renderer] [converter filter]` to run the current build of TypeDoc on the source files and generate new specs.
-For other components, we use [Mocha](https://mochajs.org/) to write tests.
+For other components, we use [ubq](https://ubq.dev/) to write tests.
 
 ### Running the Visual Regression Tests
 

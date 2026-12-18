@@ -1,4 +1,5 @@
-import { deepEqual as equal } from "assert/strict";
+import { assert, beforeAll, describe, test } from "ubqtest";
+import "../../setup.js";
 import { join } from "path";
 import ts from "typescript";
 import { TSDocDefaults as defaults } from "#node-utils";
@@ -23,11 +24,11 @@ describe("tsdoc-defaults.ts", () => {
             .sort((a, b) => a.localeCompare(b));
     }
 
-    before(() => {
-        equal(tsdoc.error, undefined);
+    beforeAll(() => {
+        assert.deepEqual(tsdoc.error, undefined);
     });
 
-    it("Should expose the same block tags as the tsdoc.json file", () => {
+    test("Should expose the same block tags as the tsdoc.json file", () => {
         const tsdocTags = tagsByKind("block");
 
         const typedocTags = defaults.blockTags
@@ -39,53 +40,53 @@ describe("tsdoc-defaults.ts", () => {
         // an inline tag.
         typedocTags.splice(typedocTags.indexOf("@inheritDoc"), 1);
 
-        equal(tsdocTags, typedocTags);
+        assert.deepEqual(tsdocTags, typedocTags);
     });
 
-    it("Should expose the same modifier tags as the tsdoc.json file", () => {
+    test("Should expose the same modifier tags as the tsdoc.json file", () => {
         const tsdocTags = tagsByKind("modifier");
 
         const typedocTags = defaults.modifierTags
             .filter((t) => !defaults.tsdocModifierTags.includes(t as never))
             .sort((a, b) => a.localeCompare(b));
 
-        equal(tsdocTags, typedocTags);
+        assert.deepEqual(tsdocTags, typedocTags);
     });
 
-    it("Should expose the same inline tags as the tsdoc.json file", () => {
+    test("Should expose the same inline tags as the tsdoc.json file", () => {
         const tsdocTags = tagsByKind("inline");
 
         const typedocTags = defaults.inlineTags
             .filter((t) => !defaults.tsdocInlineTags.includes(t as never))
             .sort((a, b) => a.localeCompare(b));
 
-        equal(tsdocTags, typedocTags);
+        assert.deepEqual(tsdocTags, typedocTags);
     });
 
     const allDocumentedTags = getDocumentedTags();
 
-    it("Should only include block tags which are documented on the website", () => {
+    test("Should only include block tags which are documented on the website", () => {
         const tags: string[] = [...defaults.blockTags].sort();
         const documentedTags = allDocumentedTags
             .filter((tag) => tags.includes(tag))
             .sort();
-        equal(tags, documentedTags);
+        assert.deepEqual(tags, documentedTags);
     });
 
-    it("Should only include modifier tags which are documented on the website", () => {
+    test("Should only include modifier tags which are documented on the website", () => {
         const tags: string[] = [...defaults.modifierTags].sort();
         const documentedTags = allDocumentedTags
             .filter((tag) => tags.includes(tag))
             .sort();
-        equal(tags, documentedTags);
+        assert.deepEqual(tags, documentedTags);
     });
 
-    it("Should only include inline tags which are documented on the website", () => {
+    test("Should only include inline tags which are documented on the website", () => {
         const tags: string[] = [...defaults.inlineTags].sort();
         const documentedTags = allDocumentedTags
             .filter((tag) => tags.includes(tag))
             .sort();
-        equal(tags, documentedTags);
+        assert.deepEqual(tags, documentedTags);
     });
 });
 

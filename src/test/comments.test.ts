@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { afterEach, assert, describe, test } from "ubqtest";
+import "./setup.js";
 import ts from "typescript";
 import type { CommentParserConfig } from "../lib/converter/comments/index.js";
 
@@ -28,62 +29,62 @@ describe("Block Comment Lexer", () => {
         });
     }
 
-    it("Should handle an empty comment", () => {
+    test("Should handle an empty comment", () => {
         const tokens = lex("/**/");
-        equal(tokens, []);
+        assert.deepEqual(tokens, []);
 
         const tokens2 = lex("/***/");
-        equal(tokens2, []);
+        assert.deepEqual(tokens2, []);
 
         const tokens3 = lex("/**  */");
-        equal(tokens3, []);
+        assert.deepEqual(tokens3, []);
     });
 
-    it("Should handle a trivial comment", () => {
+    test("Should handle a trivial comment", () => {
         const tokens = lex("/** Comment */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 4 },
         ]);
     });
 
-    it("Should handle a multiline comment without stars", () => {
+    test("Should handle a multiline comment without stars", () => {
         const tokens = lex("/* Comment\nNext line */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 3 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 10 },
             { kind: TokenSyntaxKind.Text, text: "Next line", pos: 11 },
         ]);
     });
 
-    it("Should handle a multiline comment with stars", () => {
+    test("Should handle a multiline comment with stars", () => {
         const tokens = lex("/*\n * Comment\n * Next line */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 6 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 13 },
             { kind: TokenSyntaxKind.Text, text: "Next line", pos: 17 },
         ]);
     });
 
-    it("Should handle an indented comment with stars", () => {
+    test("Should handle an indented comment with stars", () => {
         const tokens = lex(`/**
             * Text
             */`);
 
-        equal(tokens, [{ kind: TokenSyntaxKind.Text, text: "Text", pos: 18 }]);
+        assert.deepEqual(tokens, [{ kind: TokenSyntaxKind.Text, text: "Text", pos: 18 }]);
     });
 
-    it("Should handle an indented comment without stars", () => {
+    test("Should handle an indented comment without stars", () => {
         const tokens = lex(`/*
             Text
             */`);
 
-        equal(tokens, [{ kind: TokenSyntaxKind.Text, text: "Text", pos: 15 }]);
+        assert.deepEqual(tokens, [{ kind: TokenSyntaxKind.Text, text: "Text", pos: 15 }]);
     });
 
-    it("Should handle a list within a comment without stars", () => {
+    test("Should handle a list within a comment without stars", () => {
         const tokens = lex(
             dedent(`
             /*
@@ -93,7 +94,7 @@ describe("Block Comment Lexer", () => {
         `),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment start", pos: 4 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 17 },
             {
@@ -104,7 +105,7 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle higher detected indentation than the rest of the comment", () => {
+    test("Should handle higher detected indentation than the rest of the comment", () => {
         const tokens = lex(
             dedent(`
         /*
@@ -114,14 +115,14 @@ describe("Block Comment Lexer", () => {
         `),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "A", pos: 8 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 9 },
             { kind: TokenSyntaxKind.Text, text: "B", pos: 10 },
         ]);
     });
 
-    it("Should handle a comment with stars missing a space", () => {
+    test("Should handle a comment with stars missing a space", () => {
         const tokens = lex(
             dedent(`
             /*
@@ -131,37 +132,37 @@ describe("Block Comment Lexer", () => {
             `),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "A", pos: 6 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 7 },
             { kind: TokenSyntaxKind.Text, text: "B", pos: 10 },
         ]);
     });
 
-    it("Should handle braces", () => {
+    test("Should handle braces", () => {
         const tokens = lex("/* {} */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 3 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 4 },
         ]);
     });
 
-    it("Should handle escaping braces", () => {
+    test("Should handle escaping braces", () => {
         const tokens = lex("/* \\{\\} */");
 
-        equal(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 3 }]);
+        assert.deepEqual(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 3 }]);
     });
 
-    it("Should allow escaping slashes", () => {
+    test("Should allow escaping slashes", () => {
         const tokens = lex("/* Text *\\/ */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text */", pos: 3 },
         ]);
     });
 
-    it("Should allow escaping slashes in code blocks", () => {
+    test("Should allow escaping slashes in code blocks", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -172,7 +173,7 @@ describe("Block Comment Lexer", () => {
             `),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Code,
                 text: "```ts\n/* inner block comment */\n```",
@@ -181,18 +182,18 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should pass through unknown escapes", () => {
+    test("Should pass through unknown escapes", () => {
         const tokens = lex("/* \\\\ \\n */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "\\\\ \\n", pos: 3 },
         ]);
     });
 
-    it("Should recognize tags", () => {
+    test("Should recognize tags", () => {
         const tokens = lex("/* @tag @a @abc234 @abc-234 */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@tag", pos: 3 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 7 },
             { kind: TokenSyntaxKind.Tag, text: "@a", pos: 8 },
@@ -203,30 +204,30 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should not indiscriminately create tags", () => {
+    test("Should not indiscriminately create tags", () => {
         const tokens = lex("/* @123 @@ @ */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "@123 @@ @", pos: 3 },
         ]);
     });
 
-    it("Should allow escaping @ to prevent a tag creation", () => {
+    test("Should allow escaping @ to prevent a tag creation", () => {
         const tokens = lex("/* not a \\@tag */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "not a @tag", pos: 3 },
         ]);
     });
 
-    it("Should not mistake an email for a modifier tag", () => {
+    test("Should not mistake an email for a modifier tag", () => {
         const tokens = lex("/* test@example.com */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test@example.com", pos: 3 },
         ]);
     });
 
-    it("Should not mistake a scoped package for a tag", () => {
+    test("Should not mistake a scoped package for a tag", () => {
         const tokens = lex("/* @typescript-eslint/parser @jest/globals */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "@typescript-eslint/parser @jest/globals",
@@ -235,25 +236,25 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping @ in an email", () => {
+    test("Should allow escaping @ in an email", () => {
         const tokens = lex("/* test\\@example.com */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test@example.com", pos: 3 },
         ]);
     });
 
-    it("Should allow inline code", () => {
+    test("Should allow inline code", () => {
         const tokens = lex("/* test `code` after */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             { kind: TokenSyntaxKind.Code, text: "`code`", pos: 8 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 14 },
         ]);
     });
 
-    it("Should allow inline code with multiple ticks", () => {
+    test("Should allow inline code with multiple ticks", () => {
         const tokens = lex("/* test ```not ```` closed``` after */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             {
                 kind: TokenSyntaxKind.Code,
@@ -264,16 +265,16 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping ticks", () => {
+    test("Should allow escaping ticks", () => {
         const tokens = lex("/* test `\\`` after */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             { kind: TokenSyntaxKind.Code, text: "`\\``", pos: 8 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 12 },
         ]);
     });
 
-    it("Should handle stars within code", () => {
+    test("Should handle stars within code", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -283,7 +284,7 @@ describe("Block Comment Lexer", () => {
              */`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Code,
                 text: "```ts\n  test()\n```",
@@ -292,7 +293,7 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should indent code without stars", () => {
+    test("Should indent code without stars", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -302,7 +303,7 @@ describe("Block Comment Lexer", () => {
             */`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Code,
                 text: "```ts\n  test()\n```",
@@ -311,14 +312,14 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should treat unclosed inline code as text", () => {
+    test("Should treat unclosed inline code as text", () => {
         const tokens = lex("/* text ` still text */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "text ` still text", pos: 3 },
         ]);
     });
 
-    it("Should treat unclosed code blocks as code", () => {
+    test("Should treat unclosed code blocks as code", () => {
         const tokens = lex(
             dedent(`
                 /*
@@ -327,14 +328,14 @@ describe("Block Comment Lexer", () => {
                  * foo();
                  */`),
         );
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 6 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 10 },
             { kind: TokenSyntaxKind.Code, text: "```ts\nfoo();", pos: 14 },
         ]);
     });
 
-    it("Should handle tags after unclosed code", () => {
+    test("Should handle tags after unclosed code", () => {
         const tokens = lex(
             dedent(`
                 /*
@@ -343,7 +344,7 @@ describe("Block Comment Lexer", () => {
                  * @blockTag text
                  */`),
         );
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 6 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 10 },
             { kind: TokenSyntaxKind.Text, text: "code? `` fake", pos: 14 },
@@ -353,14 +354,14 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle text on the first line of a comment", () => {
+    test("Should handle text on the first line of a comment", () => {
         let tokens = lex(
             dedent(`
                 /* Text
                  * Text2
                  */`),
         );
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 3 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 7 },
             { kind: TokenSyntaxKind.Text, text: "Text2", pos: 11 },
@@ -372,14 +373,14 @@ describe("Block Comment Lexer", () => {
                  * Text2
                  */`),
         );
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 4 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 8 },
             { kind: TokenSyntaxKind.Text, text: "Text2", pos: 12 },
         ]);
     });
 
-    it("Should handle a full comment", () => {
+    test("Should handle a full comment", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -392,7 +393,7 @@ describe("Block Comment Lexer", () => {
              */`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "This is a summary.", pos: 7 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 25 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 28 },
@@ -419,7 +420,7 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle starred comments without an end tag in code", () => {
+    test("Should handle starred comments without an end tag in code", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -429,14 +430,14 @@ describe("Block Comment Lexer", () => {
              */`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 6 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 10 },
             { kind: TokenSyntaxKind.Code, text: "```\nText", pos: 13 },
         ]);
     });
 
-    it("Should handle type annotations after tags at the start of a line", () => {
+    test("Should handle type annotations after tags at the start of a line", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -444,7 +445,7 @@ describe("Block Comment Lexer", () => {
              */`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@param", pos: 7 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 13 },
             { kind: TokenSyntaxKind.TypeAnnotation, text: "{string}", pos: 14 },
@@ -452,7 +453,7 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle type annotations containing string literals", () => {
+    test("Should handle type annotations containing string literals", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -479,13 +480,13 @@ describe("Block Comment Lexer", () => {
         ]);
         expectedTokens.push({ kind: TokenSyntaxKind.Text, text: "EOF" });
 
-        equal(
+        assert.deepEqual(
             tokens.map((tok) => ({ kind: tok.kind, text: tok.text })),
             expectedTokens,
         );
     });
 
-    it("Should handle type annotations with object literals", () => {
+    test("Should handle type annotations with object literals", () => {
         const tokens = lex(
             dedent(`
             /**
@@ -508,25 +509,25 @@ describe("Block Comment Lexer", () => {
         ]);
         expectedTokens.push({ kind: TokenSyntaxKind.Text, text: "EOF" });
 
-        equal(
+        assert.deepEqual(
             tokens.map((tok) => ({ kind: tok.kind, text: tok.text })),
             expectedTokens,
         );
     });
 
-    it("Should handle unclosed type annotations", () => {
+    test("Should handle unclosed type annotations", () => {
         const tokens = lex("/** @type {oops */");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@type", pos: 4 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 9 },
             { kind: TokenSyntaxKind.TypeAnnotation, text: "{oops", pos: 10 },
         ]);
     });
 
-    it("Should not parse inline tags as types", () => {
+    test("Should not parse inline tags as types", () => {
         const tokens = lex("/** @param {@link foo} */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@param", pos: 4 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 10 },
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 11 },
@@ -536,22 +537,22 @@ describe("Block Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow inline tags directly next to braces", () => {
+    test("Should allow inline tags directly next to braces", () => {
         const tokens = lex("/** {@inline} */");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 4 },
             { kind: TokenSyntaxKind.Tag, text: "@inline", pos: 5 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 12 },
         ]);
     });
 
-    it("Should detect unmatched code ticks within a line", () => {
+    test("Should detect unmatched code ticks within a line", () => {
         const tokens = lexNoPos(
             "/** non-code `tick\n\nstill non-code, `code` */",
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "non-code `tick",
@@ -596,60 +597,60 @@ describe("Line Comment Lexer", () => {
         });
     }
 
-    it("Should handle an empty string", () => {
-        equal(lex("//"), []);
+    test("Should handle an empty string", () => {
+        assert.deepEqual(lex("//"), []);
 
-        equal(lex("//   "), []);
+        assert.deepEqual(lex("//   "), []);
     });
 
-    it("Should handle a trivial comment", () => {
+    test("Should handle a trivial comment", () => {
         const tokens = lex("// Comment ");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 3 },
         ]);
     });
 
-    it("Should handle a multiline comment", () => {
+    test("Should handle a multiline comment", () => {
         const tokens = lex("// Comment\n  // Next line ");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 3 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 10 },
             { kind: TokenSyntaxKind.Text, text: "Next line", pos: 16 },
         ]);
     });
 
-    it("Should handle braces", () => {
+    test("Should handle braces", () => {
         const tokens = lex("// {}");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 3 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 4 },
         ]);
     });
 
-    it("Should handle escaping braces", () => {
+    test("Should handle escaping braces", () => {
         const tokens = lex("// \\{\\}");
 
-        equal(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 3 }]);
+        assert.deepEqual(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 3 }]);
     });
 
-    it("Should pass through unknown escapes", () => {
+    test("Should pass through unknown escapes", () => {
         const tokens = lex("// \\\\ \\n");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "\\\\ \\n", pos: 3 },
         ]);
-        equal(lex("// *\\/"), [
+        assert.deepEqual(lex("// *\\/"), [
             { kind: TokenSyntaxKind.Text, text: "*\\/", pos: 3 },
         ]);
     });
 
-    it("Should recognize tags", () => {
+    test("Should recognize tags", () => {
         const tokens = lex("// @tag @a @abc234 @abc-234");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@tag", pos: 3 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 7 },
             { kind: TokenSyntaxKind.Tag, text: "@a", pos: 8 },
@@ -660,30 +661,30 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should not indiscriminately create tags", () => {
+    test("Should not indiscriminately create tags", () => {
         const tokens = lex("// @123 @@ @");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "@123 @@ @", pos: 3 },
         ]);
     });
 
-    it("Should allow escaping @ to prevent a tag creation", () => {
+    test("Should allow escaping @ to prevent a tag creation", () => {
         const tokens = lex("// not a \\@tag");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "not a @tag", pos: 3 },
         ]);
     });
 
-    it("Should not mistake an email for a modifier tag", () => {
+    test("Should not mistake an email for a modifier tag", () => {
         const tokens = lex("// test@example.com");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test@example.com", pos: 3 },
         ]);
     });
 
-    it("Should not mistake a scoped package for a tag", () => {
+    test("Should not mistake a scoped package for a tag", () => {
         const tokens = lex("// @typescript-eslint/parser @jest/globals");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "@typescript-eslint/parser @jest/globals",
@@ -692,25 +693,25 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping @ in an email", () => {
+    test("Should allow escaping @ in an email", () => {
         const tokens = lex("// test\\@example.com");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test@example.com", pos: 3 },
         ]);
     });
 
-    it("Should allow inline code", () => {
+    test("Should allow inline code", () => {
         const tokens = lex("// test `code` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             { kind: TokenSyntaxKind.Code, text: "`code`", pos: 8 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 14 },
         ]);
     });
 
-    it("Should allow inline code with multiple ticks", () => {
+    test("Should allow inline code with multiple ticks", () => {
         const tokens = lex("// test ```not ```` closed``` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             {
                 kind: TokenSyntaxKind.Code,
@@ -721,23 +722,23 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping ticks", () => {
+    test("Should allow escaping ticks", () => {
         const tokens = lex("// test `\\`` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 3 },
             { kind: TokenSyntaxKind.Code, text: "`\\``", pos: 8 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 12 },
         ]);
     });
 
-    it("Should treat unclosed inline code as text", () => {
+    test("Should treat unclosed inline code as text", () => {
         const tokens = lex("// text ` still text");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "text ` still text", pos: 3 },
         ]);
     });
 
-    it("Should handle tags after unclosed code", () => {
+    test("Should handle tags after unclosed code", () => {
         const tokens = lex(
             dedent(`
             // Text
@@ -745,7 +746,7 @@ describe("Line Comment Lexer", () => {
             // @blockTag text
         `),
         );
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 3 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 7 },
             { kind: TokenSyntaxKind.Text, text: "code? `` fake", pos: 11 },
@@ -755,7 +756,7 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle a full comment", () => {
+    test("Should handle a full comment", () => {
         const tokens = lex(
             dedent(`
             // This is a summary.
@@ -767,7 +768,7 @@ describe("Line Comment Lexer", () => {
             `),
         );
 
-        equal(
+        assert.deepEqual(
             tokens.map((tok) => ({ kind: tok.kind, text: tok.text })),
             [
                 { kind: TokenSyntaxKind.Text, text: "This is a summary." },
@@ -792,7 +793,7 @@ describe("Line Comment Lexer", () => {
         );
     });
 
-    it("Should handle unclosed code blocks", () => {
+    test("Should handle unclosed code blocks", () => {
         const tokens = lex(
             dedent(`
             // Text
@@ -800,17 +801,17 @@ describe("Line Comment Lexer", () => {
             // Text`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text", pos: 3 },
             { kind: TokenSyntaxKind.NewLine, text: "\n", pos: 7 },
             { kind: TokenSyntaxKind.Code, text: "```\nText", pos: 11 },
         ]);
     });
 
-    it("Should handle type annotations after tags at the start of a line", () => {
+    test("Should handle type annotations after tags at the start of a line", () => {
         const tokens = lex(`// @param {string} foo`);
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@param", pos: 3 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 9 },
             { kind: TokenSyntaxKind.TypeAnnotation, text: "{string}", pos: 10 },
@@ -818,7 +819,7 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should handle type annotations containing string literals", () => {
+    test("Should handle type annotations containing string literals", () => {
         const tokens = lex(
             dedent(`
             // @param {"{{}}"}
@@ -844,13 +845,13 @@ describe("Line Comment Lexer", () => {
         ]);
         expectedTokens.push({ kind: TokenSyntaxKind.Text, text: "EOF" });
 
-        equal(
+        assert.deepEqual(
             tokens.map((tok) => ({ kind: tok.kind, text: tok.text })),
             expectedTokens,
         );
     });
 
-    it("Should handle type annotations with object literals", () => {
+    test("Should handle type annotations with object literals", () => {
         const tokens = lex(
             dedent(`
             // @param {{ a: string }}
@@ -872,25 +873,25 @@ describe("Line Comment Lexer", () => {
         ]);
         expectedTokens.push({ kind: TokenSyntaxKind.Text, text: "EOF" });
 
-        equal(
+        assert.deepEqual(
             tokens.map((tok) => ({ kind: tok.kind, text: tok.text })),
             expectedTokens,
         );
     });
 
-    it("Should handle unclosed type annotations", () => {
+    test("Should handle unclosed type annotations", () => {
         const tokens = lex("// @type {oops");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@type", pos: 3 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 8 },
             { kind: TokenSyntaxKind.TypeAnnotation, text: "{oops", pos: 9 },
         ]);
     });
 
-    it("Should not parse inline tags as types", () => {
+    test("Should not parse inline tags as types", () => {
         const tokens = lex("// @param { @link foo}");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Tag, text: "@param", pos: 3 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 9 },
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 10 },
@@ -901,22 +902,22 @@ describe("Line Comment Lexer", () => {
         ]);
     });
 
-    it("Should allow inline tags directly next to braces", () => {
+    test("Should allow inline tags directly next to braces", () => {
         const tokens = lex("// {@inline}");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 3 },
             { kind: TokenSyntaxKind.Tag, text: "@inline", pos: 4 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 11 },
         ]);
     });
 
-    it("Should detect unmatched code ticks within a line", () => {
+    test("Should detect unmatched code ticks within a line", () => {
         const tokens = lexNoPos(
             "// non-code `tick\n//\n//still non-code, `code`",
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "non-code `tick",
@@ -952,58 +953,58 @@ describe("Raw Lexer", () => {
         });
     }
 
-    it("Should handle an empty string", () => {
-        equal(lex(""), []);
+    test("Should handle an empty string", () => {
+        assert.deepEqual(lex(""), []);
 
-        equal(lex("   \n   "), []);
+        assert.deepEqual(lex("   \n   "), []);
     });
 
-    it("Should handle a trivial comment", () => {
+    test("Should handle a trivial comment", () => {
         const tokens = lex(" Comment ");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment", pos: 1 },
         ]);
     });
 
-    it("Should handle a multiline comment", () => {
+    test("Should handle a multiline comment", () => {
         const tokens = lex(" Comment\nNext line ");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Comment\nNext line", pos: 1 },
         ]);
     });
 
-    it("Should handle braces", () => {
+    test("Should handle braces", () => {
         const tokens = lex("{}");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 0 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 1 },
         ]);
     });
 
-    it("Should handle escaping braces", () => {
+    test("Should handle escaping braces", () => {
         const tokens = lex("\\{\\}");
 
-        equal(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 0 }]);
+        assert.deepEqual(tokens, [{ kind: TokenSyntaxKind.Text, text: "{}", pos: 0 }]);
     });
 
-    it("Should pass through unknown escapes", () => {
+    test("Should pass through unknown escapes", () => {
         const tokens = lex("\\\\ \\n");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "\\\\ \\n", pos: 0 },
         ]);
-        equal(lex("*\\/"), [
+        assert.deepEqual(lex("*\\/"), [
             { kind: TokenSyntaxKind.Text, text: "*\\/", pos: 0 },
         ]);
     });
 
-    it("Should not recognize tags", () => {
+    test("Should not recognize tags", () => {
         const tokens = lex("@123 @@ @ @tag @a @abc234 @abc-234");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "@123 @@ @ @tag @a @abc234 @abc-234",
@@ -1012,16 +1013,16 @@ describe("Raw Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping @ to prevent a tag creation", () => {
+    test("Should allow escaping @ to prevent a tag creation", () => {
         const tokens = lex("not a \\@tag");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "not a @tag", pos: 0 },
         ]);
     });
 
-    it("Should allow inline code", () => {
+    test("Should allow inline code", () => {
         const tokens = lex("test `code` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 0 },
             { kind: TokenSyntaxKind.Code, text: "`code`", pos: 5 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 11 },
@@ -1029,10 +1030,10 @@ describe("Raw Lexer", () => {
     });
 
     // https://github.com/TypeStrong/typedoc/issues/1922#issuecomment-1166278275
-    it("Should handle code blocks ending a string", () => {
+    test("Should handle code blocks ending a string", () => {
         const tokens = lex("`code`");
 
-        equal(tokens, [
+        assert.deepEqual<unknown>(tokens, [
             {
                 kind: "code",
                 text: "`code`",
@@ -1041,9 +1042,9 @@ describe("Raw Lexer", () => {
         ]);
     });
 
-    it("Should allow inline code with multiple ticks", () => {
+    test("Should allow inline code with multiple ticks", () => {
         const tokens = lex("test ```not ```` closed``` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 0 },
             {
                 kind: TokenSyntaxKind.Code,
@@ -1054,23 +1055,23 @@ describe("Raw Lexer", () => {
         ]);
     });
 
-    it("Should allow escaping ticks", () => {
+    test("Should allow escaping ticks", () => {
         const tokens = lex("test `\\`` after");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "test ", pos: 0 },
             { kind: TokenSyntaxKind.Code, text: "`\\``", pos: 5 },
             { kind: TokenSyntaxKind.Text, text: " after", pos: 9 },
         ]);
     });
 
-    it("Should treat unclosed inline code as text", () => {
+    test("Should treat unclosed inline code as text", () => {
         const tokens = lex("text ` still text");
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "text ` still text", pos: 0 },
         ]);
     });
 
-    it("Should handle unclosed code blocks", () => {
+    test("Should handle unclosed code blocks", () => {
         const tokens = lex(
             dedent(`
             Text
@@ -1078,26 +1079,26 @@ describe("Raw Lexer", () => {
             Text`),
         );
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.Text, text: "Text\n", pos: 0 },
             { kind: TokenSyntaxKind.Code, text: "```\nText", pos: 5 },
         ]);
     });
 
-    it("Should allow inline tags directly next to braces", () => {
+    test("Should allow inline tags directly next to braces", () => {
         const tokens = lex("{@inline}");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 0 },
             { kind: TokenSyntaxKind.Tag, text: "@inline", pos: 1 },
             { kind: TokenSyntaxKind.CloseBrace, text: "}", pos: 8 },
         ]);
     });
 
-    it("Should allow inline tags with spaces surrounding the braces", () => {
+    test("Should allow inline tags with spaces surrounding the braces", () => {
         const tokens = lex("{ @link https://example.com example }");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             { kind: TokenSyntaxKind.OpenBrace, text: "{", pos: 0 },
             { kind: TokenSyntaxKind.Text, text: " ", pos: 1 },
             { kind: TokenSyntaxKind.Tag, text: "@link", pos: 2 },
@@ -1110,10 +1111,10 @@ describe("Raw Lexer", () => {
         ]);
     });
 
-    it("Should detect unmatched code ticks within a line", () => {
+    test("Should detect unmatched code ticks within a line", () => {
         const tokens = lexNoPos("non-code `tick\n\nstill non-code, `code`");
 
-        equal(tokens, [
+        assert.deepEqual(tokens, [
             {
                 kind: TokenSyntaxKind.Text,
                 text: "non-code `tick\n\nstill non-code, ",
@@ -1165,7 +1166,7 @@ describe("Comment Parser", () => {
         },
     };
 
-    it("Should recognize @defaultValue as code", () => {
+    test("Should recognize @defaultValue as code", () => {
         const files = new FileRegistry();
         const logger = new TestLogger();
         const file = "/** @defaultValue code */";
@@ -1176,7 +1177,7 @@ describe("Comment Parser", () => {
             { logger, files, config, createSymbolId: neverCalled },
         );
 
-        equal(
+        assert.deepEqual(
             comment,
             new Comment(
                 [],
@@ -1190,7 +1191,7 @@ describe("Comment Parser", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should recognize @defaultValue as not code if it contains an inline tag", () => {
+    test("Should recognize @defaultValue as not code if it contains an inline tag", () => {
         const files = new FileRegistry();
         const logger = new TestLogger();
         const file = "/** @defaultValue text {@link foo} */";
@@ -1201,7 +1202,7 @@ describe("Comment Parser", () => {
             { logger, files, config, createSymbolId: neverCalled },
         );
 
-        equal(
+        assert.deepEqual(
             comment,
             new Comment(
                 [],
@@ -1216,7 +1217,7 @@ describe("Comment Parser", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should recognize @defaultValue as not code if it contains code", () => {
+    test("Should recognize @defaultValue as not code if it contains code", () => {
         const files = new FileRegistry();
         const logger = new TestLogger();
         const file = "/** @defaultValue text `code` */";
@@ -1227,7 +1228,7 @@ describe("Comment Parser", () => {
             { logger, files, config, createSymbolId: neverCalled },
         );
 
-        equal(
+        assert.deepEqual(
             comment,
             new Comment(
                 [],
@@ -1242,7 +1243,7 @@ describe("Comment Parser", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should rewrite @inheritdoc to @inheritDoc", () => {
+    test("Should rewrite @inheritdoc to @inheritDoc", () => {
         const files = new FileRegistry();
         const logger = new TestLogger();
         const file = "/** @inheritdoc */";
@@ -1257,7 +1258,7 @@ describe("Comment Parser", () => {
             "warn: The @inheritDoc tag should be properly capitalized",
         );
         logger.expectNoOtherMessages();
-        equal(comment, new Comment([], [new CommentTag("@inheritDoc", [])]));
+        assert.deepEqual(comment, new Comment([], [new CommentTag("@inheritDoc", [])]));
     });
 
     let files: FileRegistry;
@@ -1278,99 +1279,99 @@ describe("Comment Parser", () => {
         files = undefined!;
     });
 
-    it("Simple summary", () => {
+    test("Simple summary", () => {
         const comment = getComment("/** Summary! */");
-        equal(comment.summary, [{ kind: "text", text: "Summary!" }]);
-        equal(comment.blockTags, []);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary!" }]);
+        assert.deepEqual(comment.blockTags, []);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Summary with remarks", () => {
+    test("Summary with remarks", () => {
         const comment = getComment(`/**
             * Summary
             * @remarks Remarks
             */`);
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
-        equal(comment.blockTags, [
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.blockTags, [
             new CommentTag("@remarks", [{ kind: "text", text: "Remarks" }]),
         ]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Parameter without content", () => {
+    test("Parameter without content", () => {
         const comment = getComment(`/**
             * Summary
             * @param
             */`);
 
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
         const tag = new CommentTag("@param", []);
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Parameter name", () => {
+    test("Parameter name", () => {
         const comment = getComment(`/**
             * Summary
             * @param T Param text
             */`);
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
         const tag = new CommentTag("@param", [
             { kind: "text", text: "Param text" },
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Parameter name with no content", () => {
+    test("Parameter name with no content", () => {
         const comment = getComment(`/**
             * Summary
             * @param T
             */`);
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
         const tag = new CommentTag("@param", []);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Parameter name with dash", () => {
+    test("Parameter name with dash", () => {
         const comment = getComment(`/**
             * Summary
             * @param T - Param text
             */`);
 
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
         const tag = new CommentTag("@param", [
             { kind: "text", text: "Param text" },
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Parameter name with type annotation", () => {
+    test("Parameter name with type annotation", () => {
         const comment = getComment(`/**
             * Summary
             * @param {string} T - Param text
             */`);
 
-        equal(comment.summary, [{ kind: "text", text: "Summary" }]);
+        assert.deepEqual(comment.summary, [{ kind: "text", text: "Summary" }]);
         const tag = new CommentTag("@param", [
             { kind: "text", text: "Param text" },
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Optional parameter name", () => {
+    test("Optional parameter name", () => {
         const comment = getComment(`/**
             * @param {string} [T] Param text
             */`);
@@ -1380,11 +1381,11 @@ describe("Comment Parser", () => {
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Optional parameter name with default", () => {
+    test("Optional parameter name with default", () => {
         const comment = getComment(`/**
             * @param {string} [T = 123] Param text
             */`);
@@ -1394,11 +1395,11 @@ describe("Comment Parser", () => {
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Optional parameter name with default that contains brackets", () => {
+    test("Optional parameter name with default that contains brackets", () => {
         const comment = getComment(`/**
             * @param {string} [T = [1, ["st[r"]]] Param text
             */`);
@@ -1408,17 +1409,17 @@ describe("Comment Parser", () => {
         ]);
         tag.name = "T";
 
-        equal(comment.blockTags, [tag]);
-        equal(comment.modifierTags, new Set());
+        assert.deepEqual(comment.blockTags, [tag]);
+        assert.deepEqual(comment.modifierTags, new Set());
     });
 
-    it("Recognizes markdown links", () => {
+    test("Recognizes markdown links", () => {
         const comment = getComment(`/**
             * [text](./relative.md) ![](image.png)
             * Not relative: [passwd](/etc/passwd) [Windows](C:\\\\\\\\Windows) [example.com](http://example.com) [hash](#hash)
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: "[text](" },
@@ -1444,7 +1445,7 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("#2606 Recognizes markdown links which contain inline code in the label", () => {
+    test("#2606 Recognizes markdown links which contain inline code in the label", () => {
         const comment = getComment(`/**
             * [\`text\`](./relative.md)
             * [\`text\`
@@ -1454,7 +1455,7 @@ describe("Comment Parser", () => {
             * more](./relative.md)
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 // Simple case with code
@@ -1485,12 +1486,12 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes markdown links which contain inline code in the label", () => {
+    test("Recognizes markdown links which contain inline code in the label", () => {
         const comment = getComment(`/**
             * [\`text\`](./relative.md)
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: "[" },
@@ -1507,7 +1508,7 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes markdown links which contain parentheses and escapes in the label", () => {
+    test("Recognizes markdown links which contain parentheses and escapes in the label", () => {
         const comment = getComment(String.raw`/**
             * [(parens) \[brackets\]](./relative.md)
             *
@@ -1527,7 +1528,7 @@ describe("Comment Parser", () => {
             targetAnchor: undefined,
         } as const;
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: String.raw`[(parens) \[brackets\]](` },
@@ -1539,7 +1540,7 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Parses markdown link titles with arbitrarily-separated arbitrary combinations of text and code", () => {
+    test("Parses markdown link titles with arbitrarily-separated arbitrary combinations of text and code", () => {
         const comment = `/**
             [text](./1)
             [text \`code\`](  \t ./2   )
@@ -1556,12 +1557,12 @@ describe("Comment Parser", () => {
         const relativeParts = getComment(comment).summary.filter(p => p.kind === "relative-link");
 
         for (let i = 0; i < relativeParts.length; i++) {
-            equal(relativeParts[i].text, `./${i + 1}`);
+            assert.deepEqual(relativeParts[i].text, `./${i + 1}`);
         }
-        equal(relativeParts.length, 5);
+        assert.deepEqual(relativeParts.length, 5);
     });
 
-    it("Recognizes markdown reference definition blocks", () => {
+    test("Recognizes markdown reference definition blocks", () => {
         const comment = getComment(`/**
             * [1]: ./example.md
             * [2]:<./example with space>
@@ -1570,7 +1571,7 @@ describe("Comment Parser", () => {
             * [^footnote]: ./example.md
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: "[1]: " },
@@ -1595,12 +1596,12 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Does not mistake mailto: links as relative paths", () => {
+    test("Does not mistake mailto: links as relative paths", () => {
         const comment = getComment(`/**
             * [1]: mailto:example@example.com
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: "[1]: mailto:example@example.com" },
@@ -1608,14 +1609,14 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes HTML image links", () => {
+    test("Recognizes HTML image links", () => {
         const comment = getComment(`/**
         * <img width=100 height="200" src="./test.png" >
         * <img src="./test space.png"/>
         * <img src="https://example.com/favicon.ico">
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<img width=100 height="200" src="' },
@@ -1640,7 +1641,7 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes HTML picture source srcset links", () => {
+    test("Recognizes HTML picture source srcset links", () => {
         const comment = getComment(`/**
         * <source media="(prefers-color-scheme: light)"  srcset="./test.png" >
         * <source srcset="./test2.png 100w, ./test3.png 2x" >
@@ -1648,7 +1649,7 @@ describe("Comment Parser", () => {
         * <source srcset="https://example.com/favicon.ico">
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<source media="(prefers-color-scheme: light)"  srcset="' },
@@ -1701,12 +1702,12 @@ describe("Comment Parser", () => {
     });
 
     // cspell:words imagesrcset
-    it("Recognizes <link imagesrcset> links", () => {
+    test("Recognizes <link imagesrcset> links", () => {
         const comment = getComment(`/**
         * <link imagesrcset="./test.png 100w" >
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<link imagesrcset="' },
@@ -1721,14 +1722,14 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes HTML audio and video src links", () => {
+    test("Recognizes HTML audio and video src links", () => {
         const comment = getComment(`/**
         * <source src="./test.wav" >
         * <source media="(prefers-color-scheme: dark)" src="./test_dark.mp4"/>
         * <source src="https://example.com/test.wav">
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<source src="' },
@@ -1753,12 +1754,12 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes img tag with both src and srcset", () => {
+    test("Recognizes img tag with both src and srcset", () => {
         const comment = getComment(`/**
         * <img src="./test.png" srcset="./test2.png">
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<img src="' },
@@ -1783,7 +1784,7 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes HTML anchor links", () => {
+    test("Recognizes HTML anchor links", () => {
         const comment = getComment(`/**
         * <a data-foo="./path.txt" href="./test.png" >
         * <a href="./test space.png"/>
@@ -1791,7 +1792,7 @@ describe("Comment Parser", () => {
         * <a href="#hash">
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<a data-foo="./path.txt" href="' },
@@ -1816,13 +1817,13 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Recognizes anchors within relative links", () => {
+    test("Recognizes anchors within relative links", () => {
         const comment = getComment(`/**
             * <a href="./path.md#foo" >
             * [test](./test.txt#bar)
             */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<a href="' },
@@ -1844,12 +1845,12 @@ describe("Comment Parser", () => {
         );
     });
 
-    it("Properly handles character escapes", () => {
+    test("Properly handles character escapes", () => {
         const comment = getComment(`/**
         * <a href="./&amp;&#97;.png" >
         */`);
 
-        equal(
+        assert.deepEqual(
             comment.summary,
             [
                 { kind: "text", text: '<a href="' },
@@ -1863,8 +1864,8 @@ describe("Comment Parser", () => {
             ] satisfies CommentDisplayPart[],
         );
 
-        equal(files.getName(1 as FileId), "&a.png");
-        equal(files.getName(1 as FileId), "&a.png");
+        assert.deepEqual(files.getName(1 as FileId), "&a.png");
+        assert.deepEqual(files.getName(1 as FileId), "&a.png");
     });
 });
 
@@ -1922,7 +1923,7 @@ describe("Raw Comment Parser", () => {
         return comment;
     }
 
-    it("Recognizes markdown links which contain parentheses and escapes in the label", () => {
+    test("Recognizes markdown links which contain parentheses and escapes in the label", () => {
         const comment = getComment(dedent(String.raw`
             [(parens) \[brackets\]](./relative.md)
 
@@ -1942,7 +1943,7 @@ describe("Raw Comment Parser", () => {
             targetAnchor: undefined,
         } as const;
 
-        equal(
+        assert.deepEqual(
             comment.content,
             [
                 { kind: "text", text: String.raw`[(parens) \[brackets\]](` },
@@ -1954,7 +1955,7 @@ describe("Raw Comment Parser", () => {
         );
     });
 
-    it("Parses markdown link titles with arbitrarily-separated arbitrary combinations of text and code", () => {
+    test("Parses markdown link titles with arbitrarily-separated arbitrary combinations of text and code", () => {
         const comment = `/**
             [text](./1)
             [text \`code\`](  \t ./2   )
@@ -1971,44 +1972,44 @@ describe("Raw Comment Parser", () => {
         const relativeParts = getComment(comment).content.filter(p => p.kind === "relative-link");
 
         for (let i = 0; i < relativeParts.length; i++) {
-            equal(relativeParts[i].text, `./${i + 1}`);
+            assert.deepEqual(relativeParts[i].text, `./${i + 1}`);
         }
-        equal(relativeParts.length, 5);
+        assert.deepEqual(relativeParts.length, 5);
     });
 });
 
 describe("extractTagName", () => {
-    it("Handles simple name", () => {
-        equal(extractTagName("T - abc"), { name: "T", newText: "abc" });
-        equal(extractTagName("Ta abc"), { name: "Ta", newText: "abc" });
+    test("Handles simple name", () => {
+        assert.deepEqual(extractTagName("T - abc"), { name: "T", newText: "abc" });
+        assert.deepEqual(extractTagName("Ta abc"), { name: "Ta", newText: "abc" });
     });
 
-    it("Handles a bracketed name", () => {
-        equal(extractTagName("[T] - abc"), { name: "T", newText: "abc" });
-        equal(extractTagName("[  Ta ] - abc"), { name: "Ta", newText: "abc" });
-        equal(extractTagName("[Tb] abc"), { name: "Tb", newText: "abc" });
+    test("Handles a bracketed name", () => {
+        assert.deepEqual(extractTagName("[T] - abc"), { name: "T", newText: "abc" });
+        assert.deepEqual(extractTagName("[  Ta ] - abc"), { name: "Ta", newText: "abc" });
+        assert.deepEqual(extractTagName("[Tb] abc"), { name: "Tb", newText: "abc" });
     });
 
-    it("Handles a bracketed name with simple defaults", () => {
-        equal(extractTagName("[T = 1] - abc"), { name: "T", newText: "abc" });
-        equal(extractTagName("[  Ta = 'x'] - abc"), {
+    test("Handles a bracketed name with simple defaults", () => {
+        assert.deepEqual(extractTagName("[T = 1] - abc"), { name: "T", newText: "abc" });
+        assert.deepEqual(extractTagName("[  Ta = 'x'] - abc"), {
             name: "Ta",
             newText: "abc",
         });
     });
 
-    it("Handles a bracketed name with problematic defaults", () => {
-        equal(extractTagName("[T = []] - abc"), { name: "T", newText: "abc" });
-        equal(extractTagName("[Ta = '['] - abc"), {
+    test("Handles a bracketed name with problematic defaults", () => {
+        assert.deepEqual(extractTagName("[T = []] - abc"), { name: "T", newText: "abc" });
+        assert.deepEqual(extractTagName("[Ta = '['] - abc"), {
             name: "Ta",
             newText: "abc",
         });
     });
 
-    it("Handles an incomplete bracketed name without crashing", () => {
+    test("Handles an incomplete bracketed name without crashing", () => {
         // Not really ideal, but the comment is badly broken enough here that users
         // should get an error from TS when trying to use it, so this is probably fine.
-        equal(extractTagName("[T - abc"), { name: "T", newText: "" });
-        equal(extractTagName("[Ta"), { name: "Ta", newText: "" });
+        assert.deepEqual(extractTagName("[T - abc"), { name: "T", newText: "" });
+        assert.deepEqual(extractTagName("[Ta"), { name: "Ta", newText: "" });
     });
 });

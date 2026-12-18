@@ -1,5 +1,6 @@
 import { GitRepository, guessSourceUrlTemplate, RepositoryManager } from "../lib/converter/utilities/repository.js";
-import { deepStrictEqual as equal, ok } from "assert";
+import { afterAll, afterEach, assert, beforeAll, beforeEach, describe, test } from "ubqtest";
+import "./setup.js";
 import { type Project, tempdirProject } from "./fs-fixture-builder.js";
 import { spawn } from "child_process";
 import { TestLogger } from "./TestLogger.js";
@@ -29,100 +30,100 @@ async function git(cwd: string, ...args: string[]) {
 
 describe("Repository", function () {
     describe("guessSourceUrlTemplate helper", () => {
-        it("handles a personal GitHub HTTPS URL", () => {
+        test("handles a personal GitHub HTTPS URL", () => {
             const mockRemotes = ["https://github.com/joebloggs/foobar.git"];
 
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://github.com/joebloggs/foobar/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles a personal GitHub SSH URL", () => {
+        test("handles a personal GitHub SSH URL", () => {
             const mockRemotes = ["git@github.com:TypeStrong/typedoc.git"];
 
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://github.com/TypeStrong/typedoc/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles an enterprise GitHub URL", () => {
+        test("handles an enterprise GitHub URL", () => {
             const mockRemotes = ["git@github.acme.com:joebloggs/foobar.git"];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://github.acme.com/joebloggs/foobar/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles an enterprise GitHub URL", () => {
+        test("handles an enterprise GitHub URL with ssh://", () => {
             const mockRemotes = [
                 "ssh://org@bigcompany.githubprivate.com/joebloggs/foobar.git",
             ];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://bigcompany.githubprivate.com/joebloggs/foobar/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles a ghe.com URL", () => {
+        test("handles a ghe.com URL", () => {
             const mockRemotes = [
                 "ssh://org@bigcompany.ghe.com/joebloggs/foobar.git",
             ];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://bigcompany.ghe.com/joebloggs/foobar/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles a github.us URL", () => {
+        test("handles a github.us URL", () => {
             const mockRemotes = [
                 "ssh://org@bigcompany.github.us/joebloggs/foobar.git",
             ];
 
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://bigcompany.github.us/joebloggs/foobar/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles a bitbucket URL", () => {
+        test("handles a bitbucket URL", () => {
             const mockRemotes = [
                 "https://joebloggs@bitbucket.org/joebloggs/foobar.git",
             ];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://bitbucket.org/joebloggs/foobar/src/{gitRevision}/{path}#lines-{line}",
             );
         });
 
-        it("handles a bitbucket SSH URL", () => {
+        test("handles a bitbucket SSH URL", () => {
             const mockRemotes = ["git@bitbucket.org:joebloggs/foobar.git"];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://bitbucket.org/joebloggs/foobar/src/{gitRevision}/{path}#lines-{line}",
             );
         });
 
-        it("handles a GitLab URL", () => {
+        test("handles a GitLab URL", () => {
             const mockRemotes = ["https://gitlab.com/joebloggs/foobar.git"];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://gitlab.com/joebloggs/foobar/-/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("handles a GitLab SSH URL", () => {
+        test("handles a GitLab SSH URL", () => {
             const mockRemotes = ["git@gitlab.com:joebloggs/foobar.git"];
-            equal(
+            assert.deepEqual(
                 guessSourceUrlTemplate(mockRemotes),
                 "https://gitlab.com/joebloggs/foobar/-/blob/{gitRevision}/{path}#L{line}",
             );
         });
 
-        it("Gracefully handles unknown urls", () => {
+        test("Gracefully handles unknown urls", () => {
             const mockRemotes = ["git@example.com"];
-            equal(guessSourceUrlTemplate(mockRemotes), undefined);
+            assert.deepEqual(guessSourceUrlTemplate(mockRemotes), undefined);
         });
     });
 
@@ -132,7 +133,7 @@ describe("Repository", function () {
             project.rm();
         });
 
-        it("Handles replacements", async function () {
+        test("Handles replacements", async function () {
             project.addFile("test.js", "console.log('hi!')");
             project.write();
 
@@ -155,8 +156,8 @@ describe("Repository", function () {
                 new TestLogger(),
             );
 
-            ok(repo);
-            equal(
+            assert(repo);
+            assert.deepEqual(
                 repo.getURL(normalizePath(join(project.cwd, "test.js")), 1),
                 "b53cc55bcdd9bc5920787a1d4a4a15fa24123b04/b53cc55b/test.js/1",
             );
@@ -169,7 +170,7 @@ describe("Repository", function () {
                 new TestLogger(),
             );
 
-            equal(repo2?.gitRevision, "test");
+            assert.deepEqual(repo2?.gitRevision, "test");
         });
     });
 });
@@ -189,7 +190,7 @@ describe("GitRepository.tryCreateRepositoryAsync", () => {
 
     afterEach(() => fix.rm());
 
-    it("returns a GitRepository with revision, url template, and files set", async () => {
+    test("returns a GitRepository with revision, url template, and files set", async () => {
         const repo = await GitRepository.tryCreateRepository(
             normalizePath(fix.cwd),
             "",
@@ -197,13 +198,13 @@ describe("GitRepository.tryCreateRepositoryAsync", () => {
             "origin",
             new TestLogger(),
         );
-        ok(repo);
-        equal(repo.urlTemplate.startsWith("https://github.com/TypeStrong/typedoc/blob/"), true);
-        ok(repo.gitRevision.length === 40);
-        equal(repo.files.has(normalizePath(fix.cwd + "/file.ts")), true);
+        assert(repo);
+        assert.deepEqual(repo.urlTemplate.startsWith("https://github.com/TypeStrong/typedoc/blob/"), true);
+        assert(repo.gitRevision.length === 40);
+        assert.deepEqual(repo.files.has(normalizePath(fix.cwd + "/file.ts")), true);
     });
 
-    it("uses an explicit sourceLinkTemplate when one is provided", async () => {
+    test("uses an explicit sourceLinkTemplate when one is provided", async () => {
         const repo = await GitRepository.tryCreateRepository(
             normalizePath(fix.cwd),
             "https://example.com/{path}#L{line}",
@@ -211,11 +212,11 @@ describe("GitRepository.tryCreateRepositoryAsync", () => {
             "origin",
             new TestLogger(),
         );
-        ok(repo);
-        equal(repo.urlTemplate, "https://example.com/{path}#L{line}");
+        assert(repo);
+        assert.deepEqual(repo.urlTemplate, "https://example.com/{path}#L{line}");
     });
 
-    it("passes through a literal gitRevision without invoking rev-parse", async () => {
+    test("passes through a literal gitRevision without invoking rev-parse", async () => {
         const literalSha = "0".repeat(40);
         const repo = await GitRepository.tryCreateRepository(
             normalizePath(fix.cwd),
@@ -224,11 +225,11 @@ describe("GitRepository.tryCreateRepositoryAsync", () => {
             "origin",
             new TestLogger(),
         );
-        ok(repo);
-        equal(repo.gitRevision, literalSha);
+        assert(repo);
+        assert.deepEqual(repo.gitRevision, literalSha);
     });
 
-    it("returns undefined for a repo with no commits", async () => {
+    test("returns undefined for a repo with no commits", async () => {
         const empty = tempdirProject();
         empty.write();
         await git(empty.cwd, "init");
@@ -240,7 +241,7 @@ describe("GitRepository.tryCreateRepositoryAsync", () => {
             "origin",
             new TestLogger(),
         );
-        equal(repo, undefined);
+        assert.deepEqual(repo, undefined);
         empty.rm();
     });
 });
@@ -249,6 +250,7 @@ describe("RepositoryManager - no git", () => {});
 
 describe("RepositoryManager - git enabled", () => {
     let fix: Project;
+    let skipReason: string | undefined;
     const logger = new TestLogger();
     const manager = new RepositoryManager(
         "",
@@ -259,7 +261,7 @@ describe("RepositoryManager - git enabled", () => {
         logger,
     );
 
-    before(async function () {
+    beforeAll(async function () {
         async function createRepo(path: string) {
             await git(path, "init", "-b", "test");
             await git(path, "add", ".");
@@ -286,7 +288,8 @@ describe("RepositoryManager - git enabled", () => {
         } catch (error) {
             if (process.platform === "win32") {
                 // Don't have permission to create symlinks
-                return this.skip();
+                skipReason = "no permission to create symlinks";
+                return;
             }
             throw error;
         }
@@ -299,7 +302,10 @@ describe("RepositoryManager - git enabled", () => {
             join(fix.cwd, "sub_repo"),
         ]);
     });
-    after(() => {
+    beforeEach(({ skip }) => {
+        if (skipReason) skip(skipReason);
+    });
+    afterAll(() => {
         fix.rm();
     });
 
@@ -308,12 +314,12 @@ describe("RepositoryManager - git enabled", () => {
         logger.reset();
     });
 
-    it("Handles the simplest case", () => {
+    test("Handles the simplest case", () => {
         const root = normalizePath(join(fix.cwd, "root.txt"));
         const repo = manager.getRepository(root);
-        ok(repo instanceof GitRepository);
-        equal(repo.getURL(root, 1), "link:root.txt");
-        equal(
+        assert(repo instanceof GitRepository);
+        assert.deepEqual(repo.getURL(root, 1), "link:root.txt");
+        assert.deepEqual(
             repo.files,
             new Set(
                 [
@@ -328,14 +334,14 @@ describe("RepositoryManager - git enabled", () => {
         );
     });
 
-    it("Handles a recursive self-symlink", () => {
+    test("Handles a recursive self-symlink", () => {
         const root = normalizePath(join(fix.cwd, "self/self/self/root.txt"));
         const repo = manager.getRepository(root);
-        ok(repo instanceof GitRepository);
+        assert(repo instanceof GitRepository);
         // Ideally, this would probably be link:root.txt, but I'll
         // settle for not crashing right now.
-        equal(repo.getURL(root, 1), undefined);
-        equal(
+        assert.deepEqual(repo.getURL(root, 1), undefined);
+        assert.deepEqual(
             repo.files,
             new Set(
                 [
@@ -350,16 +356,16 @@ describe("RepositoryManager - git enabled", () => {
         );
     });
 
-    it("Handles a nested repository", () => {
+    test("Handles a nested repository", () => {
         const sub = normalizePath(join(fix.cwd, "sub_repo/repo.txt"));
         const repo = manager.getRepository(sub);
-        ok(repo instanceof GitRepository);
-        equal(repo.path, normalizePath(join(fix.cwd, "sub_repo")));
-        equal(repo.getURL(sub, 1), "link:repo.txt");
-        equal(repo.files.size, 1);
+        assert(repo instanceof GitRepository);
+        assert.deepEqual(repo.path, normalizePath(join(fix.cwd, "sub_repo")));
+        assert.deepEqual(repo.getURL(sub, 1), "link:repo.txt");
+        assert.deepEqual(repo.files.size, 1);
     });
 
-    it("Caches repositories", async () => {
+    test("Caches repositories", async () => {
         // Load cache
         const manager = new RepositoryManager(
             "",
@@ -378,15 +384,15 @@ describe("RepositoryManager - git enabled", () => {
         const repo = manager.getRepository(root) as GitRepository;
         const repo2 = manager.getRepository(rootIndirect) as GitRepository;
         const repo3 = manager.getRepository(subfolder) as GitRepository;
-        ok(repo === repo2);
-        ok(repo === repo3);
+        assert(repo === repo2);
+        assert(repo === repo3);
 
         const sub = normalizePath(join(fix.cwd, "sub_repo/repo.txt"));
         const subRepo = manager.getRepository(sub) as GitRepository;
         const subRepo2 = manager.getRepository(sub) as GitRepository;
-        ok(subRepo === subRepo2);
+        assert(subRepo === subRepo2);
 
-        equal(
+        assert.deepEqual(
             manager["repositories"],
             new Map([
                 [normalizePath(fix.cwd), repo],
@@ -397,11 +403,11 @@ describe("RepositoryManager - git enabled", () => {
         );
     });
 
-    it("Handles .gitignored paths", () => {
+    test("Handles .gitignored paths", () => {
         const ign = normalizePath(join(fix.cwd, "ignored/ignored.txt"));
         const repo = manager.getRepository(ign);
-        equal(repo?.path, normalizePath(fix.cwd));
-        equal(repo.getURL(ign, 1), undefined);
+        assert.deepEqual(repo?.path, normalizePath(fix.cwd));
+        assert.deepEqual(repo!.getURL(ign, 1), undefined);
     });
 });
 
@@ -426,25 +432,25 @@ describe("RepositoryManager - edge cases", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles repositories without any commit", async () => {
+    test("Handles repositories without any commit", async () => {
         fix.write();
         await git(fix.cwd, "init", "-b", "test");
         await manager.initializeRepositoriesForDirs([fix.cwd]);
-        equal(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
+        assert.deepEqual(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
     });
 
-    it("Handles a remote which does not exist", async () => {
+    test("Handles a remote which does not exist", async () => {
         fix.addFile("test.txt");
         fix.write();
         await git(fix.cwd, "init", "-b", "test");
         await git(fix.cwd, "add", ".");
         await git(fix.cwd, "commit", "-m", "test", "--no-gpg-sign");
         await manager.initializeRepositoriesForDirs([fix.cwd]);
-        equal(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
+        assert.deepEqual(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
         logger.expectMessage('warn: The provided git remote "remote" was not valid. Source links will be broken');
     });
 
-    it("Handles a remote which does not match a known domain", async () => {
+    test("Handles a remote which does not match a known domain", async () => {
         fix.addFile("test.txt");
         fix.write();
         await git(fix.cwd, "init", "-b", "test");
@@ -452,6 +458,6 @@ describe("RepositoryManager - edge cases", () => {
         await git(fix.cwd, "commit", "-m", "test", "--no-gpg-sign");
         await git(fix.cwd, "remote", "add", "remote", "https://example.com/fake.git");
         await manager.initializeRepositoriesForDirs([fix.cwd]);
-        equal(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
+        assert.deepEqual(manager.getRepository(normalizePath(fix.cwd + "/test.txt")), undefined);
     });
 });

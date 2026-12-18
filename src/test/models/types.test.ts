@@ -1,22 +1,23 @@
 // Tests the `toString` functionality of the type models
 
 import * as T from "../../lib/models/types.js";
-import { strictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { ProjectReflection } from "../../lib/models/index.js";
 import { FileRegistry } from "../../lib/models/FileRegistry.js";
 
 describe("Type.toString", () => {
     describe("Union types", () => {
-        it("Does not wrap simple types", () => {
+        test("Does not wrap simple types", () => {
             const type = new T.UnionType([
                 new T.LiteralType(1),
                 new T.LiteralType(BigInt("1")),
             ]);
 
-            equal(type.toString(), "1 | 1n");
+            assert.equal(type.toString(), "1 | 1n");
         });
 
-        it("Does not wrap intersection types", () => {
+        test("Does not wrap intersection types", () => {
             const type = new T.UnionType([
                 new T.IntersectionType([
                     new T.LiteralType(1),
@@ -25,10 +26,10 @@ describe("Type.toString", () => {
                 new T.LiteralType(3),
             ]);
 
-            equal(type.toString(), "1 & 2 | 3");
+            assert.equal(type.toString(), "1 & 2 | 3");
         });
 
-        it("Wraps conditional types", () => {
+        test("Wraps conditional types", () => {
             const type = new T.UnionType([
                 new T.ConditionalType(
                     new T.LiteralType(1),
@@ -38,30 +39,30 @@ describe("Type.toString", () => {
                 ),
                 new T.LiteralType(5),
             ]);
-            equal(type.toString(), "(1 extends 2 ? 3 : 4) | 5");
+            assert.equal(type.toString(), "(1 extends 2 ? 3 : 4) | 5");
         });
     });
 
     describe("Intersection types", () => {
-        it("Does not wrap simple types", () => {
+        test("Does not wrap simple types", () => {
             const type = new T.IntersectionType([
                 new T.LiteralType(1),
                 new T.LiteralType(BigInt("1")),
             ]);
 
-            equal(type.toString(), "1 & 1n");
+            assert.equal(type.toString(), "1 & 1n");
         });
 
-        it("Wraps union types", () => {
+        test("Wraps union types", () => {
             const type = new T.IntersectionType([
                 new T.UnionType([new T.LiteralType(1), new T.LiteralType(2)]),
                 new T.LiteralType(3),
             ]);
 
-            equal(type.toString(), "(1 | 2) & 3");
+            assert.equal(type.toString(), "(1 | 2) & 3");
         });
 
-        it("Wraps conditional types", () => {
+        test("Wraps conditional types", () => {
             const type = new T.IntersectionType([
                 new T.ConditionalType(
                     new T.LiteralType(1),
@@ -72,22 +73,22 @@ describe("Type.toString", () => {
                 new T.LiteralType(5),
             ]);
 
-            equal(type.toString(), "(1 extends 2 ? 3 : 4) & 5");
+            assert.equal(type.toString(), "(1 extends 2 ? 3 : 4) & 5");
         });
     });
 
     describe("Conditional types", () => {
-        it("Wraps union types", () => {
+        test("Wraps union types", () => {
             const type = new T.ConditionalType(
                 new T.UnionType([new T.LiteralType(1), new T.LiteralType(2)]),
                 new T.LiteralType("ext"),
                 new T.LiteralType("true"),
                 new T.LiteralType("false"),
             );
-            equal(type.toString(), '(1 | 2) extends "ext" ? "true" : "false"');
+            assert.equal(type.toString(), '(1 | 2) extends "ext" ? "true" : "false"');
         });
 
-        it("Wraps intersection types", () => {
+        test("Wraps intersection types", () => {
             const type = new T.ConditionalType(
                 new T.IntersectionType([
                     new T.LiteralType(1),
@@ -97,80 +98,80 @@ describe("Type.toString", () => {
                 new T.LiteralType("true"),
                 new T.LiteralType("false"),
             );
-            equal(type.toString(), '(1 & 2) extends "ext" ? "true" : "false"');
+            assert.equal(type.toString(), '(1 & 2) extends "ext" ? "true" : "false"');
         });
     });
 
     describe("Array types", () => {
-        it("Does not wrap other array types", () => {
+        test("Does not wrap other array types", () => {
             const type = new T.ArrayType(
                 new T.ArrayType(new T.IntrinsicType("string")),
             );
-            equal(type.toString(), "string[][]");
+            assert.equal(type.toString(), "string[][]");
         });
 
-        it("Wraps union types", () => {
+        test("Wraps union types", () => {
             const type = new T.ArrayType(
                 new T.UnionType([new T.LiteralType(1), new T.LiteralType(2)]),
             );
-            equal(type.toString(), "(1 | 2)[]");
+            assert.equal(type.toString(), "(1 | 2)[]");
         });
 
-        it("Wraps intersection types", () => {
+        test("Wraps intersection types", () => {
             const type = new T.ArrayType(
                 new T.IntersectionType([
                     new T.LiteralType(1),
                     new T.LiteralType(2),
                 ]),
             );
-            equal(type.toString(), "(1 & 2)[]");
+            assert.equal(type.toString(), "(1 & 2)[]");
         });
     });
 
     describe("Unknown types", () => {
         const type = new T.UnknownType("foo");
 
-        it("Should not be wrapped when root level", () => {
-            equal(type.toString(), "foo");
+        test("Should not be wrapped when root level", () => {
+            assert.equal(type.toString(), "foo");
         });
 
-        it("Should be wrapped everywhere", () => {
+        test("Should be wrapped everywhere", () => {
             const arr = new T.ArrayType(type);
-            equal(arr.toString(), "(foo)[]");
+            assert.equal(arr.toString(), "(foo)[]");
 
             const union = new T.UnionType([type, type]);
-            equal(union.toString(), "(foo) | (foo)");
+            assert.equal(union.toString(), "(foo) | (foo)");
 
             const intersection = new T.IntersectionType([type, type]);
-            equal(intersection.toString(), "(foo) & (foo)");
+            assert.equal(intersection.toString(), "(foo) & (foo)");
         });
     });
 
     describe("Indexed access types", () => {
-        it("Renders", () => {
+        test("Renders", () => {
             const type = new T.IndexedAccessType(
                 new T.IntrinsicType("string"),
                 new T.LiteralType("length"),
             );
 
-            equal(type.toString(), 'string["length"]');
+            assert.equal(type.toString(), 'string["length"]');
         });
     });
 
     describe("Inferred types", () => {
-        it("Renders", () => {
+        test("Renders", () => {
             const type = new T.InferredType("TFoo");
-            equal(type.toString(), "infer TFoo");
+            assert.equal(type.toString(), "infer TFoo");
         });
 
-        it("Renders with a constraint", () => {
+        test("Renders with a constraint", () => {
             const type = new T.InferredType("TFoo", new T.LiteralType(123));
-            equal(type.toString(), "infer TFoo extends 123");
+            assert.equal(type.toString(), "infer TFoo extends 123");
         });
     });
 
     describe("Mapped types", () => {
-        it("Renders a simple case", () => {
+        test("Renders a simple case", () => {
             const type = new T.MappedType(
                 "K",
                 new T.LiteralType(1),
@@ -179,10 +180,10 @@ describe("Type.toString", () => {
                 undefined,
                 undefined,
             );
-            equal(type.toString(), "{ [K in 1]: 2 }");
+            assert.equal(type.toString(), "{ [K in 1]: 2 }");
         });
 
-        it("Renders with readonly modifiers", () => {
+        test("Renders with readonly modifiers", () => {
             const type = new T.MappedType(
                 "K",
                 new T.LiteralType(1),
@@ -191,7 +192,7 @@ describe("Type.toString", () => {
                 undefined,
                 undefined,
             );
-            equal(type.toString(), "{ readonly [K in 1]: 2 }");
+            assert.equal(type.toString(), "{ readonly [K in 1]: 2 }");
 
             const type2 = new T.MappedType(
                 "K",
@@ -201,10 +202,10 @@ describe("Type.toString", () => {
                 undefined,
                 undefined,
             );
-            equal(type2.toString(), "{ -readonly [K in 1]: 2 }");
+            assert.equal(type2.toString(), "{ -readonly [K in 1]: 2 }");
         });
 
-        it("Renders with optional modifiers", () => {
+        test("Renders with optional modifiers", () => {
             const type = new T.MappedType(
                 "K",
                 new T.LiteralType(1),
@@ -213,7 +214,7 @@ describe("Type.toString", () => {
                 "+",
                 undefined,
             );
-            equal(type.toString(), "{ [K in 1]?: 2 }");
+            assert.equal(type.toString(), "{ [K in 1]?: 2 }");
 
             const type2 = new T.MappedType(
                 "K",
@@ -223,10 +224,10 @@ describe("Type.toString", () => {
                 "-",
                 undefined,
             );
-            equal(type2.toString(), "{ [K in 1]-?: 2 }");
+            assert.equal(type2.toString(), "{ [K in 1]-?: 2 }");
         });
 
-        it("Renders with name modifiers", () => {
+        test("Renders with name modifiers", () => {
             const type = new T.MappedType(
                 "K",
                 new T.LiteralType(1),
@@ -235,55 +236,55 @@ describe("Type.toString", () => {
                 undefined,
                 new T.LiteralType(3),
             );
-            equal(type.toString(), "{ [K in 1 as 3]: 2 }");
+            assert.equal(type.toString(), "{ [K in 1 as 3]: 2 }");
         });
     });
 
     describe("Optional type", () => {
-        it("Renders a simple case", () => {
+        test("Renders a simple case", () => {
             const type = new T.OptionalType(new T.LiteralType(1));
-            equal(type.toString(), "1?");
+            assert.equal(type.toString(), "1?");
         });
 
-        it("Wraps intersections", () => {
+        test("Wraps intersections", () => {
             const type = new T.OptionalType(
                 new T.IntersectionType([
                     new T.LiteralType(1),
                     new T.LiteralType(2),
                 ]),
             );
-            equal(type.toString(), "(1 & 2)?");
+            assert.equal(type.toString(), "(1 & 2)?");
         });
 
-        it("Wraps type operators", () => {
+        test("Wraps type operators", () => {
             const type = new T.OptionalType(
                 new T.TypeOperatorType(new T.LiteralType(1), "keyof"),
             );
-            equal(type.toString(), "(keyof 1)?");
+            assert.equal(type.toString(), "(keyof 1)?");
         });
 
-        it("Does not wrap type query", () => {
+        test("Does not wrap type query", () => {
             const project = new ProjectReflection("test", new FileRegistry());
             const type = new T.OptionalType(
                 new T.QueryType(
                     T.ReferenceType.createBrokenReference("X", project, undefined),
                 ),
             );
-            equal(type.toString(), "typeof X?");
+            assert.equal(type.toString(), "typeof X?");
         });
     });
 
     describe("Tuple", () => {
-        it("Works with members", () => {
+        test("Works with members", () => {
             const type = new T.TupleType([
                 new T.OptionalType(new T.LiteralType(123)),
             ]);
-            equal(type.toString(), "[123?]");
+            assert.equal(type.toString(), "[123?]");
         });
     });
 
     describe("Type operator", () => {
-        it("Does not wrap type query", () => {
+        test("Does not wrap type query", () => {
             const project = new ProjectReflection("test", new FileRegistry());
             const type = new T.TypeOperatorType(
                 new T.QueryType(
@@ -291,40 +292,40 @@ describe("Type.toString", () => {
                 ),
                 "keyof",
             );
-            equal(type.toString(), "keyof typeof X");
+            assert.equal(type.toString(), "keyof typeof X");
         });
     });
 
     describe("Predicate type", () => {
-        it("Works without a type", () => {
+        test("Works without a type", () => {
             const type = new T.PredicateType("X", true, undefined);
-            equal(type.toString(), "asserts X");
+            assert.equal(type.toString(), "asserts X");
         });
 
-        it("Works with a type", () => {
+        test("Works with a type", () => {
             const type = new T.PredicateType("X", false, new T.LiteralType(1));
-            equal(type.toString(), "X is 1");
+            assert.equal(type.toString(), "X is 1");
         });
 
-        it("Works with asserts", () => {
+        test("Works with asserts", () => {
             const type = new T.PredicateType("X", true, new T.LiteralType(1));
-            equal(type.toString(), "asserts X is 1");
+            assert.equal(type.toString(), "asserts X is 1");
         });
     });
 
     describe("Rest type", () => {
-        it("Does not wrap simple types", () => {
+        test("Does not wrap simple types", () => {
             const type = new T.RestType(new T.ArrayType(new T.LiteralType(1)));
-            equal(type.toString(), "...1[]");
+            assert.equal(type.toString(), "...1[]");
         });
     });
 
     describe("Template literal type", () => {
-        it("Renders", () => {
+        test("Renders", () => {
             const type = new T.TemplateLiteralType("a", [
                 [new T.IntrinsicType("string"), "b"],
             ]);
-            equal(type.toString(), "`a${string}b`");
+            assert.equal(type.toString(), "`a${string}b`");
         });
     });
 });

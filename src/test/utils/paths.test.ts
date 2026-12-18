@@ -1,53 +1,70 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { createGlobString, getCommonDirectory, normalizePath, splitGlobToPathAndSpecial } from "#node-utils";
 import type { NormalizedPath } from "#utils";
 
 describe("paths.ts", () => {
     describe("splitGlobToPathAndSpecial", () => {
-        it("Returns the entire glob as path if there are no special parts", () => {
-            equal(splitGlobToPathAndSpecial(""), { modifiers: "", path: "", glob: "" });
-            equal(splitGlobToPathAndSpecial("src/test.ts"), { modifiers: "", path: "src/test.ts", glob: "" });
+        test("Returns the entire glob as path if there are no special parts", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial(""), { modifiers: "", path: "", glob: "" });
+            assert.deepEqual(splitGlobToPathAndSpecial("src/test.ts"), {
+                modifiers: "",
+                path: "src/test.ts",
+                glob: "",
+            });
         });
 
-        it("Splits the glob based on stars", () => {
-            equal(splitGlobToPathAndSpecial("src/*.test.ts"), { modifiers: "", path: "src", glob: "*.test.ts" });
-            equal(splitGlobToPathAndSpecial("*.test.ts"), { modifiers: "", path: "", glob: "*.test.ts" });
+        test("Splits the glob based on stars", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("src/*.test.ts"), {
+                modifiers: "",
+                path: "src",
+                glob: "*.test.ts",
+            });
+            assert.deepEqual(splitGlobToPathAndSpecial("*.test.ts"), { modifiers: "", path: "", glob: "*.test.ts" });
         });
 
-        it("Splits the glob based on brackets", () => {
-            equal(splitGlobToPathAndSpecial("src/[ui]/*.test.ts"), {
+        test("Splits the glob based on brackets", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("src/[ui]/*.test.ts"), {
                 modifiers: "",
                 path: "src",
                 glob: "[ui]/*.test.ts",
             });
         });
 
-        it("Handles globs with brace expansion", () => {
-            equal(splitGlobToPathAndSpecial("{a,b}/*.ts"), { modifiers: "", path: "", glob: "{a,b}/*.ts" });
+        test("Handles globs with brace expansion", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("{a,b}/*.ts"), { modifiers: "", path: "", glob: "{a,b}/*.ts" });
         });
 
-        it("Handles commented globs", () => {
-            equal(splitGlobToPathAndSpecial("#{a,b}/*.ts"), { modifiers: "#", path: "", glob: "{a,b}/*.ts" });
-            equal(splitGlobToPathAndSpecial("#src/*.ts"), { modifiers: "#", path: "src", glob: "*.ts" });
-            equal(splitGlobToPathAndSpecial("#src/index.ts"), { modifiers: "#", path: "src/index.ts", glob: "" });
+        test("Handles commented globs", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("#{a,b}/*.ts"), {
+                modifiers: "#",
+                path: "",
+                glob: "{a,b}/*.ts",
+            });
+            assert.deepEqual(splitGlobToPathAndSpecial("#src/*.ts"), { modifiers: "#", path: "src", glob: "*.ts" });
+            assert.deepEqual(splitGlobToPathAndSpecial("#src/index.ts"), {
+                modifiers: "#",
+                path: "src/index.ts",
+                glob: "",
+            });
         });
 
-        it("Handles escaped glob parts", () => {
-            equal(splitGlobToPathAndSpecial("src/\\[ui\\]/*.ts"), {
+        test("Handles escaped glob parts", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("src/\\[ui\\]/*.ts"), {
                 modifiers: "",
                 path: "src/[ui]",
                 glob: "*.ts",
             });
 
-            equal(splitGlobToPathAndSpecial("src/\\[ui]/*.ts"), {
+            assert.deepEqual(splitGlobToPathAndSpecial("src/\\[ui]/*.ts"), {
                 modifiers: "",
                 path: "src/[ui]",
                 glob: "*.ts",
             });
         });
 
-        it("Handles escaped glob parts with braces", () => {
-            equal(splitGlobToPathAndSpecial("src/{\\[ui\\],abc}/*.ts"), {
+        test("Handles escaped glob parts with braces", () => {
+            assert.deepEqual(splitGlobToPathAndSpecial("src/{\\[ui\\],abc}/*.ts"), {
                 modifiers: "",
                 path: "src",
                 glob: "{\\[ui\\]/*.ts,abc/*.ts}",
@@ -56,26 +73,35 @@ describe("paths.ts", () => {
     });
 
     describe("createGlobString", () => {
-        it("Handles global globs", () => {
-            equal(createGlobString("/d/test/typedoc" as NormalizedPath, "**/abc/*.ts"), "**/abc/*.ts");
+        test("Handles global globs", () => {
+            assert.deepEqual<unknown>(
+                createGlobString("/d/test/typedoc" as NormalizedPath, "**/abc/*.ts"),
+                "**/abc/*.ts",
+            );
         });
 
-        it("Handles negated global globs", () => {
-            equal(createGlobString("/d/test/typedoc" as NormalizedPath, "!**/abc/*.ts"), "!**/abc/*.ts");
+        test("Handles negated global globs", () => {
+            assert.deepEqual<unknown>(
+                createGlobString("/d/test/typedoc" as NormalizedPath, "!**/abc/*.ts"),
+                "!**/abc/*.ts",
+            );
         });
 
-        it("Handles commented global globs", () => {
-            equal(createGlobString("/d/test/typedoc" as NormalizedPath, "#**/abc/*.ts"), "#**/abc/*.ts");
+        test("Handles commented global globs", () => {
+            assert.deepEqual<unknown>(
+                createGlobString("/d/test/typedoc" as NormalizedPath, "#**/abc/*.ts"),
+                "#**/abc/*.ts",
+            );
         });
 
-        it("Handles file paths", () => {
+        test("Handles file paths", () => {
             if (process.platform == "win32") {
-                equal(
+                assert.deepEqual<unknown>(
                     createGlobString("C:/test/typedoc" as NormalizedPath, "src/index.ts"),
                     "C:/test/typedoc/src/index.ts",
                 );
             } else {
-                equal(
+                assert.deepEqual<unknown>(
                     createGlobString("/test/typedoc" as NormalizedPath, "src/index.ts"),
                     "/test/typedoc/src/index.ts",
                 );
@@ -84,62 +110,64 @@ describe("paths.ts", () => {
     });
 
     describe("getCommonDirectory", () => {
-        it("Returns the empty string if no files are provided", () => {
-            equal(getCommonDirectory([]), "");
+        test("Returns the empty string if no files are provided", () => {
+            assert.deepEqual(getCommonDirectory([]), "");
         });
 
-        it("Returns the dirname if only one file is provided", () => {
-            equal(getCommonDirectory(["a/b/c.ts"]), "a/b");
+        test("Returns the dirname if only one file is provided", () => {
+            assert.deepEqual<unknown>(getCommonDirectory(["a/b/c.ts"]), "a/b");
         });
 
-        it("Handles duplicates paths appropriately", () => {
+        test("Handles duplicates paths appropriately", () => {
             const p = "a/b/c";
-            equal(getCommonDirectory([p, p]), p);
+            assert.deepEqual<unknown>(getCommonDirectory([p, p]), p);
         });
 
-        it("Gets the path common to all files", () => {
-            equal(
+        test("Gets the path common to all files", () => {
+            assert.deepEqual<unknown>(
                 getCommonDirectory(["/a/b/c", "/a/b/c/d/e", "/a/b/d"]),
                 "/a/b",
             );
         });
 
-        it("Does not respect Windows path separator, #2825", () => {
-            equal(getCommonDirectory(["/a/b\\]/c", "/a/b\\]/d"]), "/a/b\\]");
+        test("Does not respect Windows path separator, #2825", () => {
+            assert.deepEqual<unknown>(getCommonDirectory(["/a/b\\]/c", "/a/b\\]/d"]), "/a/b\\]");
         });
     });
 
     describe("normalizePath", () => {
-        const winTest = process.platform === "win32" ? it : it.skip;
-        const nixTest = process.platform === "win32" ? it.skip : it;
+        const winTest = (name: string, fn: () => void) =>
+            test(name, { skip: process.platform !== "win32" && "only on Windows" }, fn);
+        const nixTest = (name: string, fn: () => void) =>
+            test(name, { skip: process.platform === "win32" && "not on Windows" }, fn);
 
         winTest("Returns paths with forward slashes", () => {
-            equal(
+            assert.deepEqual<unknown>(
                 normalizePath("test\\test\\another/forward"),
                 "test/test/another/forward",
             );
         });
 
         winTest("Normalizes drive letters", () => {
-            equal(normalizePath("c:\\foo"), "C:/foo");
-            equal(normalizePath("D:/foo"), "D:/foo");
+            assert.deepEqual<unknown>(normalizePath("c:\\foo"), "C:/foo");
+            assert.deepEqual<unknown>(normalizePath("D:/foo"), "D:/foo");
         });
 
         winTest("Checks for unix style paths", () => {
-            equal(normalizePath("/c/users/you"), "C:/users/you");
+            assert.deepEqual<unknown>(normalizePath("/c/users/you"), "C:/users/you");
         });
 
         nixTest("Returns the original path", () => {
-            equal(normalizePath("/c/users\\foo"), "/c/users\\foo");
+            assert.deepEqual<unknown>(normalizePath("/c/users\\foo"), "/c/users\\foo");
         });
 
         describe("fast-path", () => {
-            it("returns input unchanged when already normalized (POSIX-style)", () => {
-                equal(normalizePath("/Users/foo/bar.ts"), "/Users/foo/bar.ts");
+            test("returns input unchanged when already normalized (POSIX-style)", () => {
+                assert.deepEqual<unknown>(normalizePath("/Users/foo/bar.ts"), "/Users/foo/bar.ts");
             });
 
-            it("returns input unchanged when already normalized (Windows-style upper-cased)", () => {
-                equal(normalizePath("C:/Users/foo/bar.ts"), "C:/Users/foo/bar.ts");
+            test("returns input unchanged when already normalized (Windows-style upper-cased)", () => {
+                assert.deepEqual<unknown>(normalizePath("C:/Users/foo/bar.ts"), "C:/Users/foo/bar.ts");
             });
 
             winTest("still normalizes when input has backslashes", () => {
@@ -147,7 +175,7 @@ describe("paths.ts", () => {
                 // and pass through unchanged); on Windows the slow path converts them to `/`.
                 // We just check no error and the result is a string.
                 const result = normalizePath("C:\\Users\\foo\\bar.ts");
-                equal(result, "C:/Users/foo/bar.ts");
+                assert.deepEqual<unknown>(result, "C:/Users/foo/bar.ts");
             });
         });
     });

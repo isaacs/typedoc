@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "./setup.js";
 import {
     meaningToString,
     parseComponent,
@@ -14,68 +15,68 @@ describe("Declaration References", () => {
     describe("String parsing", () => {
         const parse = (s: string) => parseString(s, 0, s.length)?.[0];
 
-        it("Fails if string does not start with a double quote", () => {
-            equal(parse("x"), undefined);
+        test("Fails if string does not start with a double quote", () => {
+            assert.deepEqual(parse("x"), undefined);
         });
 
-        it("Fails if string includes a line terminator", () => {
-            equal(parse('"a\nb"'), undefined);
+        test("Fails if string includes a line terminator", () => {
+            assert.deepEqual(parse('"a\nb"'), undefined);
         });
 
-        it("Fails if string is unclosed", () => {
-            equal(parse('"abc'), undefined);
+        test("Fails if string is unclosed", () => {
+            assert.deepEqual(parse('"abc'), undefined);
         });
 
-        it("Bails on bad escapes", () => {
-            equal(parse('"\\123"'), undefined);
-            equal(parse('"\\xZZ"'), undefined);
-            equal(parse('"\\uAAAZ"'), undefined);
-            equal(parse('"\\u4"'), undefined);
-            equal(parse('"\\u{41"'), undefined);
-            equal(parse('"\\uZ"'), undefined);
-            equal(parse('"\\u{FFFFFFFFFFFFFFFFFFFFFFF}"'), undefined);
+        test("Bails on bad escapes", () => {
+            assert.deepEqual(parse('"\\123"'), undefined);
+            assert.deepEqual(parse('"\\xZZ"'), undefined);
+            assert.deepEqual(parse('"\\uAAAZ"'), undefined);
+            assert.deepEqual(parse('"\\u4"'), undefined);
+            assert.deepEqual(parse('"\\u{41"'), undefined);
+            assert.deepEqual(parse('"\\uZ"'), undefined);
+            assert.deepEqual(parse('"\\u{FFFFFFFFFFFFFFFFFFFFFFF}"'), undefined);
         });
 
-        it("Parses successfully", () => {
-            equal(parse('"abc\\x41\\u0041\\u{42}z\\n\\a\\0"'), "abcAABz\na\0");
+        test("Parses successfully", () => {
+            assert.deepEqual(parse('"abc\\x41\\u0041\\u{42}z\\n\\a\\0"'), "abcAABz\na\0");
         });
     });
 
     describe("Component parsing", () => {
         const parse = (s: string) => parseComponent(s, 0, s.length)?.[0];
 
-        it("Fails if it is an invalid string", () => {
-            equal(parse('"asdf'), undefined);
+        test("Fails if it is an invalid string", () => {
+            assert.deepEqual(parse('"asdf'), undefined);
         });
 
-        it("Fails if there is no valid string", () => {
-            equal(parse(""), undefined);
-            equal(parse("\n"), undefined);
+        test("Fails if there is no valid string", () => {
+            assert.deepEqual(parse(""), undefined);
+            assert.deepEqual(parse("\n"), undefined);
         });
 
-        it("Reads valid component", () => {
-            equal(parse("abc"), "abc");
-            equal(parse('"abc"'), "abc");
+        test("Reads valid component", () => {
+            assert.deepEqual(parse("abc"), "abc");
+            assert.deepEqual(parse('"abc"'), "abc");
         });
     });
 
     describe("Component Path parsing", () => {
         const parse = (s: string) => parseComponentPath(s, 0, s.length)?.[0];
 
-        it("Fails if it is an invalid string", () => {
-            equal(parse('"asdf'), undefined);
+        test("Fails if it is an invalid string", () => {
+            assert.deepEqual(parse('"asdf'), undefined);
         });
 
-        it("Fails if a later part of the path fails to parse", () => {
-            equal(parse('a."asdf'), undefined);
+        test("Fails if a later part of the path fails to parse", () => {
+            assert.deepEqual(parse('a."asdf'), undefined);
         });
 
-        it("Parses a path", () => {
-            equal(parse("a.b"), [
+        test("Parses a path", () => {
+            assert.deepEqual(parse("a.b"), [
                 { navigation: ".", path: "a" },
                 { navigation: ".", path: "b" },
             ]);
-            equal(parse('a#"b"'), [
+            assert.deepEqual(parse('a#"b"'), [
                 { navigation: ".", path: "a" },
                 { navigation: "#", path: "b" },
             ]);
@@ -86,7 +87,7 @@ describe("Declaration References", () => {
         const parse = (s: string) => {
             const meaning = parseMeaning(s, 0, s.length);
             if (meaning) {
-                equal(
+                assert.deepEqual(
                     meaning[1],
                     s.length,
                     "Parse did not consume full string",
@@ -95,60 +96,60 @@ describe("Declaration References", () => {
             return meaning?.[0];
         };
 
-        it("Fails if string does not start with :", () => {
-            equal(parse("class"), undefined);
+        test("Fails if string does not start with :", () => {
+            assert.deepEqual(parse("class"), undefined);
         });
 
-        it("Parses a bare keyword", () => {
-            equal(parse(":class"), { keyword: "class" });
+        test("Parses a bare keyword", () => {
+            assert.deepEqual(parse(":class"), { keyword: "class" });
         });
 
-        it("Parses a keyword with index", () => {
-            equal(parse(":class(123)"), { keyword: "class", index: 123 });
+        test("Parses a keyword with index", () => {
+            assert.deepEqual(parse(":class(123)"), { keyword: "class", index: 123 });
         });
 
-        it("Does not parse index if invalid", () => {
+        test("Does not parse index if invalid", () => {
             const input = ":class(123";
             const meaning = parseMeaning(input, 0, input.length);
-            equal(meaning, [{ keyword: "class" }, ":class".length]);
+            assert.deepEqual(meaning, [{ keyword: "class" }, ":class".length]);
         });
 
-        it("Parses an index", () => {
-            equal(parse(":(123)"), { keyword: undefined, index: 123 });
+        test("Parses an index", () => {
+            assert.deepEqual(parse(":(123)"), { keyword: undefined, index: 123 });
         });
 
-        it("Parses a bare index", () => {
-            equal(parse(":123"), { index: 123 });
+        test("Parses a bare index", () => {
+            assert.deepEqual(parse(":123"), { index: 123 });
         });
 
-        it("Parses a user identifier", () => {
-            equal(parse(":USER_IDENT"), { label: "USER_IDENT" });
+        test("Parses a user identifier", () => {
+            assert.deepEqual(parse(":USER_IDENT"), { label: "USER_IDENT" });
         });
     });
 
     describe("Symbol reference parsing", () => {
         const parse = (s: string) => parseSymbolReference(s, 0, s.length)?.[0];
 
-        it("Fails if both parses fail", () => {
-            equal(parse(":bad"), undefined);
+        test("Fails if both parses fail", () => {
+            assert.deepEqual(parse(":bad"), undefined);
         });
 
-        it("Succeeds if path succeeds", () => {
-            equal(parse("a"), {
+        test("Succeeds if path succeeds", () => {
+            assert.deepEqual(parse("a"), {
                 path: [{ navigation: ".", path: "a" }],
                 meaning: undefined,
             });
         });
 
-        it("Succeeds if meaning succeeds", () => {
-            equal(parse(":class"), {
+        test("Succeeds if meaning succeeds", () => {
+            assert.deepEqual(parse(":class"), {
                 path: undefined,
                 meaning: { keyword: "class" },
             });
         });
 
-        it("Succeeds both succeed", () => {
-            equal(parse("a:class(1)"), {
+        test("Succeeds both succeed", () => {
+            assert.deepEqual(parse("a:class(1)"), {
                 path: [{ navigation: ".", path: "a" }],
                 meaning: { keyword: "class", index: 1 },
             });
@@ -158,33 +159,33 @@ describe("Declaration References", () => {
     describe("Module source parsing", () => {
         const parse = (s: string) => parseModuleSource(s, 0, s.length)?.[0];
 
-        it("Fails if empty", () => {
-            equal(parse(""), undefined);
-            equal(parse("!"), undefined);
+        test("Fails if empty", () => {
+            assert.deepEqual(parse(""), undefined);
+            assert.deepEqual(parse("!"), undefined);
         });
 
-        it("Parses strings", () => {
-            equal(parse('"ab"'), "ab");
+        test("Parses strings", () => {
+            assert.deepEqual(parse('"ab"'), "ab");
         });
 
-        it("Parses module source characters", () => {
-            equal(parse("abc.def"), "abc.def");
+        test("Parses module source characters", () => {
+            assert.deepEqual(parse("abc.def"), "abc.def");
         });
     });
 
     describe("Full reference parsing", () => {
         const parse = (s: string) => parseDeclarationReference(s, 0, s.length)?.[0];
 
-        it("Parses module if there is one", () => {
-            equal(parse("abc!"), {
+        test("Parses module if there is one", () => {
+            assert.deepEqual(parse("abc!"), {
                 moduleSource: "abc",
                 resolutionStart: "global",
                 symbolReference: undefined,
             });
         });
 
-        it("Does not parse module if there is not one", () => {
-            equal(parse("abc#def"), {
+        test("Does not parse module if there is not one", () => {
+            assert.deepEqual(parse("abc#def"), {
                 moduleSource: undefined,
                 resolutionStart: "local",
                 symbolReference: {
@@ -197,8 +198,8 @@ describe("Declaration References", () => {
             });
         });
 
-        it("Supports referencing global symbols", () => {
-            equal(parse("!abc#def"), {
+        test("Supports referencing global symbols", () => {
+            assert.deepEqual(parse("!abc#def"), {
                 moduleSource: undefined,
                 resolutionStart: "global",
                 symbolReference: {
@@ -211,13 +212,13 @@ describe("Declaration References", () => {
             });
         });
 
-        it("Doesn't crash with an empty/invalid reference", () => {
-            equal(parse(""), undefined);
-            equal(parse("@test/foo"), undefined);
+        test("Doesn't crash with an empty/invalid reference", () => {
+            assert.deepEqual(parse(""), undefined);
+            assert.deepEqual(parse("@test/foo"), undefined);
         });
 
-        it("Handles module reference with top level ~ reference", () => {
-            equal(parse("mod!~foo"), {
+        test("Handles module reference with top level ~ reference", () => {
+            assert.deepEqual(parse("mod!~foo"), {
                 moduleSource: "mod",
                 resolutionStart: "global",
                 symbolReference: {
@@ -229,11 +230,11 @@ describe("Declaration References", () => {
     });
 
     describe("meaningToString", () => {
-        it("Converts to string", () => {
-            equal(meaningToString({ keyword: "class" }), "class");
-            equal(meaningToString({ keyword: "class", index: 1 }), "class(1)");
-            equal(meaningToString({ label: "X" }), "X");
-            equal(meaningToString({}), "");
+        test("Converts to string", () => {
+            assert.deepEqual(meaningToString({ keyword: "class" }), "class");
+            assert.deepEqual(meaningToString({ keyword: "class", index: 1 }), "class(1)");
+            assert.deepEqual(meaningToString({ label: "X" }), "X");
+            assert.deepEqual(meaningToString({}), "");
         });
     });
 });

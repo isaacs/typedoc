@@ -711,7 +711,7 @@ function collectCommentRanges(
             case ts.SyntaxKind.SingleLineCommentTrivia:
                 collect.push(range);
                 break;
-            /* istanbul ignore next */
+            // ubq: not measured: each comment kind has a case above
             default:
                 assertNever(range.kind);
         }

@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, ok } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "./setup.js";
 import * as FS from "fs";
 import * as Path from "path";
 import {
@@ -154,7 +155,7 @@ describe("Converter", function () {
     const base = getConverterBase();
     const app = getConverterApp();
 
-    it("Compiles", () => {
+    test("Compiles", () => {
         getConverterProgram();
     });
 
@@ -197,7 +198,7 @@ describe("Converter", function () {
 
                 let result: ProjectReflection | undefined;
 
-                it(`[${file}] converts fixtures`, function () {
+                test(`[${file}] converts fixtures`, function () {
                     before();
                     resetReflectionID();
                     app.files = new FileRegistry();
@@ -207,13 +208,13 @@ describe("Converter", function () {
                         app.options,
                         [getConverterProgram()],
                     );
-                    ok(entryPoints, "Failed to get entry points");
+                    assert(entryPoints, "Failed to get entry points");
                     result = app.converter.convert(entryPoints);
                     result.name = directory;
                     after();
                 });
 
-                it(`[${file}] matches specs`, function () {
+                test(`[${file}] matches specs`, function () {
                     // Pass data through a parse/stringify to get rid of undefined properties
                     const data = JSON.parse(
                         JSON.stringify(
@@ -227,10 +228,10 @@ describe("Converter", function () {
                     const specCopy = { ...specs };
                     delete specCopy.symbolIdMap;
 
-                    equal(data, specCopy);
+                    assert.deepEqual(data, specCopy);
                 });
 
-                it(`[${file}] round trips revival`, () => {
+                test(`[${file}] round trips revival`, () => {
                     const revived = app.deserializer.reviveProject(
                         specs.name,
                         specs,
@@ -258,7 +259,7 @@ describe("Converter", function () {
                         ),
                     );
 
-                    equal(data, specs2);
+                    assert.deepEqual(data, specs2);
                 });
             }
         });

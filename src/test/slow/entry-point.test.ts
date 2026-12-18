@@ -1,5 +1,6 @@
 import { tempdirProject } from "../fs-fixture-builder.js";
-import { deepStrictEqual as equal, ok } from "assert";
+import { afterEach, assert, beforeEach, describe, test } from "ubqtest";
+import "../setup.js";
 import { join } from "path";
 import { Application, EntryPointStrategy, normalizePath } from "../../lib/index.js";
 
@@ -24,45 +25,45 @@ describe("Entry Points", () => {
         fixture.rm();
     });
 
-    it("Supports expanding existing paths", async () => {
+    test("Supports expanding existing paths", async () => {
         const app = await Application.bootstrap({
             tsconfig,
             entryPoints: [normalizePath(fixture.cwd)],
             entryPointStrategy: EntryPointStrategy.Expand,
         });
 
-        equal(app.options.getValue("entryPoints"), [normalizePath(fixture.cwd)]);
+        assert.deepEqual<unknown>(app.options.getValue("entryPoints"), [normalizePath(fixture.cwd)]);
 
         const entryPoints = app.getDefinedEntryPoints();
-        ok(entryPoints);
-        equal(
+        assert(entryPoints);
+        assert.deepEqual(
             entryPoints.length,
             2,
             "There are two files, so both should be expanded",
         );
     });
 
-    it("Supports expanding globs in paths", async () => {
+    test("Supports expanding globs in paths", async () => {
         const app = await Application.bootstrap({
             entryPointStrategy: EntryPointStrategy.Expand,
             tsconfig,
         });
         app.options.setValue("entryPoints", ["*.ts"], fixture.cwd);
 
-        equal(app.options.getValue("entryPoints"), [
+        assert.deepEqual<unknown>(app.options.getValue("entryPoints"), [
             `${normalizePath(fixture.cwd)}/*.ts`,
         ]);
 
         const entryPoints = app.getDefinedEntryPoints();
-        ok(entryPoints);
-        equal(
+        assert(entryPoints);
+        assert.deepEqual(
             entryPoints.length,
             2,
             "There are two files, so both should be expanded",
         );
     });
 
-    it("Supports resolving directories", async () => {
+    test("Supports resolving directories", async () => {
         const app = await Application.bootstrap({
             tsconfig: normalizePath(tsconfig),
             entryPoints: [normalizePath(fixture.cwd)],
@@ -70,8 +71,8 @@ describe("Entry Points", () => {
         });
 
         const entryPoints = app.getDefinedEntryPoints();
-        ok(entryPoints);
-        equal(
+        assert(entryPoints);
+        assert.deepEqual(
             entryPoints.length,
             1,
             "entry-points/index.ts should have been the sole entry point",

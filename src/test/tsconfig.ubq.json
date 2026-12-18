@@ -1,0 +1,11 @@
+{
+    // The type check of ubq reads this file. It checks the tests with the
+    // source of the library, so the check needs no build.
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "composite": false,
+        "incremental": false,
+        "noEmit": true,
+        "rootDir": ".."
+    }
+}

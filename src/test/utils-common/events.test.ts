@@ -1,23 +1,24 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { EventDispatcher } from "#utils";
 
 describe("EventDispatcher", () => {
-    it("Works in simple cases", () => {
+    test("Works in simple cases", () => {
         const emitter = new EventDispatcher<{ a: [] }>();
 
         let calls = 0;
         emitter.on("a", () => {
             calls++;
         });
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.trigger("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
         emitter.trigger("a");
-        equal(calls, 2);
+        assert.deepEqual(calls, 2);
     });
 
-    it("Allows removing listeners", () => {
+    test("Allows removing listeners", () => {
         const emitter = new EventDispatcher<{ a: [] }>();
 
         let calls = 0;
@@ -25,13 +26,13 @@ describe("EventDispatcher", () => {
             calls++;
         };
         emitter.off("a", listener);
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.trigger("a");
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
     });
 
-    it("Works correctly with missing listeners", () => {
+    test("Works correctly with missing listeners", () => {
         const emitter = new EventDispatcher<{ a: [] }>();
 
         let calls = 0;
@@ -44,10 +45,10 @@ describe("EventDispatcher", () => {
         emitter.off("a", listener);
 
         emitter.trigger("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
     });
 
-    it("Works if a listener is removed while emitting", () => {
+    test("Works if a listener is removed while emitting", () => {
         const emitter = new EventDispatcher<{ a: [] }>();
 
         let calls = 0;
@@ -58,15 +59,15 @@ describe("EventDispatcher", () => {
         emitter.on("a", () => {
             calls++;
         });
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.trigger("a");
-        equal(calls, 2);
+        assert.deepEqual(calls, 2);
         emitter.trigger("a");
-        equal(calls, 3);
+        assert.deepEqual(calls, 3);
     });
 
-    it("Calls listeners according to their priority", () => {
+    test("Calls listeners according to their priority", () => {
         const emitter = new EventDispatcher<{ a: [] }>();
 
         const calls: number[] = [];
@@ -75,6 +76,6 @@ describe("EventDispatcher", () => {
         emitter.on("a", () => calls.push(2), 50);
 
         emitter.trigger("a");
-        equal(calls, [1, 2, 3]);
+        assert.deepEqual(calls, [1, 2, 3]);
     });
 });

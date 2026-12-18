@@ -1,12 +1,13 @@
 import ts from "typescript";
-import { ok } from "assert/strict";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { Logger, Options, TSConfigReader } from "../../lib/index.js";
 import { join } from "path";
 import { existsSync, readFileSync } from "fs";
 import { fileURLToPath } from "url";
 
 describe("Internationalization", () => {
-    it("Does not include strings in translatable object which are unused", () => {
+    test("Does not include strings in translatable object which are unused", () => {
         const options = new Options();
         options.setValue("tsconfig", "src/lib");
         const tsconfigReader = new TSConfigReader();
@@ -43,20 +44,20 @@ describe("Internationalization", () => {
         );
 
         const program = service.getProgram();
-        ok(program, "Failed to get program for i18n analysis");
+        assert(program, "Failed to get program for i18n analysis");
 
         const sf = program.getSourceFile(defaultLocaleTs);
-        ok(sf, "Failed to get source file");
+        assert(sf, "Failed to get source file");
 
         const moduleSymbol = program.getTypeChecker().getSymbolAtLocation(sf)!;
         const translatable = moduleSymbol.exports?.get(
             "default" as ts.__String,
         );
-        ok(translatable, "Failed to get translatable symbol");
+        assert(translatable, "Failed to get translatable symbol");
 
-        ok(ts.isExportAssignment(translatable.valueDeclaration!));
-        ok(ts.isAsExpression(translatable.valueDeclaration.expression));
-        ok(
+        assert(ts.isExportAssignment(translatable.valueDeclaration!));
+        assert(ts.isAsExpression(translatable.valueDeclaration.expression));
+        assert(
             ts.isObjectLiteralExpression(
                 translatable.valueDeclaration.expression.expression,
             ),
@@ -64,7 +65,7 @@ describe("Internationalization", () => {
         const translatableObj = translatable.valueDeclaration.expression.expression;
 
         translatableObj.forEachChild((child) => {
-            ok(ts.isPropertyAssignment(child));
+            assert(ts.isPropertyAssignment(child));
             const refs = service.getReferencesAtPosition(
                 sf.fileName,
                 child.getStart(),
@@ -74,7 +75,7 @@ describe("Internationalization", () => {
                     !/locales\/.*\.cts$/.test(ref.fileName) &&
                     !ref.fileName.endsWith("translatable.ts"),
             ).length ?? 0;
-            ok(
+            assert(
                 refCount,
                 `Translatable key ${child.name.getText()} is not referenced.`,
             );

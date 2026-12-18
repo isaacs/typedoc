@@ -1,79 +1,80 @@
-import { ok } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { Validation } from "#utils";
 
 describe("Validation Utils", () => {
-    it("Should be able to validate optional values", () => {
-        ok(Validation.validate(Validation.optional(String), null));
-        ok(Validation.validate(Validation.optional(String), undefined));
-        ok(Validation.validate(Validation.optional(String), ""));
+    test("Should be able to validate optional values", () => {
+        assert(Validation.validate(Validation.optional(String), null));
+        assert(Validation.validate(Validation.optional(String), undefined));
+        assert(Validation.validate(Validation.optional(String), ""));
     });
 
-    it("Should be able to validate a boolean", () => {
-        ok(Validation.validate(Boolean, false));
-        ok(!Validation.validate(Boolean, 123));
-        ok(!Validation.validate(Boolean, ""));
+    test("Should be able to validate a boolean", () => {
+        assert(Validation.validate(Boolean, false));
+        assert(!Validation.validate(Boolean, 123));
+        assert(!Validation.validate(Boolean, ""));
     });
 
-    it("Should be able to validate a number", () => {
-        ok(!Validation.validate(Number, false));
-        ok(Validation.validate(Number, 123));
-        ok(!Validation.validate(Number, ""));
+    test("Should be able to validate a number", () => {
+        assert(!Validation.validate(Number, false));
+        assert(Validation.validate(Number, 123));
+        assert(!Validation.validate(Number, ""));
     });
 
-    it("Should be able to validate a string", () => {
-        ok(!Validation.validate(String, false));
-        ok(!Validation.validate(String, 123));
-        ok(Validation.validate(String, ""));
+    test("Should be able to validate a string", () => {
+        assert(!Validation.validate(String, false));
+        assert(!Validation.validate(String, 123));
+        assert(Validation.validate(String, ""));
     });
 
-    it("Should be able to validate an array", () => {
-        ok(Validation.validate([Array, String], []));
-        ok(Validation.validate([Array, String], ["a"]));
-        ok(!Validation.validate([Array, String], ["a", 1]));
+    test("Should be able to validate an array", () => {
+        assert(Validation.validate([Array, String], []));
+        assert(Validation.validate([Array, String], ["a"]));
+        assert(!Validation.validate([Array, String], ["a", 1]));
     });
 
-    it("Should be able to validate with a custom function", () => {
-        ok(Validation.validate(Validation.isTagString, "@foo"));
-        ok(!Validation.validate(Validation.isTagString, true));
+    test("Should be able to validate with a custom function", () => {
+        assert(Validation.validate(Validation.isTagString, "@foo"));
+        assert(!Validation.validate(Validation.isTagString, true));
     });
 
-    it("Should be able to validate a set of literals", () => {
-        ok(Validation.validate(["a", "b", "c"] as const, "a"));
-        ok(Validation.validate(["a", "b", "c"] as const, "c"));
-        ok(!Validation.validate(["a", "b", "c"] as const, "d"));
+    test("Should be able to validate a set of literals", () => {
+        assert(Validation.validate(["a", "b", "c"] as const, "a"));
+        assert(Validation.validate(["a", "b", "c"] as const, "c"));
+        assert(!Validation.validate(["a", "b", "c"] as const, "d"));
     });
 
-    it("Should be able to validate an object", () => {
+    test("Should be able to validate an object", () => {
         const schema = {
             x: String,
             y: Validation.optional(Number),
         };
 
-        ok(Validation.validate(schema, { x: "" }));
-        ok(Validation.validate(schema, { x: "", y: 0 }));
-        ok(Validation.validate(schema, { x: "", y: 0, z: 123 }));
-        ok(!Validation.validate(schema, { y: 123 }));
-        ok(!Validation.validate(schema, null));
-        ok(!Validation.validate(schema, true));
+        assert(Validation.validate(schema, { x: "" }));
+        assert(Validation.validate(schema, { x: "", y: 0 }));
+        assert(Validation.validate(schema, { x: "", y: 0, z: 123 }));
+        assert(!Validation.validate(schema, { y: 123 }));
+        assert(!Validation.validate(schema, null));
+        assert(!Validation.validate(schema, true));
     });
 
-    it("Should support not checking for excess properties (default)", () => {
+    test("Should support not checking for excess properties (default)", () => {
         const schema = {
             x: String,
             [Validation.additionalProperties]: true,
         };
 
-        ok(Validation.validate(schema, { x: "" }));
-        ok(Validation.validate(schema, { x: "", y: "" }));
+        assert(Validation.validate(schema, { x: "" }));
+        assert(Validation.validate(schema, { x: "", y: "" }));
     });
 
-    it("Should support checking for excess properties", () => {
+    test("Should support checking for excess properties", () => {
         const schema = {
             x: String,
             [Validation.additionalProperties]: false,
         };
 
-        ok(Validation.validate(schema, { x: "" }));
-        ok(!Validation.validate(schema, { x: "", y: "" }));
+        assert(Validation.validate(schema, { x: "" }));
+        assert(!Validation.validate(schema, { x: "", y: "" }));
     });
 });

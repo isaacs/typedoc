@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, doesNotThrow, ok, throws } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../../setup.js";
 import { Options, TYPEDOC_ROOT } from "../../../lib/utils/index.js";
 import { readFileSync } from "fs";
 import { rootPackageOptions } from "../../../lib/utils/options/declaration.js";
@@ -7,30 +8,30 @@ describe("Default Options", () => {
     const opts = new Options();
 
     describe("Highlighting theme", () => {
-        it("Errors if an invalid theme is provided", () => {
-            throws(() => opts.setValue("lightHighlightTheme", "randomTheme" as never));
+        test("Errors if an invalid theme is provided", () => {
+            assert.throws(() => opts.setValue("lightHighlightTheme", "randomTheme" as never), Error);
             opts.setValue("lightHighlightTheme", "github-light");
-            equal(opts.getValue("lightHighlightTheme"), "github-light");
+            assert.deepEqual(opts.getValue("lightHighlightTheme"), "github-light");
 
-            throws(() => opts.setValue("darkHighlightTheme", "randomTheme" as never));
+            assert.throws(() => opts.setValue("darkHighlightTheme", "randomTheme" as never), Error);
             opts.setValue("darkHighlightTheme", "github-light");
-            equal(opts.getValue("darkHighlightTheme"), "github-light");
+            assert.deepEqual(opts.getValue("darkHighlightTheme"), "github-light");
         });
     });
 
     describe("highlightLanguages", () => {
-        it("Supports aliased languages", () => {
+        test("Supports aliased languages", () => {
             opts.setValue("highlightLanguages", ["bash"]);
-            equal(opts.getValue("highlightLanguages"), ["bash"]);
+            assert.deepEqual(opts.getValue("highlightLanguages"), ["bash"]);
         });
     });
 
     describe("sort", () => {
-        it("Errors if an invalid sort version is provided", () => {
-            throws(() => opts.setValue("sort", ["random", "alphabetical"] as never));
+        test("Errors if an invalid sort version is provided", () => {
+            assert.throws(() => opts.setValue("sort", ["random", "alphabetical"] as never), Error);
         });
 
-        it("Reports which sort option(s) was invalid", () => {
+        test("Reports which sort option(s) was invalid", () => {
             try {
                 opts.setValue("sort", [
                     "random",
@@ -38,266 +39,262 @@ describe("Default Options", () => {
                     "foo",
                 ] as never);
             } catch (e) {
-                ok(e instanceof Error);
-                ok(e.message.includes("random"));
-                ok(e.message.includes("foo"));
+                assert(e instanceof Error);
+                assert(e.message.includes("random"));
+                assert(e.message.includes("foo"));
             }
         });
     });
 
     describe("markdownItOptions", () => {
-        it("Errors if given a non-object", () => {
-            throws(() => opts.setValue("markdownItOptions", null as never));
-            throws(() => opts.setValue("markdownItOptions", "bad" as never));
-            throws(() => opts.setValue("markdownItOptions", [] as never));
+        test("Errors if given a non-object", () => {
+            assert.throws(() => opts.setValue("markdownItOptions", null as never), Error);
+            assert.throws(() => opts.setValue("markdownItOptions", "bad" as never), Error);
+            assert.throws(() => opts.setValue("markdownItOptions", [] as never), Error);
         });
     });
 
     describe("compilerOptions", () => {
-        it("Errors if given a non-object", () => {
-            throws(() => opts.setValue("compilerOptions", "bad"));
-            throws(() => opts.setValue("compilerOptions", null));
-            throws(() => opts.setValue("compilerOptions", []));
+        test("Errors if given a non-object", () => {
+            assert.throws(() => opts.setValue("compilerOptions", "bad"), Error);
+            assert.throws(() => opts.setValue("compilerOptions", null), Error);
+            assert.throws(() => opts.setValue("compilerOptions", []), Error);
         });
     });
 
     describe("requiredToBeDocumented", () => {
-        it("Works with valid values", () => {
-            doesNotThrow(() => opts.setValue("requiredToBeDocumented", ["Enum"]));
+        test("Works with valid values", () => {
+            assert.equal(opts.setValue("requiredToBeDocumented", ["Enum"]), undefined);
         });
 
-        it("Throws on invalid values", () => {
-            throws(() => opts.setValue("requiredToBeDocumented", ["Enum2" as never]));
+        test("Throws on invalid values", () => {
+            assert.throws(() => opts.setValue("requiredToBeDocumented", ["Enum2" as never]), Error);
         });
     });
 
     describe("searchCategoryBoosts", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("searchCategoryBoosts", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("searchCategoryBoosts", null as never), Error);
         });
 
-        it("Should disallow non-numbers", () => {
-            throws(() =>
+        test("Should disallow non-numbers", () => {
+            assert.throws(() =>
                 opts.setValue("searchCategoryBoosts", {
                     cat: true as any as number,
-                })
-            );
+                }), Error);
         });
     });
 
     describe("searchGroupBoosts", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("searchGroupBoosts", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("searchGroupBoosts", null as never), Error);
         });
 
-        it("Should disallow non-numbers", () => {
-            throws(() =>
+        test("Should disallow non-numbers", () => {
+            assert.throws(() =>
                 opts.setValue("searchGroupBoosts", {
                     Enum: true as any as number,
-                })
-            );
+                }), Error);
         });
 
-        it("Should allow groups", () => {
-            doesNotThrow(() => opts.setValue("searchGroupBoosts", { Enum: 5 }));
+        test("Should allow groups", () => {
+            assert.equal(opts.setValue("searchGroupBoosts", { Enum: 5 }), undefined);
         });
     });
 
     describe("headerLinks", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("navigationLinks", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("navigationLinks", null as never), Error);
         });
 
-        it("Should disallow non-strings", () => {
-            throws(() =>
+        test("Should disallow non-strings", () => {
+            assert.throws(() =>
                 opts.setValue("navigationLinks", {
                     Home: true as any as string,
-                })
-            );
+                }), Error);
         });
     });
 
     describe("sidebarLinks", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("sidebarLinks", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("sidebarLinks", null as never), Error);
         });
 
-        it("Should disallow non-strings", () => {
-            throws(() =>
+        test("Should disallow non-strings", () => {
+            assert.throws(() =>
                 opts.setValue("sidebarLinks", {
                     Home: true as any as string,
-                })
-            );
+                }), Error);
         });
     });
 
     describe("locales", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("locales", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("locales", null as never), Error);
         });
 
-        it("Should disallow objects containing non-objects", () => {
-            throws(() => opts.setValue("locales", { test: false } as never));
+        test("Should disallow objects containing non-objects", () => {
+            assert.throws(() => opts.setValue("locales", { test: false } as never), Error);
         });
 
-        it("Should disallow locales containing non-strings", () => {
-            throws(() => opts.setValue("locales", { test: { key: false } } as never));
+        test("Should disallow locales containing non-strings", () => {
+            assert.throws(() => opts.setValue("locales", { test: { key: false } } as never), Error);
         });
 
-        it("Should allow valid locale shapes", () => {
-            doesNotThrow(() => opts.setValue("locales", { test: { key: "hi" } }));
+        test("Should allow valid locale shapes", () => {
+            assert.equal(opts.setValue("locales", { test: { key: "hi" } }), undefined);
         });
     });
 
     describe("packageOptions", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("packageOptions", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("packageOptions", null as never), Error);
         });
 
-        it("Should allow objects", () => {
-            doesNotThrow(() => opts.setValue("packageOptions", { test: false } as never));
+        test("Should allow objects", () => {
+            assert.equal(opts.setValue("packageOptions", { test: false } as never), undefined);
         });
     });
 
     describe("blockTags", () => {
-        it("Should disallow non-tags", () => {
-            throws(() => opts.setValue("blockTags", ["@bad_tag"]));
-            throws(() => opts.setValue("blockTags", ["@2bad"]));
+        test("Should disallow non-tags", () => {
+            assert.throws(() => opts.setValue("blockTags", ["@bad_tag"]), Error);
+            assert.throws(() => opts.setValue("blockTags", ["@2bad"]), Error);
         });
 
-        it("Should allow tags", () => {
-            doesNotThrow(() => opts.setValue("blockTags", ["@good"]));
-            doesNotThrow(() => opts.setValue("blockTags", ["@good2"]));
-            doesNotThrow(() => opts.setValue("blockTags", ["@Good"]));
-            doesNotThrow(() => opts.setValue("blockTags", ["@good-tag"]));
+        test("Should allow tags", () => {
+            assert.equal(opts.setValue("blockTags", ["@good"]), undefined);
+            assert.equal(opts.setValue("blockTags", ["@good2"]), undefined);
+            assert.equal(opts.setValue("blockTags", ["@Good"]), undefined);
+            assert.equal(opts.setValue("blockTags", ["@good-tag"]), undefined);
         });
     });
 
     describe("excludeNotDocumentedKinds", () => {
-        it("Should disallow invalid kind strings", () => {
-            throws(() => opts.setValue("excludeNotDocumentedKinds", ["InvalidKind"] as never));
+        test("Should disallow invalid kind strings", () => {
+            assert.throws(() => opts.setValue("excludeNotDocumentedKinds", ["InvalidKind"] as never), Error);
         });
 
-        it("Should disallow disallowed kind strings", () => {
-            throws(() => opts.setValue("excludeNotDocumentedKinds", ["Project"] as never));
+        test("Should disallow disallowed kind strings", () => {
+            assert.throws(() => opts.setValue("excludeNotDocumentedKinds", ["Project"] as never), Error);
         });
 
-        it("Should kinds", () => {
-            doesNotThrow(() => opts.setValue("excludeNotDocumentedKinds", ["Variable"]));
+        test("Should kinds", () => {
+            assert.equal(opts.setValue("excludeNotDocumentedKinds", ["Variable"]), undefined);
         });
     });
 
     describe("externalSymbolLinkMappings", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("externalSymbolLinkMappings", null as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("externalSymbolLinkMappings", null as never), Error);
         });
 
-        it("Should disallow objects containing non-objects", () => {
-            throws(() => opts.setValue("externalSymbolLinkMappings", { test: false } as never));
+        test("Should disallow objects containing non-objects", () => {
+            assert.throws(() => opts.setValue("externalSymbolLinkMappings", { test: false } as never), Error);
         });
 
-        it("Should disallow mappings containing non-strings", () => {
-            throws(() => opts.setValue("externalSymbolLinkMappings", { test: { key: false } } as never));
+        test("Should disallow mappings containing non-strings", () => {
+            assert.throws(() => opts.setValue("externalSymbolLinkMappings", { test: { key: false } } as never), Error);
         });
 
-        it("Should allow valid mapping shapes", () => {
-            doesNotThrow(() => opts.setValue("externalSymbolLinkMappings", { test: { key: "hi" } }));
+        test("Should allow valid mapping shapes", () => {
+            assert.equal(opts.setValue("externalSymbolLinkMappings", { test: { key: "hi" } }), undefined);
         });
     });
 
     describe("outputs", () => {
-        it("Should disallow non-arrays", () => {
-            throws(() => opts.setValue("outputs", null as never));
+        test("Should disallow non-arrays", () => {
+            assert.throws(() => opts.setValue("outputs", null as never), Error);
         });
 
-        it("Should arrays of invalid shape", () => {
-            throws(() => opts.setValue("outputs", [{}] as never));
+        test("Should arrays of invalid shape", () => {
+            assert.throws(() => opts.setValue("outputs", [{}] as never), Error);
         });
 
-        it("Should allow valid shapes", () => {
-            doesNotThrow(() => opts.setValue("outputs", [{ name: "html", path: "out" }]));
+        test("Should allow valid shapes", () => {
+            assert.equal(opts.setValue("outputs", [{ name: "html", path: "out" }]), undefined);
         });
     });
 
     describe("highlightLanguages", () => {
-        it("Should disallow non-arrays", () => {
-            throws(() => opts.setValue("highlightLanguages", null as never));
+        test("Should disallow non-arrays", () => {
+            assert.throws(() => opts.setValue("highlightLanguages", null as never), Error);
         });
 
-        it("Should disallow arrays containing unknown languages", () => {
-            throws(() => opts.setValue("highlightLanguages", ["notASupportedLanguage"] as never));
+        test("Should disallow arrays containing unknown languages", () => {
+            assert.throws(() => opts.setValue("highlightLanguages", ["notASupportedLanguage"] as never), Error);
         });
 
-        it("Should allow valid languages", () => {
-            doesNotThrow(() => opts.setValue("highlightLanguages", ["typescript"]));
+        test("Should allow valid languages", () => {
+            assert.equal(opts.setValue("highlightLanguages", ["typescript"]), undefined);
         });
     });
 
     describe("markdownItLoader", () => {
-        it("Should disallow non-functions", () => {
-            throws(() => opts.setValue("markdownItLoader", null as never));
+        test("Should disallow non-functions", () => {
+            assert.throws(() => opts.setValue("markdownItLoader", null as never), Error);
         });
 
-        it("Should allow functions", () => {
-            doesNotThrow(() => opts.setValue("markdownItLoader", () => {}));
+        test("Should allow functions", () => {
+            assert.equal(opts.setValue("markdownItLoader", () => {}), undefined);
         });
     });
 
     describe("favicon", () => {
-        it("Should disallow paths with an unknown extension", () => {
-            throws(() => opts.setValue("favicon", "test.txt"));
+        test("Should disallow paths with an unknown extension", () => {
+            assert.throws(() => opts.setValue("favicon", "test.txt"), Error);
         });
 
-        it("Should allow remote paths with an unknown extension", () => {
-            doesNotThrow(() => opts.setValue("favicon", "https://example.com/test.txt"));
+        test("Should allow remote paths with an unknown extension", () => {
+            assert.equal(opts.setValue("favicon", "https://example.com/test.txt"), undefined);
         });
 
-        it("Should allow paths with a known extension", () => {
-            doesNotThrow(() => opts.setValue("favicon", "test.png"));
+        test("Should allow paths with a known extension", () => {
+            assert.equal(opts.setValue("favicon", "test.png"), undefined);
         });
     });
 
     describe("hostedBaseurl", () => {
-        it("Should disallow non-http urls", () => {
-            throws(() => opts.setValue("hostedBaseUrl", "test"));
-            throws(() => opts.setValue("hostedBaseUrl", "ftp://test"));
+        test("Should disallow non-http urls", () => {
+            assert.throws(() => opts.setValue("hostedBaseUrl", "test"), Error);
+            assert.throws(() => opts.setValue("hostedBaseUrl", "ftp://test"), Error);
         });
 
-        it("Should allow http and https urls", () => {
-            doesNotThrow(() => opts.setValue("hostedBaseUrl", "http://example.com/"));
-            doesNotThrow(() => opts.setValue("hostedBaseUrl", "https://example.com/"));
+        test("Should allow http and https urls", () => {
+            assert.equal(opts.setValue("hostedBaseUrl", "http://example.com/"), undefined);
+            assert.equal(opts.setValue("hostedBaseUrl", "https://example.com/"), undefined);
         });
     });
 
     describe("visibilityFilters", () => {
-        it("Should disallow non-objects", () => {
-            throws(() => opts.setValue("visibilityFilters", "test" as never));
+        test("Should disallow non-objects", () => {
+            assert.throws(() => opts.setValue("visibilityFilters", "test" as never), Error);
         });
 
-        it("Should disallow objects with an invalid key", () => {
-            throws(() => opts.setValue("visibilityFilters", { bad: true } as never));
+        test("Should disallow objects with an invalid key", () => {
+            assert.throws(() => opts.setValue("visibilityFilters", { bad: true } as never), Error);
         });
 
-        it("Should disallow objects with a non-boolean values", () => {
-            throws(() => opts.setValue("visibilityFilters", { private: "bad" } as never));
+        test("Should disallow objects with a non-boolean values", () => {
+            assert.throws(() => opts.setValue("visibilityFilters", { private: "bad" } as never), Error);
         });
 
-        it("Should allow objects with a valid shape", () => {
-            doesNotThrow(() => opts.setValue("visibilityFilters", { private: true }));
-            doesNotThrow(() => opts.setValue("visibilityFilters", { "@test": true }));
+        test("Should allow objects with a valid shape", () => {
+            assert.equal(opts.setValue("visibilityFilters", { private: true }), undefined);
+            assert.equal(opts.setValue("visibilityFilters", { "@test": true }), undefined);
         });
     });
 
     describe("kindSortOrder", () => {
-        it("Should disallow non-kind strings", () => {
-            throws(() => opts.setValue("kindSortOrder", ["Bad"] as never));
+        test("Should disallow non-kind strings", () => {
+            assert.throws(() => opts.setValue("kindSortOrder", ["Bad"] as never), Error);
         });
-        it("Should allow valid sort orders", () => {
-            doesNotThrow(() => opts.setValue("kindSortOrder", ["Accessor"]));
+        test("Should allow valid sort orders", () => {
+            assert.equal(opts.setValue("kindSortOrder", ["Accessor"]), undefined);
         });
     });
 
-    it("Package Options Documentation", () => {
+    test("Package Options Documentation", () => {
         const allOptions = opts
             .getDeclarations()
             .map((opt) => opt.name)
@@ -318,14 +315,14 @@ describe("Default Options", () => {
 
         linkedOptions.sort((a, b) => a.localeCompare(b));
 
-        equal(
+        assert.deepEqual(
             linkedOptions,
             allOptions,
             "Option added but not documented in package-options.md",
         );
     });
 
-    it("Root package option documentation matches", () => {
+    test("Root package option documentation matches", () => {
         const rootOptions: string[] = [];
         for (
             const line of readFileSync(
@@ -339,14 +336,14 @@ describe("Default Options", () => {
             }
         }
 
-        equal(
+        assert.deepEqual<unknown>(
             rootOptions,
             rootPackageOptions,
             "Documented root options to not match internal list of root options",
         );
     });
 
-    it("Option documentation", () => {
+    test("Option documentation", () => {
         const allOptions = opts
             .getDeclarations()
             .map((opt) => opt.name)
@@ -379,7 +376,7 @@ describe("Default Options", () => {
 
         documentedOptions.sort((a, b) => a.localeCompare(b));
 
-        equal(
+        assert.deepEqual(
             documentedOptions,
             allOptions,
             "Option added but not documented in site/options/",

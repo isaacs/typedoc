@@ -1,5 +1,6 @@
 import { basename, join } from "path";
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../../../setup.js";
 
 import { normalizePath, Options, TSConfigReader } from "#node-utils";
 import { TestLogger } from "../../../TestLogger.js";
@@ -30,7 +31,7 @@ describe("Options - TSConfigReader", () => {
         }
     }
 
-    it("Errors if the file cannot be found", async () => {
+    test("Errors if the file cannot be found", async () => {
         options.reset();
         logger.reset();
 
@@ -43,11 +44,11 @@ describe("Options - TSConfigReader", () => {
     });
 
     function testError(name: string, file: object) {
-        it(name, async () => {
+        test(name, async () => {
             using project = tempdirProject();
             project.addJsonFile("tsconfig.json", file);
             await readWithProject(project, true, false);
-            equal(logger.hasErrors(), true, "No error was logged");
+            assert.deepEqual(logger.hasErrors(), true, "No error was logged");
         });
     }
 
@@ -73,14 +74,14 @@ describe("Options - TSConfigReader", () => {
         },
     });
 
-    it("Errors if a tsconfig file cannot be parsed", async () => {
+    test("Errors if a tsconfig file cannot be parsed", async () => {
         using project = tempdirProject();
         project.addFile("tsconfig.json", '{"test}');
         await readWithProject(project, true, false);
         logger.expectMessage("error: *");
     });
 
-    it("Does not error if the option file cannot be found but was not set.", async () => {
+    test("Does not error if the option file cannot be found but was not set.", async () => {
         const logger = new TestLogger();
 
         const options = new (class LyingOptions extends Options {
@@ -95,10 +96,10 @@ describe("Options - TSConfigReader", () => {
         );
         options.addReader(new TSConfigReader());
         await options.read(logger);
-        equal(logger.hasErrors(), false);
+        assert.deepEqual(logger.hasErrors(), false);
     });
 
-    it("Reads typedocOptions from extended tsconfig files", async () => {
+    test("Reads typedocOptions from extended tsconfig files", async () => {
         using project = tempdirProject();
         project.addFile("file.ts", "export const abc = 123");
         project.addJsonFile("tsconfig.json", {
@@ -112,8 +113,8 @@ describe("Options - TSConfigReader", () => {
 
         await readWithProject(project);
         logger.expectNoOtherMessages();
-        equal(options.getValue("name"), "a");
-        equal(options.getValue("plugin"), ["a"]);
+        assert.deepEqual(options.getValue("name"), "a");
+        assert.deepEqual<unknown>(options.getValue("plugin"), ["a"]);
     });
 
     async function readTsconfig(tsconfig: object) {
@@ -125,26 +126,26 @@ describe("Options - TSConfigReader", () => {
         logger.expectNoOtherMessages();
     }
 
-    it("Sets files for the program", async () => {
+    test("Sets files for the program", async () => {
         await readTsconfig({
             files: ["./file.ts"],
         });
-        equal(
+        assert.deepEqual(
             options.getFileNames().map((f) => basename(f)),
             ["file.ts"],
         );
     });
 
-    it("Allows stripInternal to set excludeInternal", async () => {
+    test("Allows stripInternal to set excludeInternal", async () => {
         await readTsconfig({
             compilerOptions: {
                 stripInternal: true,
             },
         });
-        equal(options.getValue("excludeInternal"), true);
+        assert.deepEqual(options.getValue("excludeInternal"), true);
     });
 
-    it("Does not set excludeInternal by stripInternal if already set", async () => {
+    test("Does not set excludeInternal by stripInternal if already set", async () => {
         using project = tempdirProject();
         project.addJsonFile("tsconfig.json", {
             compilerOptions: { stripInternal: true },
@@ -153,16 +154,16 @@ describe("Options - TSConfigReader", () => {
         options.reset();
         options.setValue("excludeInternal", false);
         await readWithProject(project, false);
-        equal(options.getValue("excludeInternal"), false);
+        assert.deepEqual(options.getValue("excludeInternal"), false);
     });
 
-    it("Correctly handles folder names ending with .json (#1712)", async () => {
+    test("Correctly handles folder names ending with .json (#1712)", async () => {
         using project = tempdirProject();
         project.addJsonFile("tsconfig.json", {
             compilerOptions: { strict: true },
         });
         await readWithProject(project);
-        equal(options.getCompilerOptions(logger).strict, true);
+        assert.deepEqual(options.getCompilerOptions(logger).strict, true);
     });
 
     async function testTsdoc(tsdoc: object, cb?: () => void, reset = true) {
@@ -176,7 +177,7 @@ describe("Options - TSConfigReader", () => {
         logger.expectNoOtherMessages();
     }
 
-    it("Handles failed tsdoc reads", async () => {
+    test("Handles failed tsdoc reads", async () => {
         await testTsdoc([], () => {
             logger.expectMessage(
                 "error: Failed to read tsdoc.json file at */tsdoc.json",
@@ -184,7 +185,7 @@ describe("Options - TSConfigReader", () => {
         });
     });
 
-    it("Handles invalid tsdoc files", async () => {
+    test("Handles invalid tsdoc files", async () => {
         await testTsdoc(
             {
                 doesNotMatchSchema: true,
@@ -197,7 +198,7 @@ describe("Options - TSConfigReader", () => {
         );
     });
 
-    it("Warns if an option will be overwritten", async () => {
+    test("Warns if an option will be overwritten", async () => {
         options.reset();
         options.setValue("blockTags", []);
         options.setValue("modifierTags", []);
@@ -213,7 +214,7 @@ describe("Options - TSConfigReader", () => {
         );
     });
 
-    it("Reads tsdoc.json", async () => {
+    test("Reads tsdoc.json", async () => {
         await testTsdoc({
             noStandardTags: true,
             tagDefinitions: [
@@ -232,12 +233,12 @@ describe("Options - TSConfigReader", () => {
             ],
         });
 
-        equal(options.getValue("blockTags"), ["@tag"]);
-        equal(options.getValue("inlineTags"), ["@tag2"]);
-        equal(options.getValue("modifierTags"), ["@tag3"]);
+        assert.deepEqual(options.getValue("blockTags"), ["@tag"]);
+        assert.deepEqual(options.getValue("inlineTags"), ["@tag2"]);
+        assert.deepEqual(options.getValue("modifierTags"), ["@tag3"]);
     });
 
-    it("Handles extends in tsdoc.json", async () => {
+    test("Handles extends in tsdoc.json", async () => {
         using project = tempdirProject();
         project.addFile("file.ts", "export const abc = 123");
         project.addJsonFile("tsconfig.json", {});
@@ -253,11 +254,11 @@ describe("Options - TSConfigReader", () => {
         });
 
         await readWithProject(project);
-        equal(options.getValue("blockTags"), ["@tag"]);
+        assert.deepEqual(options.getValue("blockTags"), ["@tag"]);
         logger.expectNoOtherMessages();
     });
 
-    it("Handles supportForTags in tsdoc.json", async () => {
+    test("Handles supportForTags in tsdoc.json", async () => {
         await testTsdoc({
             noStandardTags: true,
             tagDefinitions: [
@@ -279,12 +280,12 @@ describe("Options - TSConfigReader", () => {
             },
         });
 
-        equal(options.getValue("blockTags"), ["@tag"]);
-        equal(options.getValue("inlineTags"), []);
-        equal(options.getValue("modifierTags"), []);
+        assert.deepEqual(options.getValue("blockTags"), ["@tag"]);
+        assert.deepEqual(options.getValue("inlineTags"), []);
+        assert.deepEqual(options.getValue("modifierTags"), []);
     });
 
-    it("Handles circular extends", async () => {
+    test("Handles circular extends", async () => {
         await testTsdoc(
             {
                 extends: ["./tsdoc.json"],
@@ -297,7 +298,7 @@ describe("Options - TSConfigReader", () => {
         );
     });
 
-    it("Handles extends which reference invalid files", async () => {
+    test("Handles extends which reference invalid files", async () => {
         await testTsdoc(
             {
                 extends: ["typedoc/nope"],

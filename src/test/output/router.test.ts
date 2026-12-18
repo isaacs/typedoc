@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, ok, throws } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import {
     CategoryRouter,
     GroupRouter,
@@ -17,26 +18,26 @@ const app = getConverter2App();
 const getProject = () => getConverter2Project(["router"], "behavior");
 
 describe("KindRouter", () => {
-    it("Creates index page if project has a readme", () => {
+    test("Creates index page if project has a readme", () => {
         const project = getProject();
         project.readme = [{ kind: "text", text: "text" }];
         const router = new KindRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(pages.map((p) => [p.model.getFullName(), p.url]).slice(0, 3), [
+        assert.deepEqual(pages.map((p) => [p.model.getFullName(), p.url]).slice(0, 3), [
             ["typedoc", "index.html"],
             ["typedoc", "modules.html"],
             ["typedoc", "hierarchy.html"],
         ]);
     });
 
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new KindRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],
@@ -53,7 +54,7 @@ describe("KindRouter", () => {
         );
 
         const linkable = router.getLinkTargets() as Reflection[];
-        equal(
+        assert.deepEqual(
             linkable.map((refl) => [
                 refl.getFullName(),
                 router.getFullUrl(refl),
@@ -79,30 +80,30 @@ describe("KindRouter", () => {
         );
     });
 
-    it("Can retrieve the anchor for a reflection", () => {
+    test("Can retrieve the anchor for a reflection", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
 
-        equal(router.getAnchor(query(project, "Obj")), undefined);
-        equal(
+        assert.deepEqual(router.getAnchor(query(project, "Obj")), undefined);
+        assert.deepEqual(
             router.getAnchor(query(project, "Foo.codeGeneration")),
             "codegeneration",
         );
     });
 
-    it("Can check if a reflection has its own page", () => {
+    test("Can check if a reflection has its own page", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
 
-        equal(router.hasOwnDocument(query(project, "Obj")), true);
-        equal(
+        assert.deepEqual(router.hasOwnDocument(query(project, "Obj")), true);
+        assert.deepEqual(
             router.hasOwnDocument(query(project, "Foo.codeGeneration")),
             false,
         );
 
-        equal(
+        assert.deepEqual(
             router.hasOwnDocument(
                 new DeclarationReflection("dummy", ReflectionKind.Variable),
             ),
@@ -110,7 +111,7 @@ describe("KindRouter", () => {
         );
     });
 
-    it("Can get relative URLs between pages", () => {
+    test("Can get relative URLs between pages", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
@@ -122,91 +123,91 @@ describe("KindRouter", () => {
         const Obj = query(project, "Obj");
         const ObjArray = query(project, "ObjArray");
 
-        equal(router.relativeUrl(Foo, abc), "../variables/abc.html");
-        equal(router.relativeUrl(abc, Foo), "../interfaces/Foo.html");
-        equal(
+        assert.deepEqual(router.relativeUrl(Foo, abc), "../variables/abc.html");
+        assert.deepEqual(router.relativeUrl(abc, Foo), "../interfaces/Foo.html");
+        assert.deepEqual(
             router.relativeUrl(abc, codeGen),
             "../interfaces/Foo.html#codegeneration",
         );
 
-        equal(router.relativeUrl(Obj, ObjArray), "ObjArray.html");
-        equal(router.relativeUrl(Foo, codeGen), "#codegeneration");
-        equal(router.relativeUrl(iterator, codeGen), "#codegeneration");
-        equal(router.relativeUrl(Foo, Foo), "");
+        assert.deepEqual(router.relativeUrl(Obj, ObjArray), "ObjArray.html");
+        assert.deepEqual(router.relativeUrl(Foo, codeGen), "#codegeneration");
+        assert.deepEqual(router.relativeUrl(iterator, codeGen), "#codegeneration");
+        assert.deepEqual(router.relativeUrl(Foo, Foo), "");
     });
 
-    it("Can get a URL to an asset relative to the base", () => {
+    test("Can get a URL to an asset relative to the base", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
 
         const Foo = query(project, "Foo");
 
-        equal(
+        assert.deepEqual(
             router.baseRelativeUrl(Foo, "assets/search.js"),
             "../assets/search.js",
         );
-        equal(
+        assert.deepEqual(
             router.baseRelativeUrl(project, "assets/search.js"),
             "assets/search.js",
         );
 
-        equal(
+        assert.deepEqual(
             router.baseRelativeUrl(Foo, "./"),
             "../",
         );
-        equal(
+        assert.deepEqual(
             router.baseRelativeUrl(project, "./"),
             "./",
         );
     });
 
-    it("Can get a full URL to a reflection", () => {
+    test("Can get a full URL to a reflection", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
 
         const Foo = query(project, "Foo");
 
-        equal(router.getFullUrl(Foo), "interfaces/Foo.html");
+        assert.deepEqual(router.getFullUrl(Foo), "interfaces/Foo.html");
 
         const ObjArray = query(project, "ObjArray");
-        equal(ObjArray.type?.type, "array");
-        equal(ObjArray.type.elementType.type, "reflection");
+        assert(ObjArray.type?.type === "array");
+        assert(ObjArray.type.elementType.type === "reflection");
         const b = ObjArray.type.elementType.declaration.getChildByName(["b"])!;
-        throws(() => router.getFullUrl(b));
+        assert.throws(() => router.getFullUrl(b), Error);
     });
 
-    it("Can get the slugger for the appropriate page", () => {
+    test("Can get the slugger for the appropriate page", () => {
         const project = getProject();
         const router = new KindRouter(app);
         router.buildPages(project);
 
         const Foo = query(project, "Foo");
         const codeGen = query(project, "Foo.codeGeneration");
-        ok(router.getSlugger(Foo) === router.getSlugger(codeGen));
+        assert(router.getSlugger(Foo) === router.getSlugger(codeGen));
     });
 
-    it("Can link to the modules page", () => {
+    test("Can link to the modules page", () => {
         const project = getProject();
         project.readme = [{ kind: "text", text: "Needed so we create a modules page" }];
         const router = new KindRouter(app);
         router.buildPages(project);
 
         const Foo = query(project, "Foo");
-        equal(router.relativeUrl(project, project), "modules.html");
-        equal(router.relativeUrl(Foo, project), "../modules.html");
+        assert.deepEqual(router.relativeUrl(project, project), "modules.html");
+        assert.deepEqual(router.relativeUrl(Foo, project), "../modules.html");
     });
 });
 
 describe("KindDirRouter", () => {
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new KindDirRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],
@@ -223,29 +224,29 @@ describe("KindDirRouter", () => {
         );
     });
 
-    it("Does not include trailing /index.html in full URLs", () => {
+    test("Does not include trailing /index.html in full URLs", () => {
         const project = getProject();
         delete project.readme;
         const router = new KindDirRouter(app);
         router.buildPages(project);
 
-        equal(
+        assert.deepEqual(
             router.getFullUrl(query(project, "Nested.refl")),
             "variables/Nested.refl/",
         );
-        equal(
+        assert.deepEqual(
             router.getFullUrl(query(project, "Foo.codeGeneration")),
             "interfaces/Foo/#codegeneration",
         );
     });
 
-    it("Does not include trailing /index.html in relative URLs", () => {
+    test("Does not include trailing /index.html in relative URLs", () => {
         const project = getProject();
         delete project.readme;
         const router = new KindDirRouter(app);
         router.buildPages(project);
 
-        equal(
+        assert.deepEqual(
             router.relativeUrl(
                 query(project, "Nested.refl"),
                 query(project, "Foo.codeGeneration"),
@@ -256,13 +257,13 @@ describe("KindDirRouter", () => {
 });
 
 describe("StructureRouter", () => {
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new StructureRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],
@@ -281,13 +282,13 @@ describe("StructureRouter", () => {
 });
 
 describe("StructureDirRouter", () => {
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new StructureDirRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],
@@ -304,26 +305,26 @@ describe("StructureDirRouter", () => {
         );
     });
 
-    it("Does not include trailing /index.html in full URLs", () => {
+    test("Does not include trailing /index.html in full URLs", () => {
         const project = getProject();
         delete project.readme;
         const router = new StructureDirRouter(app);
         router.buildPages(project);
 
-        equal(router.getFullUrl(query(project, "Nested.refl")), "Nested/refl/");
-        equal(
+        assert.deepEqual(router.getFullUrl(query(project, "Nested.refl")), "Nested/refl/");
+        assert.deepEqual(
             router.getFullUrl(query(project, "Foo.codeGeneration")),
             "Foo/#codegeneration",
         );
     });
 
-    it("Does not include trailing /index.html in relative URLs", () => {
+    test("Does not include trailing /index.html in relative URLs", () => {
         const project = getProject();
         delete project.readme;
         const router = new StructureDirRouter(app);
         router.buildPages(project);
 
-        equal(
+        assert.deepEqual(
             router.relativeUrl(
                 query(project, "Nested.refl"),
                 query(project, "Foo.codeGeneration"),
@@ -331,7 +332,7 @@ describe("StructureDirRouter", () => {
             "../../Foo/#codegeneration",
         );
 
-        equal(
+        assert.deepEqual(
             router.relativeUrl(
                 query(project, "Nested"),
                 query(project, "Nested.refl"),
@@ -339,18 +340,18 @@ describe("StructureDirRouter", () => {
             "refl/",
         );
 
-        equal(router.relativeUrl(query(project, "Nested.refl"), query(project, "Nested")), "../");
+        assert.deepEqual(router.relativeUrl(query(project, "Nested.refl"), query(project, "Nested")), "../");
     });
 });
 
 describe("GroupRouter", () => {
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new GroupRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],
@@ -369,13 +370,13 @@ describe("GroupRouter", () => {
 });
 
 describe("CategoryRouter", () => {
-    it("Defines URLs for expected reflections", () => {
+    test("Defines URLs for expected reflections", () => {
         const project = getProject();
         delete project.readme;
         const router = new CategoryRouter(app);
 
         const pages = router.buildPages(project) as PageDefinition<Reflection>[];
-        equal(
+        assert.deepEqual(
             pages.map((p) => [p.model.getFullName(), p.url]),
             [
                 ["typedoc", "index.html"],

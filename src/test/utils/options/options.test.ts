@@ -1,6 +1,7 @@
 import { Options, ParameterType } from "../../../lib/utils/index.js";
 import { type MapDeclarationOption, type NumberDeclarationOption, Option } from "../../../lib/utils/index.js";
-import { deepStrictEqual as equal, throws } from "assert";
+import { assert, beforeEach, describe, test } from "ubqtest";
+import "../../setup.js";
 import type { DeclarationOption, EmitStrategy } from "../../../lib/utils/options/index.js";
 import { LogLevel } from "#utils";
 import { TestLogger } from "../../TestLogger.js";
@@ -23,7 +24,7 @@ describe("Options", () => {
         });
     });
 
-    it("Errors on duplicate declarations", () => {
+    test("Errors on duplicate declarations", () => {
         let threw = false;
         try {
             options.addDeclaration({
@@ -35,10 +36,10 @@ describe("Options", () => {
             threw = true;
         }
 
-        equal(threw, true);
+        assert.deepEqual(threw, true);
     });
 
-    it("Does not throw if number declaration has no min and max values", () => {
+    test("Does not throw if number declaration has no min and max values", () => {
         const declaration: NumberDeclarationOption = {
             name: "test-number-declaration",
             help: () => "",
@@ -46,9 +47,10 @@ describe("Options", () => {
             defaultValue: 1,
         };
         options.addDeclaration(declaration);
+        assert.deepEqual(options.getDeclaration(declaration.name), declaration);
     });
 
-    it("Does not throw if default value is out of range for number declaration", () => {
+    test("Does not throw if default value is out of range for number declaration", () => {
         const declaration: NumberDeclarationOption = {
             name: "test-number-declaration",
             help: () => "",
@@ -58,9 +60,10 @@ describe("Options", () => {
             defaultValue: 0,
         };
         options.addDeclaration(declaration);
+        assert.deepEqual(options.getDeclaration(declaration.name), declaration);
     });
 
-    it("Does not throw if a map declaration has a default value that is not part of the map of possible values", () => {
+    test("Does not throw if a map declaration has a default value that is not part of the map of possible values", () => {
         const declaration: MapDeclarationOption<number> = {
             name: "testMapDeclarationWithForeignDefaultValue",
             help: () => "",
@@ -72,33 +75,34 @@ describe("Options", () => {
             defaultValue: 0,
         };
         options.addDeclaration(declaration);
+        assert.deepEqual(options.getDeclaration(declaration.name), declaration);
     });
 
-    it("Throws on attempt to get an undeclared option", () => {
-        throws(() => options.getValue("does-not-exist"));
+    test("Throws on attempt to get an undeclared option", () => {
+        assert.throws(() => options.getValue("does-not-exist"), Error);
     });
 
-    it("Does not allow fetching compiler options through getValue", () => {
-        throws(() => options.getValue("target"));
+    test("Does not allow fetching compiler options through getValue", () => {
+        assert.throws(() => options.getValue("target"), Error);
     });
 
-    it("Errors if converting a set value errors", () => {
-        throws(() => options.setValue("mapped" as any, "nonsense" as any));
+    test("Errors if converting a set value errors", () => {
+        assert.throws(() => options.setValue("mapped" as any, "nonsense" as any), Error);
     });
 
-    it("Errors if setting flags to an invalid value", () => {
-        throws(() => options.setValue("validation", "bad" as never));
-        throws(() => options.setValue("validation", void 0 as never));
-        throws(() => options.setValue("validation", { notExported: "bad" } as never));
+    test("Errors if setting flags to an invalid value", () => {
+        assert.throws(() => options.setValue("validation", "bad" as never), Error);
+        assert.throws(() => options.setValue("validation", void 0 as never), Error);
+        assert.throws(() => options.setValue("validation", { notExported: "bad" } as never), Error);
     });
 
-    it("Errors if setting a flag which does not exist", () => {
-        throws(() => options.setValue("validation", { doesNotExist: true } as never));
+    test("Errors if setting a flag which does not exist", () => {
+        assert.throws(() => options.setValue("validation", { doesNotExist: true } as never), Error);
     });
 
-    it("Allows setting flag objects to true/false", () => {
+    test("Allows setting flag objects to true/false", () => {
         options.setValue("validation", true);
-        equal(options.getValue("validation"), {
+        assert.deepEqual(options.getValue("validation"), {
             notExported: true,
             notDocumented: true,
             invalidLink: true,
@@ -108,7 +112,7 @@ describe("Options", () => {
         });
 
         options.setValue("validation", false);
-        equal(options.getValue("validation"), {
+        assert.deepEqual(options.getValue("validation"), {
             notExported: false,
             notDocumented: false,
             invalidLink: false,
@@ -118,44 +122,44 @@ describe("Options", () => {
         });
     });
 
-    it("Resets a flag to the default if set to null", () => {
+    test("Resets a flag to the default if set to null", () => {
         const options = new Options();
 
         options.setValue("validation", { notExported: true });
         options.setValue("validation", { notExported: null! });
-        equal(options.getValue("validation").notExported, true);
+        assert.deepEqual(options.getValue("validation").notExported, true);
 
         options.setValue("validation", { notExported: false });
         options.setValue("validation", { notExported: null! });
-        equal(options.getValue("validation").notExported, true);
+        assert.deepEqual(options.getValue("validation").notExported, true);
     });
 
-    it("Handles mapped enums properly", () => {
+    test("Handles mapped enums properly", () => {
         const options = new Options();
 
-        equal(options.getValue("logLevel"), LogLevel.Info);
+        assert.deepEqual(options.getValue("logLevel"), LogLevel.Info);
         options.setValue("logLevel", LogLevel.Error);
-        equal(options.getValue("logLevel"), LogLevel.Error);
+        assert.deepEqual(options.getValue("logLevel"), LogLevel.Error);
         options.setValue("logLevel", "Verbose");
-        equal(options.getValue("logLevel"), LogLevel.Verbose);
+        assert.deepEqual(options.getValue("logLevel"), LogLevel.Verbose);
     });
 
-    it("Supports directly getting values", () => {
-        equal(options.getRawValues().entryPoints, []);
+    test("Supports directly getting values", () => {
+        assert.deepEqual(options.getRawValues().entryPoints, []);
     });
 
-    it("Supports checking if an option is set", () => {
+    test("Supports checking if an option is set", () => {
         const options = new Options();
-        equal(options.isSet("excludePrivate"), false);
+        assert.deepEqual(options.isSet("excludePrivate"), false);
         options.setValue("excludePrivate", false);
-        equal(options.isSet("excludePrivate"), true);
+        assert.deepEqual(options.isSet("excludePrivate"), true);
         options.reset();
-        equal(options.isSet("excludePrivate"), false);
+        assert.deepEqual(options.isSet("excludePrivate"), false);
 
-        throws(() => options.isSet("does not exist" as never));
+        assert.throws(() => options.isSet("does not exist" as never), Error);
     });
 
-    it("Supports resetting values", () => {
+    test("Supports resetting values", () => {
         const options = new Options();
 
         options.setValue("entryPoints", ["x"]);
@@ -163,11 +167,11 @@ describe("Options", () => {
         options.setValue("excludeTags", ["@x"]);
         options.reset();
 
-        equal(options.getValue("entryPoints"), []);
-        equal(options.getValue("excludeTags"), oldExcludeTags);
+        assert.deepEqual(options.getValue("entryPoints"), []);
+        assert.deepEqual(options.getValue("excludeTags"), oldExcludeTags);
     });
 
-    it("Supports resetting a single value", () => {
+    test("Supports resetting a single value", () => {
         const options = new Options();
 
         options.setValue("name", "test");
@@ -175,17 +179,17 @@ describe("Options", () => {
         options.setValue("excludeTags", ["@x"]);
         options.reset("excludeTags");
 
-        equal(options.getValue("name"), "test");
-        equal(options.getValue("excludeTags"), originalExclude);
+        assert.deepEqual(options.getValue("name"), "test");
+        assert.deepEqual(options.getValue("excludeTags"), originalExclude);
     });
 
-    it("Throws if resetting a single value which does not exist", () => {
+    test("Throws if resetting a single value which does not exist", () => {
         const options = new Options();
 
-        throws(() => options.reset("thisOptionDoesNotExist" as never));
+        assert.throws(() => options.reset("thisOptionDoesNotExist" as never), Error);
     });
 
-    it("Handles tsconfig overrides which aren't strings, #3000", () => {
+    test("Handles tsconfig overrides which aren't strings, #3000", () => {
         const logger = new TestLogger();
         const options = new Options();
 
@@ -194,10 +198,10 @@ describe("Options", () => {
         });
 
         const compilerOptions = options.getCompilerOptions(logger);
-        equal(compilerOptions.moduleResolution, ts.ModuleResolutionKind.Bundler);
+        assert.deepEqual(compilerOptions.moduleResolution, ts.ModuleResolutionKind.Bundler);
     });
 
-    it("Handles tsconfig overrides which are invalid, #3000", () => {
+    test("Handles tsconfig overrides which are invalid, #3000", () => {
         const logger = new TestLogger();
         const options = new Options();
 
@@ -206,7 +210,7 @@ describe("Options", () => {
         });
 
         const compilerOptions = options.getCompilerOptions(logger);
-        equal(compilerOptions.moduleResolution, undefined);
+        assert.deepEqual(compilerOptions.moduleResolution, undefined);
 
         logger.expectMessage("error: Failed to apply compilerOptions overrides: *");
     });
@@ -220,20 +224,20 @@ describe("Option", () => {
         accessor emit!: EmitStrategy;
     }
 
-    it("Supports fetching options", () => {
+    test("Supports fetching options", () => {
         const options = new Options();
 
         const container = new Container(options);
-        equal(container.emit, "docs");
+        assert.deepEqual(container.emit, "docs");
     });
 
-    it("Updates as option values change", () => {
+    test("Updates as option values change", () => {
         const options = new Options();
 
         const container = new Container(options);
-        equal(container.emit, "docs");
+        assert.deepEqual(container.emit, "docs");
 
         options.setValue("emit", "both");
-        equal(container.emit, "both");
+        assert.deepEqual(container.emit, "both");
     });
 });

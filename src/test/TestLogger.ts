@@ -1,5 +1,6 @@
 import { Logger, LogLevel } from "#utils";
-import { fail, ok } from "assert";
+import { assert } from "ubqtest";
+import "./setup.js";
 
 const levelMap: Record<LogLevel, string> = {
     [LogLevel.None]: "none: ",
@@ -21,30 +22,28 @@ export class TestLogger extends Logger {
     expectMessage(message: string) {
         const regex = createRegex(message);
         const index = this.messages.findIndex((m) => regex.test(m));
-        if (index === -1) {
-            const messages = this.messages.join("\n\t") || "(none logged)";
-            fail(
-                `Expected "${message}" to be logged. The logged messages were:\n\t${messages}`,
-            );
-        }
+        assert(
+            index !== -1,
+            `Expected "${message}" to be logged. The logged messages were:\n\t${
+                this.messages.join("\n\t") || "(none logged)"
+            }`,
+        );
         this.messages.splice(index, 1);
     }
 
     expectNoMessage(message: string) {
         const regex = createRegex(message);
         const index = this.messages.findIndex((m) => regex.test(m));
-        if (index !== -1) {
-            const messages = this.messages.join("\n\t");
-            fail(
-                `Expected "${message}" to not be logged. The logged messages were:\n\t${messages}`,
-            );
-        }
+        assert(
+            index === -1,
+            `Expected "${message}" to not be logged. The logged messages were:\n\t${this.messages.join("\n\t")}`,
+        );
     }
 
     expectNoOtherMessages() {
         const messages = this.messages.filter((msg) => !msg.startsWith("debug"));
 
-        ok(
+        assert(
             messages.length === 0,
             `Expected no other messages to be logged. The logged messages were:\n\t${
                 this.messages.join(

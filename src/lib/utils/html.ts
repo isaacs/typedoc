@@ -194,7 +194,7 @@ export class HtmlAttributeParser {
                 return; // Do nothing
         }
 
-        /* c8 ignore next */
+        // ubq: not measured: each state returns in the switch above
         assertNever(this.state);
     }
 

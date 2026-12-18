@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { afterEach, assert, describe, test } from "ubqtest";
+import "./setup.js";
 import { join } from "path";
 import { normalizePath } from "../lib/utils/index.js";
 import { expandPackages } from "../lib/utils/package-manifest.js";
@@ -14,7 +15,7 @@ describe("Packages support", () => {
         project.rm();
     });
 
-    it("handles monorepos", () => {
+    test("handles monorepos", () => {
         project.addJsonFile("tsconfig.json", {
             compilerOptions: {
                 strict: true,
@@ -87,7 +88,7 @@ describe("Packages support", () => {
             new MinimatchSet([createGlobString(normalizePath(project.cwd), "**/ign")]),
         );
 
-        equal(
+        assert.deepEqual(
             packages,
             [
                 join(project.cwd, "packages/bar"),
@@ -99,7 +100,7 @@ describe("Packages support", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("handles single packages", () => {
+    test("handles single packages", () => {
         project.addJsonFile("tsconfig.json", {
             compilerOptions: {
                 outDir: "dist",
@@ -137,10 +138,10 @@ describe("Packages support", () => {
         );
 
         logger.expectNoOtherMessages();
-        equal(packages, [normalizePath(project.cwd)]);
+        assert.deepEqual(packages, [normalizePath(project.cwd)]);
     });
 
-    it("Handles TS 4.7 extensions", () => {
+    test("Handles TS 4.7 extensions", () => {
         project.addJsonFile("tsconfig.json", {
             compilerOptions: {
                 outDir: "dist",
@@ -178,6 +179,6 @@ describe("Packages support", () => {
         );
 
         logger.expectNoOtherMessages();
-        equal(packages, [normalizePath(project.cwd)]);
+        assert.deepEqual(packages, [normalizePath(project.cwd)]);
     });
 });

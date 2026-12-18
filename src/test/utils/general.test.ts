@@ -1,13 +1,14 @@
-import { deepStrictEqual as equal, doesNotThrow, throws } from "assert/strict";
-import { assert, assertNever, dedent } from "#utils";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
+import { assert as assertFn, assertNever, dedent } from "#utils";
 
 describe("general.ts", () => {
-    it("dedent works on empty string", () => {
-        equal(dedent(""), "");
+    test("dedent works on empty string", () => {
+        assert.deepEqual<unknown>(dedent(""), "");
     });
 
-    it("dedent works with indented text", () => {
-        equal(
+    test("dedent works with indented text", () => {
+        assert.deepEqual<unknown>(
             dedent(`
                 Text here
             `),
@@ -15,8 +16,8 @@ describe("general.ts", () => {
         );
     });
 
-    it("dedent works with multiple lines", () => {
-        equal(
+    test("dedent works with multiple lines", () => {
+        assert.deepEqual<unknown>(
             dedent(`
                 Text here
                     More indented
@@ -25,15 +26,15 @@ describe("general.ts", () => {
         );
     });
 
-    it("assertNever", () => {
-        throws(
+    test("assertNever", () => {
+        assert.throws(
             () => assertNever("x" as never),
-            new Error(`Expected handling to cover all possible cases, but it didn't cover: "x"`),
+            { message: `Expected handling to cover all possible cases, but it didn't cover: "x"` },
         );
     });
 
-    it("assert", () => {
-        doesNotThrow(() => assert(true));
-        throws(() => assert(false), new Error("Assertion failed"));
+    test("assert", () => {
+        assert.equal<unknown>(assertFn(true), undefined);
+        assert.throws(() => assertFn(false), { message: "Assertion failed" });
     });
 });

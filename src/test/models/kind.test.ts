@@ -1,6 +1,7 @@
 import { ReflectionKind } from "#models";
 import { getEnumKeys } from "#utils";
-import { deepStrictEqual as equal } from "assert/strict";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 
 describe("ReflectionKind", () => {
     const mismatches: Partial<Record<ReflectionKind, string>> = {
@@ -16,14 +17,14 @@ describe("ReflectionKind", () => {
         [ReflectionKind.TypeAlias]: "Type Alias",
     };
 
-    it("Has singular translations which match the enum names", () => {
+    test("Has singular translations which match the enum names", () => {
         for (const name of getEnumKeys(ReflectionKind)) {
             const kind = ReflectionKind[name as "Project"];
-            equal(mismatches[kind] || name, ReflectionKind.singularString(kind));
+            assert.deepEqual(mismatches[kind] || name, ReflectionKind.singularString(kind));
         }
     });
 
-    it("Has singular translations which match the pluralized enum names", () => {
+    test("Has singular translations which match the pluralized enum names", () => {
         const plural = (s: string) =>
             s.endsWith("y")
                 ? s.slice(0, -1) + "ies"
@@ -37,7 +38,7 @@ describe("ReflectionKind", () => {
 
         for (const name of getEnumKeys(ReflectionKind)) {
             const kind = ReflectionKind[name as "Project"];
-            equal(mismatchesPlural[kind] || plural(name), ReflectionKind.pluralString(kind));
+            assert.deepEqual(mismatchesPlural[kind] || plural(name), ReflectionKind.pluralString(kind));
         }
     });
 });

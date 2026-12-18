@@ -1,3 +1,5 @@
+import { beforeEach, cleanup, describe, test } from "ubqtest";
+import "../../../setup.js";
 import { project } from "../../../fs-fixture-builder.js";
 
 import { PackageJsonReader } from "../../../../lib/utils/options/readers/index.js";
@@ -15,7 +17,7 @@ describe("Options - PackageJsonReader", () => {
         optsContainer.addReader(new PackageJsonReader());
     });
 
-    it("Does not error if no package.json file is found", async () => {
+    test("Does not error if no package.json file is found", async () => {
         await optsContainer.read(testLogger, "/does-not-exist");
         testLogger.expectNoOtherMessages();
     });
@@ -23,17 +25,17 @@ describe("Options - PackageJsonReader", () => {
     function testLogs(
         testTitle: string,
         pkgJsonContent: string,
-        test: (logger: TestLogger) => void,
+        check: (logger: TestLogger) => void,
     ): void {
-        it(testTitle, async () => {
+        test(testTitle, async () => {
             const proj = project(testTitle.replace(/[ "]/g, "_"));
             proj.addFile("package.json", pkgJsonContent);
             proj.write();
-            after(() => proj.rm());
+            cleanup(() => proj.rm());
 
             await optsContainer.read(testLogger, proj.cwd);
 
-            test(testLogger);
+            check(testLogger);
             testLogger.expectNoOtherMessages();
         });
     }

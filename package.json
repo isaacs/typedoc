@@ -55,14 +55,11 @@
         "@swc/core": "^1.16.31",
         "@types/lunr": "^2.3.7",
         "@types/markdown-it": "^14.1.2",
-        "@types/mocha": "^10.0.10",
         "@types/node": "^18.19.130",
-        "c8": "^11.0.0",
         "dprint": "^0.55.1",
         "esbuild": "^0.28.1",
         "eslint": "^10.6.0",
         "hereby": "^1.15.1",
-        "mocha": "12.0.0-rc.1",
         "puppeteer": "^25.3.0",
         "semver": "^7.8.5",
         "tsx": "4.23.0",
@@ -84,14 +81,13 @@
         "/typedoc-config.schema.json"
     ],
     "scripts": {
-        "test": "hereby test",
-        "test:cov": "hereby test:cov",
+        "test": "ubq --run fast",
         "doc:c": "node bin/typedoc --tsconfig src/test/converter/tsconfig.json",
         "doc:cd": "node --inspect-brk dist/lib/cli.js --tsconfig src/test/converter/tsconfig.json",
         "doc:c2": "node bin/typedoc --options src/test/converter2 --tsconfig src/test/converter2/tsconfig.json",
         "doc:c2d": "node --inspect-brk dist/lib/cli.js --options src/test/converter2 --tsconfig src/test/converter2/tsconfig.json",
         "example": "cd example && node ../bin/typedoc",
-        "test:full": "hereby test:full",
+        "test:full": "ubq",
         "build": "hereby build",
         "build:prod": "hereby build:prod",
         "lint": "hereby lint",
@@ -103,21 +99,6 @@
         "documentation",
         "generator"
     ],
-    "c8": {
-        "extension": [
-            ".ts",
-            ".tsx"
-        ],
-        "reporter": [
-            "html-spa",
-            "text-summary"
-        ],
-        "exclude": [
-            "**/*.d.ts",
-            "src/test",
-            "tmp"
-        ]
-    },
     "imports": {
         "#utils": {
             "typedoc-ts": "./src/lib/utils-common/index.ts",
@@ -150,6 +131,21 @@
         ]
     },
     "ubq": {
-        "transform": "swc"
+        "transform": "swc",
+        "build": ["dist/**", "scripts/**", "*.config.*", "Herebyfile.mjs"],
+        "env": {
+            "NODE_OPTIONS": "--conditions=typedoc-ts"
+        },
+        "runs": [
+            {
+                "name": "fast",
+                "exclude": ["src/test/slow/**"]
+            },
+            {
+                "name": "slow",
+                "include": ["src/test/slow/**/*.test.ts"],
+                "timeout": 120000
+            }
+        ]
     }
 }

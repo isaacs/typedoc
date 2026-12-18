@@ -1,11 +1,12 @@
 import { buildRendererSpecs } from "./testRendererUtils.js";
-import { deepEqual as equal } from "assert/strict";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { glob, readFile } from "#node-utils";
 import type { GlobString, NormalizedPath } from "#utils";
 import { join, relative } from "path";
 
 describe("DefaultTheme", () => {
-    it("Matches render snapshot", async function () {
+    test("Matches render snapshot", async function () {
         const SPEC_PATH = "src/test/renderer/specs" as NormalizedPath;
         const outPath = "tmp/renderer" as NormalizedPath;
 
@@ -15,7 +16,7 @@ describe("DefaultTheme", () => {
         const actualFiles = glob("**/*" as GlobString, outPath);
         const relPaths = expectedFiles.map(p => relative(SPEC_PATH, p)).sort();
 
-        equal(
+        assert.deepEqual(
             actualFiles.map(p => relative(outPath, p)).sort(),
             relPaths,
         );
@@ -24,7 +25,7 @@ describe("DefaultTheme", () => {
             const expected = JSON.parse(readFile(join(SPEC_PATH, rel)));
             const actual = JSON.parse(readFile(join(outPath, rel)));
 
-            equal(actual, expected);
+            assert.deepEqual(actual, expected);
         }
     });
 });

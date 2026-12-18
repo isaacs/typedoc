@@ -225,48 +225,6 @@ export const watch = task({
     dependencies: [watchJs, watchBrowser, watchTypes, watchBrowserTranslations],
 });
 
-export const test = task({
-    name: "test",
-    run: () =>
-        execa("tsx", [
-            "--tsconfig=.config/tsconfig.mocha.json",
-            "node_modules/mocha/bin/mocha.js",
-            "--config",
-            ".config/mocha.fast.json",
-            ...process.argv.slice(process.argv.indexOf("test") + 1),
-        ]),
-});
-
-export const testCov = task({
-    name: "test:cov",
-    run: () =>
-        execa("c8", [
-            "-r",
-            "lcov",
-            "tsx",
-            "--tsconfig=.config/tsconfig.mocha.json",
-            "node_modules/mocha/bin/mocha.js",
-            "--config",
-            ".config/mocha.fast.json",
-            ...process.argv.slice(process.argv.indexOf("test:cov") + 1),
-        ]),
-});
-
-export const testFull = task({
-    name: "test:full",
-    run: () =>
-        execa("c8", [
-            "-r",
-            "lcov",
-            "tsx",
-            "--tsconfig=.config/tsconfig.mocha.json",
-            "node_modules/mocha/bin/mocha.js",
-            "--config",
-            ".config/mocha.full.json",
-            ...process.argv.slice(process.argv.indexOf("test:full") + 1),
-        ]),
-});
-
 export const eslint = task({
     name: "eslint",
     run: () => execa("eslint", [".", "--max-warnings", "0"]),

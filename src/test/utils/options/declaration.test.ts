@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, ok, throws } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../../setup.js";
 import { join, resolve } from "path";
 import {
     type ArrayDeclarationOption,
@@ -25,16 +26,16 @@ describe("Options - conversions", () => {
             help: emptyHelp,
         }) as DeclarationOption;
 
-    it("Converts to numbers", () => {
-        equal(
+    test("Converts to numbers", () => {
+        assert.deepEqual(
             convert("123", optionWithType(ParameterType.Number), ""),
             123,
         );
-        equal(convert("a", optionWithType(ParameterType.Number), ""), 0);
-        equal(convert(NaN, optionWithType(ParameterType.Number), ""), 0);
+        assert.deepEqual(convert("a", optionWithType(ParameterType.Number), ""), 0);
+        assert.deepEqual(convert(NaN, optionWithType(ParameterType.Number), ""), 0);
     });
 
-    it("Converts to number if value is the lowest allowed value for a number option", () => {
+    test("Converts to number if value is the lowest allowed value for a number option", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -43,10 +44,10 @@ describe("Options - conversions", () => {
             maxValue: 10,
             defaultValue: 1,
         };
-        equal(convert(1, declaration, ""), 1);
+        assert.deepEqual<unknown>(convert(1, declaration, ""), 1);
     });
 
-    it("Generates an error if value is too low for a number option", () => {
+    test("Generates an error if value is too low for a number option", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -55,13 +56,13 @@ describe("Options - conversions", () => {
             maxValue: 10,
             defaultValue: 1,
         };
-        throws(
+        assert.throws(
             () => convert(0, declaration, ""),
-            new Error("test must be between 1 and 10"),
+            { message: "test must be between 1 and 10" },
         );
     });
 
-    it("Generates an error if value is too low for a number option with no max", () => {
+    test("Generates an error if value is too low for a number option with no max", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -69,13 +70,13 @@ describe("Options - conversions", () => {
             minValue: 1,
             defaultValue: 1,
         };
-        throws(
+        assert.throws(
             () => convert(0, declaration, ""),
-            new Error("test must be equal to or greater than 1"),
+            { message: "test must be equal to or greater than 1" },
         );
     });
 
-    it("Generates an error if value is too high for a number option with no min", () => {
+    test("Generates an error if value is too high for a number option with no min", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -83,13 +84,13 @@ describe("Options - conversions", () => {
             maxValue: 10,
             defaultValue: 1,
         };
-        throws(
+        assert.throws(
             () => convert(11, declaration, ""),
-            new Error("test must be less than or equal to 10"),
+            { message: "test must be less than or equal to 10" },
         );
     });
 
-    it("Converts to number if value is the highest allowed value for a number option", () => {
+    test("Converts to number if value is the highest allowed value for a number option", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -98,10 +99,10 @@ describe("Options - conversions", () => {
             maxValue: 10,
             defaultValue: 1,
         };
-        equal(convert(10, declaration, ""), 10);
+        assert.deepEqual<unknown>(convert(10, declaration, ""), 10);
     });
 
-    it("Generates an error if value is too high for a number option", () => {
+    test("Generates an error if value is too high for a number option", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -110,13 +111,13 @@ describe("Options - conversions", () => {
             maxValue: 10,
             defaultValue: 1,
         };
-        throws(
+        assert.throws(
             () => convert(11, declaration, ""),
-            new Error("test must be between 1 and 10"),
+            { message: "test must be between 1 and 10" },
         );
     });
 
-    it("Validates number options", () => {
+    test("Validates number options", () => {
         const declaration: NumberDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -127,39 +128,39 @@ describe("Options - conversions", () => {
                 }
             },
         };
-        equal(convert(0, declaration, ""), 0);
-        equal(convert(2, declaration, ""), 2);
-        equal(convert(4, declaration, ""), 4);
-        throws(
+        assert.deepEqual<unknown>(convert(0, declaration, ""), 0);
+        assert.deepEqual<unknown>(convert(2, declaration, ""), 2);
+        assert.deepEqual<unknown>(convert(4, declaration, ""), 4);
+        assert.throws(
             () => convert(1, declaration, ""),
-            new Error("test must be even"),
+            { message: "test must be even" },
         );
     });
 
-    it("Converts to strings", () => {
-        equal(
+    test("Converts to strings", () => {
+        assert.deepEqual(
             convert("123", optionWithType(ParameterType.String), ""),
             "123",
         );
-        equal(
+        assert.deepEqual(
             convert(123, optionWithType(ParameterType.String), ""),
             "123",
         );
-        equal(
+        assert.deepEqual(
             convert(["1", "2"], optionWithType(ParameterType.String), ""),
             "1,2",
         );
-        equal(
+        assert.deepEqual(
             convert(null, optionWithType(ParameterType.String), ""),
             "",
         );
-        equal(
+        assert.deepEqual(
             convert(void 0, optionWithType(ParameterType.String), ""),
             "",
         );
     });
 
-    it("Validates string options", () => {
+    test("Validates string options", () => {
         const declaration: StringDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -170,46 +171,46 @@ describe("Options - conversions", () => {
                 }
             },
         };
-        equal(convert("TOASTY", declaration, ""), "TOASTY");
-        throws(
+        assert.deepEqual<unknown>(convert("TOASTY", declaration, ""), "TOASTY");
+        assert.throws(
             () => convert("toasty", declaration, ""),
-            new Error("test must be upper case"),
+            { message: "test must be upper case" },
         );
     });
 
-    it("Converts to booleans", () => {
-        equal(
+    test("Converts to booleans", () => {
+        assert.deepEqual(
             convert("a", optionWithType(ParameterType.Boolean), ""),
             true,
         );
-        equal(
+        assert.deepEqual(
             convert([1], optionWithType(ParameterType.Boolean), ""),
             true,
         );
-        equal(
+        assert.deepEqual<unknown>(
             convert(false, optionWithType(ParameterType.Boolean), ""),
             false,
         );
     });
 
-    it("Converts to arrays", () => {
-        equal(convert("12,3", optionWithType(ParameterType.Array), ""), [
+    test("Converts to arrays", () => {
+        assert.deepEqual<unknown>(convert("12,3", optionWithType(ParameterType.Array), ""), [
             "12,3",
         ]);
-        equal(
+        assert.deepEqual<unknown>(
             convert(["12,3"], optionWithType(ParameterType.Array), ""),
             ["12,3"],
         );
-        throws(
+        assert.throws(
             () => convert(true, optionWithType(ParameterType.Array), ""),
-            new Error("The 'test' option must be set to an array of strings"),
+            { message: "The 'test' option must be set to an array of strings" },
         );
 
-        equal(
+        assert.deepEqual<unknown>(
             convert("/,a", optionWithType(ParameterType.PathArray), ""),
             [normalizePath(resolve("/,a"))],
         );
-        equal(
+        assert.deepEqual<unknown>(
             convert(
                 ["/foo"],
                 optionWithType(ParameterType.PathArray),
@@ -217,16 +218,16 @@ describe("Options - conversions", () => {
             ),
             [normalizePath(resolve("/foo"))],
         );
-        throws(
+        assert.throws(
             () => convert(true, optionWithType(ParameterType.PathArray), ""),
-            new Error("The 'test' option must be set to an array of strings"),
+            { message: "The 'test' option must be set to an array of strings" },
         );
 
-        equal(
+        assert.deepEqual<unknown>(
             convert("a,b", optionWithType(ParameterType.ModuleArray), ""),
             ["a,b"],
         );
-        equal(
+        assert.deepEqual<unknown>(
             convert(
                 ["a,b"],
                 optionWithType(ParameterType.ModuleArray),
@@ -234,16 +235,16 @@ describe("Options - conversions", () => {
             ),
             ["a,b"],
         );
-        throws(
+        assert.throws(
             () => convert(true, optionWithType(ParameterType.ModuleArray), ""),
-            new Error("The 'test' option must be set to an array of strings"),
+            { message: "The 'test' option must be set to an array of strings" },
         );
 
-        equal(
+        assert.deepEqual(
             convert("a,b", optionWithType(ParameterType.PluginArray), ""),
             ["a,b"],
         );
-        equal(
+        assert.deepEqual<unknown>(
             convert(
                 ["a,b"],
                 optionWithType(ParameterType.PluginArray),
@@ -252,7 +253,7 @@ describe("Options - conversions", () => {
             ["a,b"],
         );
         const fn = () => {};
-        equal(
+        assert.deepEqual<unknown>(
             convert(
                 ["a", fn],
                 optionWithType(ParameterType.PluginArray),
@@ -260,19 +261,19 @@ describe("Options - conversions", () => {
             ),
             ["a", fn],
         );
-        throws(
+        assert.throws(
             () => convert(true, optionWithType(ParameterType.PluginArray), ""),
-            new Error("The 'test' option must be set to an array of strings/functions"),
+            { message: "The 'test' option must be set to an array of strings/functions" },
         );
 
-        throws(
+        assert.throws(
             () => convert(true, optionWithType(ParameterType.GlobArray), ""),
-            new Error("The 'test' option must be set to an array of strings"),
+            { message: "The 'test' option must be set to an array of strings" },
         );
     });
 
-    it("ModuleArray is resolved if relative", () => {
-        equal(
+    test("ModuleArray is resolved if relative", () => {
+        assert.deepEqual(
             convert(
                 ["./foo"],
                 optionWithType(ParameterType.ModuleArray),
@@ -282,8 +283,8 @@ describe("Options - conversions", () => {
         );
     });
 
-    it("PluginArray is resolved if relative", () => {
-        equal(
+    test("PluginArray is resolved if relative", () => {
+        assert.deepEqual(
             convert(
                 ["./foo"],
                 optionWithType(ParameterType.PluginArray),
@@ -293,7 +294,7 @@ describe("Options - conversions", () => {
         );
     });
 
-    it("Validates array options", () => {
+    test("Validates array options", () => {
         const declaration: ArrayDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -304,15 +305,15 @@ describe("Options - conversions", () => {
                 }
             },
         };
-        equal(convert(["1"], declaration, ""), ["1"]);
-        equal(convert(["1", "2"], declaration, ""), ["1", "2"]);
-        throws(
+        assert.deepEqual<unknown>(convert(["1"], declaration, ""), ["1"]);
+        assert.deepEqual<unknown>(convert(["1", "2"], declaration, ""), ["1", "2"]);
+        assert.throws(
             () => convert([], declaration, ""),
-            new Error("test must not be empty"),
+            { message: "test must not be empty" },
         );
     });
 
-    it("Converts to mapped types", () => {
+    test("Converts to mapped types", () => {
         const declaration: MapDeclarationOption<number> = {
             name: "",
             help: emptyHelp,
@@ -323,12 +324,12 @@ describe("Options - conversions", () => {
             },
             defaultValue: 1,
         };
-        equal(convert("a", declaration, ""), 1);
-        equal(convert("b", declaration, ""), 2);
-        equal(convert(2, declaration, ""), 2);
+        assert.deepEqual(convert("a", declaration, ""), 1);
+        assert.deepEqual(convert("b", declaration, ""), 2);
+        assert.deepEqual(convert(2, declaration, ""), 2);
     });
 
-    it("Converts to mapped types with a map", () => {
+    test("Converts to mapped types with a map", () => {
         const declaration: MapDeclarationOption<number> = {
             name: "",
             help: emptyHelp,
@@ -339,12 +340,12 @@ describe("Options - conversions", () => {
             ]),
             defaultValue: 1,
         };
-        equal(convert("a", declaration, ""), 1);
-        equal(convert("b", declaration, ""), 2);
-        equal(convert(2, declaration, ""), 2);
+        assert.deepEqual(convert("a", declaration, ""), 1);
+        assert.deepEqual<unknown>(convert("b", declaration, ""), 2);
+        assert.deepEqual<unknown>(convert(2, declaration, ""), 2);
     });
 
-    it("Generates a nice error if value is invalid", () => {
+    test("Generates a nice error if value is invalid", () => {
         const declaration: MapDeclarationOption<number> = {
             name: "test",
             help: emptyHelp,
@@ -355,13 +356,13 @@ describe("Options - conversions", () => {
             ]),
             defaultValue: 1,
         };
-        throws(
+        assert.throws(
             () => convert("c", declaration, ""),
-            new Error("test must be one of a, b"),
+            { message: "test must be one of a, b" },
         );
     });
 
-    it("Correctly handles enum types in the map error", () => {
+    test("Correctly handles enum types in the map error", () => {
         enum Enum {
             a,
             b,
@@ -373,21 +374,21 @@ describe("Options - conversions", () => {
             map: Enum,
             defaultValue: Enum.a,
         } as const;
-        throws(
+        assert.throws(
             () => convert("c", declaration, ""),
-            new Error("test must be one of a, b"),
+            { message: "test must be one of a, b" },
         );
     });
 
-    it("Passes through mixed", () => {
+    test("Passes through mixed", () => {
         const data = Symbol();
-        equal(
+        assert.deepEqual(
             convert(data, optionWithType(ParameterType.Mixed), ""),
             data,
         );
     });
 
-    it("Validates mixed options", () => {
+    test("Validates mixed options", () => {
         const declaration: MixedDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -399,21 +400,21 @@ describe("Options - conversions", () => {
                 }
             },
         };
-        equal(convert("text", declaration, ""), "text");
-        throws(
+        assert.deepEqual<unknown>(convert("text", declaration, ""), "text");
+        assert.throws(
             () => convert(1, declaration, ""),
-            new Error("test must not be a number"),
+            { message: "test must not be a number" },
         );
     });
-    it("Passes through object", () => {
+    test("Passes through object", () => {
         const data = {};
-        equal(
+        assert.deepEqual(
             convert(data, optionWithType(ParameterType.Object), ""),
             data,
         );
     });
 
-    it("Validates object options", () => {
+    test("Validates object options", () => {
         const declaration: ObjectDeclarationOption = {
             name: "test",
             help: emptyHelp,
@@ -425,21 +426,21 @@ describe("Options - conversions", () => {
                 }
             },
         };
-        equal(convert({}, declaration, ""), {});
-        throws(
+        assert.deepEqual<unknown>(convert({}, declaration, ""), {});
+        assert.throws(
             () => convert(1, declaration, ""),
-            new Error("test must be an object"),
+            { message: "test must be an object" },
         );
     });
 
-    it("Converts object options", () => {
+    test("Converts object options", () => {
         const declaration: ObjectDeclarationOption = {
             name: "test",
             help: emptyHelp,
             type: ParameterType.Object,
             defaultValue: { a: 1, b: 2 },
         };
-        equal(
+        assert.deepEqual(
             convert({ b: 3 }, declaration, "", declaration.defaultValue),
             {
                 a: 1,
@@ -462,128 +463,128 @@ describe("Options - default values", () => {
         } as DeclarationOption;
     }
 
-    it("String", () => {
-        equal(
+    test("String", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.String, void 0)),
             "",
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.String, "foo")),
             "foo",
         );
     });
 
-    it("Path", () => {
-        equal(getDefaultValue(getDeclaration(ParameterType.Path, void 0)), "");
-        equal(
+    test("Path", () => {
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.Path, void 0)), "");
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.Path, "foo")),
             normalizePath(resolve("foo")),
         );
     });
 
-    it("Number", () => {
-        equal(getDefaultValue(getDeclaration(ParameterType.Number, void 0)), 0);
-        equal(getDefaultValue(getDeclaration(ParameterType.Number, 123)), 123);
-        ok(
+    test("Number", () => {
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.Number, void 0)), 0);
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.Number, 123)), 123);
+        assert(
             Number.isNaN(
                 getDefaultValue(getDeclaration(ParameterType.Number, NaN)),
             ),
         );
     });
 
-    it("Boolean", () => {
-        equal(
+    test("Boolean", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.Boolean, void 0)),
             false,
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.Boolean, true)),
             true,
         );
     });
 
-    it("Map", () => {
-        equal(
+    test("Map", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.Map, void 0)),
             void 0,
         );
         const def = {};
-        ok(getDefaultValue(getDeclaration(ParameterType.Map, def)) === def);
+        assert(getDefaultValue(getDeclaration(ParameterType.Map, def)) === def);
     });
 
-    it("Mixed", () => {
-        equal(
+    test("Mixed", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.Mixed, void 0)),
             void 0,
         );
         const def = {};
-        ok(getDefaultValue(getDeclaration(ParameterType.Mixed, def)) === def);
+        assert(getDefaultValue(getDeclaration(ParameterType.Mixed, def)) === def);
     });
 
-    it("Array", () => {
-        equal(getDefaultValue(getDeclaration(ParameterType.Array, void 0)), []);
-        equal(getDefaultValue(getDeclaration(ParameterType.Array, ["a"])), [
+    test("Array", () => {
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.Array, void 0)), []);
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.Array, ["a"])), [
             "a",
         ]);
     });
 
-    it("PathArray", () => {
-        equal(
+    test("PathArray", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.PathArray, void 0)),
             [],
         );
-        equal(getDefaultValue(getDeclaration(ParameterType.PathArray, ["a"])), [
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.PathArray, ["a"])), [
             normalizePath(resolve("a")),
         ]);
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.PathArray, ["/a"])),
             [normalizePath(resolve("/a"))],
         );
     });
 
-    it("ModuleArray", () => {
-        equal(
+    test("ModuleArray", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.ModuleArray, void 0)),
             [],
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.ModuleArray, ["a"])),
             ["a"],
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.ModuleArray, ["./a"])),
             [normalizePath(resolve("./a"))],
         );
     });
 
-    it("PluginArray", () => {
-        equal(
+    test("PluginArray", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.PluginArray, void 0)),
             [],
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.PluginArray, ["a"])),
             ["a"],
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.PluginArray, ["./a"])),
             [normalizePath(resolve("./a"))],
         );
     });
 
-    it("GlobArray", () => {
-        equal(
+    test("GlobArray", () => {
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.GlobArray, void 0)),
             [],
         );
-        equal(getDefaultValue(getDeclaration(ParameterType.GlobArray, ["a"])), [
+        assert.deepEqual(getDefaultValue(getDeclaration(ParameterType.GlobArray, ["a"])), [
             normalizePath(resolve("a")),
         ]);
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.GlobArray, ["**a"])),
             ["**a"],
         );
-        equal(
+        assert.deepEqual(
             getDefaultValue(getDeclaration(ParameterType.GlobArray, ["#!a"])),
             ["#!" + normalizePath(resolve("a"))],
         );

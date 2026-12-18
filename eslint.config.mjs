@@ -281,6 +281,7 @@ export default defineConfig(
             "site/typedoc-plugin-redirect.js",
             "site/site-plugin.js",
             "dist",
+            ".ubq",
             "docs",
             "docs2",
             "docs-site",

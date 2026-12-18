@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, ok } from "assert";
+import { afterEach, assert, beforeEach, describe, test } from "ubqtest";
+import "./setup.js";
 import {
     Comment,
     CommentTag,
@@ -14,7 +15,7 @@ import { getComment, getSigComment, query, querySig, reflToTree } from "./utils.
 import { getConverter2App, getConverter2Project } from "./programs.js";
 
 function getLinks(refl: Reflection) {
-    ok(refl.comment);
+    assert(refl.comment);
     return filterMap(refl.comment.summary, (p) => {
         if (p.kind === "inline-tag" && p.tag === "@link") {
             if (typeof p.target === "string") {
@@ -35,7 +36,7 @@ function getLinks(refl: Reflection) {
 }
 
 function getLinkTexts(refl: Reflection) {
-    ok(refl.comment);
+    assert(refl.comment);
     return filterMap(refl.comment.summary, (p) => {
         if (p.kind === "inline-tag" && p.tag === "@link") {
             return p.text;
@@ -63,35 +64,35 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles 'as const' style enums", () => {
+    test("Handles 'as const' style enums", () => {
         const project = convert("asConstEnum");
         const SomeEnumLike = query(project, "SomeEnumLike");
-        equal(SomeEnumLike.kind, ReflectionKind.Variable, "SomeEnumLike");
+        assert.deepEqual(SomeEnumLike.kind, ReflectionKind.Variable, "SomeEnumLike");
         const SomeEnumLikeTagged = query(project, "SomeEnumLikeTagged");
-        equal(
+        assert.deepEqual(
             SomeEnumLikeTagged.kind,
             ReflectionKind.Enum,
             "SomeEnumLikeTagged",
         );
         const A = query(project, "SomeEnumLikeTagged.a");
-        equal(A.type, new LiteralType("a"));
-        equal(A.defaultValue, undefined);
+        assert.deepEqual(A.type, new LiteralType("a"));
+        assert.deepEqual(A.defaultValue, undefined);
 
         const ManualEnum = query(project, "ManualEnum");
-        equal(ManualEnum.kind, ReflectionKind.Enum, "ManualEnum");
+        assert.deepEqual(ManualEnum.kind, ReflectionKind.Enum, "ManualEnum");
 
         const ManualWithoutHelper = query(project, "ManualEnumHelper");
-        equal(
+        assert.deepEqual(
             ManualWithoutHelper.kind,
             ReflectionKind.Enum,
             "ManualEnumHelper",
         );
 
         const WithoutReadonly = query(project, "WithoutReadonly");
-        equal(WithoutReadonly.kind, ReflectionKind.Enum, "WithoutReadonly");
+        assert.deepEqual(WithoutReadonly.kind, ReflectionKind.Enum, "WithoutReadonly");
 
         const SomeEnumLikeNumeric = query(project, "SomeEnumLikeNumeric");
-        equal(
+        assert.deepEqual(
             SomeEnumLikeNumeric.kind,
             ReflectionKind.Variable,
             "SomeEnumLikeNumeric",
@@ -100,30 +101,30 @@ describe("Behavior Tests", () => {
             project,
             "SomeEnumLikeTaggedNumeric",
         );
-        equal(
+        assert.deepEqual(
             SomeEnumLikeTaggedNumeric.kind,
             ReflectionKind.Enum,
             "SomeEnumLikeTaggedNumeric",
         );
         const B = query(project, "SomeEnumLikeTaggedNumeric.b");
-        equal(B.type, new LiteralType(1));
-        equal(B.defaultValue, undefined);
+        assert.deepEqual(B.type, new LiteralType(1));
+        assert.deepEqual(B.defaultValue, undefined);
 
         const ManualEnumNumeric = query(project, "ManualEnumNumeric");
-        equal(ManualEnumNumeric.kind, ReflectionKind.Enum, "ManualEnumNumeric");
+        assert.deepEqual(ManualEnumNumeric.kind, ReflectionKind.Enum, "ManualEnumNumeric");
 
         const ManualWithoutHelperNumeric = query(
             project,
             "ManualEnumHelperNumeric",
         );
-        equal(
+        assert.deepEqual(
             ManualWithoutHelperNumeric.kind,
             ReflectionKind.Enum,
             "ManualEnumHelperNumeric",
         );
 
         const WithoutReadonlyNumeric = query(project, "WithoutReadonlyNumeric");
-        equal(
+        assert.deepEqual(
             WithoutReadonlyNumeric.kind,
             ReflectionKind.Enum,
             "WithoutReadonlyNumeric",
@@ -133,66 +134,66 @@ describe("Behavior Tests", () => {
             project,
             "WithInvalidTypeUnionMember",
         );
-        equal(
+        assert.deepEqual(
             WithInvalidTypeUnionMember.kind,
             ReflectionKind.Variable,
             "WithInvalidTypeUnionMember",
         );
 
         const WithNumericExpression = query(project, "WithNumericExpression");
-        equal(
+        assert.deepEqual(
             WithNumericExpression.kind,
             ReflectionKind.Enum,
             "WithNumericExpression",
         );
     });
 
-    it("Handles non-jsdoc block comments", () => {
+    test("Handles non-jsdoc block comments", () => {
         app.options.setValue("commentStyle", CommentStyle.Block);
         const project = convert("blockComment");
         const a = query(project, "a");
         const b = query(project, "b");
 
-        equal(Comment.combineDisplayParts(a.comment?.summary), "jsdoc block");
-        equal(
+        assert.deepEqual(Comment.combineDisplayParts(a.comment?.summary), "jsdoc block");
+        assert.deepEqual(
             Comment.combineDisplayParts(b.comment?.summary),
             "block, but not jsdoc",
         );
     });
 
-    it("Handles const variable namespace", () => {
+    test("Handles const variable namespace", () => {
         const project = convert("constNamespace");
         const someNs = query(project, "someNs");
-        equal(someNs.kind, ReflectionKind.Namespace);
-        equal(Comment.combineDisplayParts(someNs.comment?.summary), "ns doc");
+        assert.deepEqual(someNs.kind, ReflectionKind.Namespace);
+        assert.deepEqual(Comment.combineDisplayParts(someNs.comment?.summary), "ns doc");
 
         const a = query(project, "someNs.a");
-        equal(Comment.combineDisplayParts(a.comment?.summary), "a doc");
+        assert.deepEqual(Comment.combineDisplayParts(a.comment?.summary), "a doc");
 
         const b = query(project, "someNs.b");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(b.signatures?.[0].comment?.summary),
             "b doc",
         );
     });
 
-    it("Should allow the user to mark a variable or function as a class with @class", () => {
+    test("Should allow the user to mark a variable or function as a class with @class", () => {
         const project = convert("classTag");
         logger.expectMessage(
             `warn: BadClass is being converted as a class, but does not have any construct signatures`,
         );
 
         const CallableClass = query(project, "CallableClass");
-        equal(CallableClass.signatures?.length, 2);
-        equal(
-            CallableClass.signatures.map((sig) => sig.type?.toString()),
+        assert.deepEqual(CallableClass.signatures?.length, 2);
+        assert.deepEqual(
+            CallableClass.signatures!.map((sig) => sig.type?.toString()),
             ["number", "string"],
         );
-        equal(
-            CallableClass.signatures.map((sig) => sig.flags.isStatic),
+        assert.deepEqual(
+            CallableClass.signatures!.map((sig) => sig.flags.isStatic),
             [true, false],
         );
-        equal(
+        assert.deepEqual(
             CallableClass.children?.map((child) => [
                 child.name,
                 ReflectionKind.singularString(child.kind),
@@ -217,59 +218,59 @@ describe("Behavior Tests", () => {
             ],
         );
 
-        equal(query(project, "CallableClass.stat").flags.isStatic, true);
+        assert.deepEqual(query(project, "CallableClass.stat").flags.isStatic, true);
 
-        equal(
+        assert.deepEqual(
             ["VariableClass", "VariableClass.stat", "VariableClass.inst"].map(
                 (name) => getComment(project, name),
             ),
             ["Variable class", "Stat docs", "Inst docs"],
         );
 
-        equal(
+        assert.deepEqual(
             project.children?.map((c) => c.name),
             ["BadClass", "CallableClass", "VariableClass"],
         );
     });
 
-    it("Handles const type parameters", () => {
+    test("Handles const type parameters", () => {
         const project = convert("constTypeParam");
         const getNamesExactly = query(project, "getNamesExactly");
         const typeParams = getNamesExactly.signatures?.[0].typeParameters;
-        equal(typeParams?.length, 1);
-        equal(typeParams[0].flags.isConst, true);
+        assert.deepEqual(typeParams?.length, 1);
+        assert.deepEqual(typeParams![0].flags.isConst, true);
     });
 
-    it("Handles declare global 'modules'", () => {
+    test("Handles declare global 'modules'", () => {
         const project = convert("declareGlobal");
-        equal(
+        assert.deepEqual(
             project.children?.map((c) => c.name),
             ["DeclareGlobal"],
         );
     });
 
-    it("Handles duplicate heritage clauses", () => {
+    test("Handles duplicate heritage clauses", () => {
         const project = convert("duplicateHeritageClauses");
         const b = query(project, "B");
-        equal(b.extendedTypes?.map(String), ["A"]);
+        assert.deepEqual(b.extendedTypes?.map(String), ["A"]);
 
         const c = query(project, "C");
-        equal(c.extendedTypes?.map(String), ["A"]);
-        equal(c.implementedTypes?.map(String), ["A"]);
+        assert.deepEqual(c.extendedTypes?.map(String), ["A"]);
+        assert.deepEqual(c.implementedTypes?.map(String), ["A"]);
 
         const d = query(project, "D");
-        equal(d.extendedTypes?.map(String), [
+        assert.deepEqual(d.extendedTypes?.map(String), [
             'Record<"a", 1>',
             'Record<"b", 1>',
         ]);
     });
 
-    it("Handles @default tags with JSDoc compat turned on", () => {
+    test("Handles @default tags with JSDoc compat turned on", () => {
         const project = convert("defaultTag");
         const foo = query(project, "foo");
         const tags = foo.comment?.blockTags.map((tag) => tag.content);
 
-        equal(tags, [
+        assert.deepEqual(tags, [
             [{ kind: "code", text: "```ts\n\n```" }],
             [{ kind: "code", text: "```ts\nfn({})\n```" }],
         ]);
@@ -277,13 +278,13 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles @default tags with JSDoc compat turned off", () => {
+    test("Handles @default tags with JSDoc compat turned off", () => {
         app.options.setValue("jsDocCompatibility", false);
         const project = convert("defaultTag");
         const foo = query(project, "foo");
         const tags = foo.comment?.blockTags.map((tag) => tag.content);
 
-        equal(tags, [[], [{ kind: "text", text: "fn({})" }]]);
+        assert.deepEqual(tags, [[], [{ kind: "text", text: "fn({})" }]]);
 
         logger.expectMessage(
             "warn: Encountered an unescaped open brace without an inline tag",
@@ -292,12 +293,12 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles @defaultValue tags", () => {
+    test("Handles @defaultValue tags", () => {
         const project = convert("defaultValueTag");
         const foo = query(project, "foo");
         const tags = foo.comment?.blockTags.map((tag) => tag.content);
 
-        equal(tags, [
+        assert.deepEqual(tags, [
             [{ kind: "code", text: "```ts\n\n```" }],
             [{ kind: "code", text: "```ts\nfn({})\n```" }],
         ]);
@@ -305,13 +306,13 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles @example tags with JSDoc compat turned on", () => {
+    test("Handles @example tags with JSDoc compat turned on", () => {
         const project = convert("exampleTags");
         const foo = query(project, "foo");
         const tags = foo.comment?.blockTags.map((tag) => tag.content);
         const names = foo.comment?.blockTags.map((tag) => tag.name);
 
-        equal(tags, [
+        assert.deepEqual(tags, [
             [{ kind: "code", text: "```ts\n// JSDoc style\ncodeHere();\n```" }],
             [
                 {
@@ -330,7 +331,7 @@ describe("Behavior Tests", () => {
             [{ kind: "code", text: "```ts\noops();\n```" }],
         ]);
 
-        equal(names, [
+        assert.deepEqual(names, [
             undefined,
             "JSDoc specialness",
             "JSDoc with braces",
@@ -345,14 +346,14 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Warns about example tags containing braces when compat options are off", () => {
+    test("Warns about example tags containing braces when compat options are off", () => {
         app.options.setValue("jsDocCompatibility", false);
         const project = convert("exampleTags");
         const foo = query(project, "foo");
         const tags = foo.comment?.blockTags.map((tag) => tag.content);
         const names = foo.comment?.blockTags.map((tag) => tag.name);
 
-        equal(tags, [
+        assert.deepEqual(tags, [
             [{ kind: "text", text: "// JSDoc style\ncodeHere();" }],
             [
                 {
@@ -371,7 +372,7 @@ describe("Behavior Tests", () => {
             [{ kind: "code", text: "```ts\noops();\n```" }],
         ]);
 
-        equal(names, [
+        assert.deepEqual(names, [
             undefined,
             "<caption>JSDoc specialness</caption>",
             "<caption>JSDoc with braces</caption>",
@@ -390,21 +391,21 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles excludeCategories", () => {
+    test("Handles excludeCategories", () => {
         app.options.setValue("excludeCategories", ["A", "Default"]);
         app.options.setValue("defaultCategory", "Default");
         const project = convert("excludeCategories");
-        equal(
+        assert.deepEqual(
             project.children?.map((c) => c.name),
             ["c"],
         );
     });
 
-    it("Handles excludeNotDocumentedKinds", () => {
+    test("Handles excludeNotDocumentedKinds", () => {
         app.options.setValue("excludeNotDocumented", true);
         app.options.setValue("excludeNotDocumentedKinds", ["Property"]);
         const project = convert("excludeNotDocumentedKinds");
-        equal(reflToTree(project), {
+        assert.deepEqual(reflToTree(project), {
             NotDoc: {
                 prop: "Property",
             },
@@ -412,24 +413,24 @@ describe("Behavior Tests", () => {
         });
     });
 
-    it("Handles comments on export declarations", () => {
+    test("Handles comments on export declarations", () => {
         const project = convert("exportComments");
         const abc = query(project, "abc");
-        equal(abc.kind, ReflectionKind.Variable);
-        equal(Comment.combineDisplayParts(abc.comment?.summary), "abc");
+        assert.deepEqual(abc.kind, ReflectionKind.Variable);
+        assert.deepEqual(Comment.combineDisplayParts(abc.comment?.summary), "abc");
 
         const abcRef = query(project, "abcRef");
-        equal(abcRef.kind, ReflectionKind.Reference);
-        equal(
+        assert.deepEqual(abcRef.kind, ReflectionKind.Reference);
+        assert.deepEqual(
             Comment.combineDisplayParts(abcRef.comment?.summary),
             "export abc",
         );
 
         const foo = query(project, "foo");
-        equal(Comment.combineDisplayParts(foo.comment?.summary), "export foo");
+        assert.deepEqual(Comment.combineDisplayParts(foo.comment?.summary), "export foo");
     });
 
-    it("Handles user defined external symbol links", () => {
+    test("Handles user defined external symbol links", () => {
         app.options.setValue("externalSymbolLinkMappings", {
             global: {
                 Promise: "/promise",
@@ -444,109 +445,109 @@ describe("Behavior Tests", () => {
         });
         const project = convert("externalSymbols");
         const p = query(project, "P");
-        equal(p.comment?.summary[1], {
+        assert.deepEqual(p.comment?.summary[1], {
             kind: "inline-tag",
             tag: "@link",
             target: "/promise",
             text: "!Promise",
         });
 
-        equal(p.type?.type, "reference" as const);
-        equal(p.type.externalUrl, "/promise2");
+        assert(p.type?.type === "reference");
+        assert.deepEqual(p.type.externalUrl, "/promise2");
 
         const m = query(project, "T");
-        equal(m.type?.type, "reference" as const);
-        equal(
+        assert(m.type?.type === "reference");
+        assert.deepEqual(
             m.type.externalUrl,
             "https://markdown-it.github.io/markdown-it/#Token",
         );
 
         const s = query(project, "Pr");
-        equal(s.type?.type, "reference" as const);
-        equal(s.type.externalUrl, "https://markdown-it.github.io/markdown-it/");
+        assert(s.type?.type === "reference");
+        assert.deepEqual(s.type.externalUrl, "https://markdown-it.github.io/markdown-it/");
     });
 
-    it("Handles @group tag", () => {
+    test("Handles @group tag", () => {
         const project = convert("groupTag");
         const A = query(project, "A");
         const B = query(project, "B");
         const C = query(project, "C");
         const D = query(project, "D");
 
-        equal(
+        assert.deepEqual(
             project.groups?.map((g) => g.title),
             ["Variables", "A", "B", "With Spaces"],
         );
 
-        equal(
-            project.groups.map((g) => Comment.combineDisplayParts(g.description)),
+        assert.deepEqual(
+            project.groups!.map((g) => Comment.combineDisplayParts(g.description)),
             ["Variables desc", "A description", "", "With spaces desc"],
         );
 
-        equal(
-            project.groups.map((g) => g.children),
+        assert.deepEqual(
+            project.groups!.map((g) => g.children),
             [[D], [A, B], [B], [C]],
         );
     });
 
-    it("Inherits @group tag if comment is not redefined", () => {
+    test("Inherits @group tag if comment is not redefined", () => {
         const project = convert("groupInheritance");
         const cls = query(project, "Cls");
-        equal(
+        assert.deepEqual(
             cls.groups?.map((g) => g.title),
             ["Constructors", "Group"],
         );
-        equal(
-            cls.groups.map((g) => g.children),
+        assert.deepEqual(
+            cls.groups!.map((g) => g.children),
             [[query(project, "Cls.constructor")], [query(project, "Cls.prop")]],
         );
     });
 
-    it("Inherits @category tag if comment is not redefined", () => {
+    test("Inherits @category tag if comment is not redefined", () => {
         app.options.setValue("categorizeByGroup", false);
         const project = convert("categoryInheritance");
         const cls = query(project, "Cls");
-        equal(
+        assert.deepEqual(
             cls.categories?.map((g) => g.title),
             ["Cat", "Other"],
         );
-        equal(
-            cls.categories.map((g) => Comment.combineDisplayParts(g.description)),
+        assert.deepEqual(
+            cls.categories!.map((g) => Comment.combineDisplayParts(g.description)),
             ["Cat desc", ""],
         );
-        equal(
-            cls.categories.map((g) => g.children),
+        assert.deepEqual(
+            cls.categories!.map((g) => g.children),
             [[query(project, "Cls.prop")], [query(project, "Cls.constructor")]],
         );
     });
 
-    it("Handles hidden accessors", () => {
+    test("Handles hidden accessors", () => {
         const project = convert("hiddenAccessor");
-        const test = query(project, "Test");
-        equal(
-            test.children?.map((c) => c.name),
+        const testCase = query(project, "Test");
+        assert.deepEqual(
+            testCase.children?.map((c) => c.name),
             ["constructor", "auto", "x", "y"],
         );
     });
 
-    it("Handles @hideconstructor", () => {
+    test("Handles @hideconstructor", () => {
         const project = convert("hideconstructor");
 
-        ok(!project.getChildByName("StaticOnly.constructor"));
-        ok(!!project.getChildByName("StaticOnly.notHidden"));
-        ok(!project.getChildByName("IgnoredCtor.constructor"));
+        assert(!project.getChildByName("StaticOnly.constructor"));
+        assert(!!project.getChildByName("StaticOnly.notHidden"));
+        assert(!project.getChildByName("IgnoredCtor.constructor"));
     });
 
-    it("Handles simple @inheritDoc cases", () => {
+    test("Handles simple @inheritDoc cases", () => {
         const project = convert("inheritDocBasic");
         const target = query(project, "InterfaceTarget");
         const comment = new Comment(
             [{ kind: "text", text: "Summary" }],
             [new CommentTag("@remarks", [{ kind: "text", text: "Remarks" }])],
         );
-        equal(target.comment, comment);
+        assert.deepEqual(target.comment, comment);
 
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(
                 target.typeParameters?.[0].comment?.summary,
             ),
@@ -554,7 +555,7 @@ describe("Behavior Tests", () => {
         );
 
         const prop = query(project, "InterfaceTarget.property");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(prop.comment?.summary),
             "Property description",
         );
@@ -569,10 +570,10 @@ describe("Behavior Tests", () => {
             [{ kind: "text", text: "Method description" }],
             [example],
         );
-        equal(meth.signatures?.[0].comment, methodComment);
+        assert.deepEqual(meth.signatures?.[0].comment, methodComment);
     });
 
-    it("Handles more complicated @inheritDoc cases", () => {
+    test("Handles more complicated @inheritDoc cases", () => {
         const project = convert("inheritDocJsdoc");
         const fooComment = query(project, "Foo").comment;
         const fooMemberComment = query(project, "Foo.member").signatures?.[0]
@@ -580,72 +581,72 @@ describe("Behavior Tests", () => {
         const xComment = query(project, "Foo.member").signatures?.[0]
             .parameters?.[0].comment;
 
-        ok(fooComment, "Foo");
-        ok(fooMemberComment, "Foo.member");
-        ok(xComment, "Foo.member.x");
+        assert(fooComment, "Foo");
+        assert(fooMemberComment, "Foo.member");
+        assert(xComment, "Foo.member.x");
 
         for (const name of ["Bar", "Baz"]) {
-            equal(query(project, name).comment, fooComment, name);
+            assert.deepEqual(query(project, name).comment, fooComment, name);
         }
 
         for (const name of ["Bar.member", "Baz.member"]) {
             const refl = query(project, name);
-            equal(refl.signatures?.length, 1, name);
+            assert.deepEqual(refl.signatures?.length, 1, name);
 
-            equal(
-                refl.signatures[0].comment,
+            assert.deepEqual(
+                refl.signatures![0].comment,
                 fooMemberComment,
                 `${name} signature`,
             );
-            equal(
-                refl.signatures[0].parameters?.[0].comment,
+            assert.deepEqual(
+                refl.signatures![0].parameters?.[0].comment,
                 xComment,
                 `${name} parameter`,
             );
         }
     });
 
-    it("Handles recursive @inheritDoc requests", () => {
+    test("Handles recursive @inheritDoc requests", () => {
         const project = convert("inheritDocRecursive");
         const a = query(project, "A");
-        equal(a.comment?.getTag("@inheritDoc")?.name, "B");
+        assert.deepEqual(a.comment?.getTag("@inheritDoc")?.name, "B");
 
         const b = query(project, "B");
-        equal(b.comment?.getTag("@inheritDoc")?.name, "C");
+        assert.deepEqual(b.comment?.getTag("@inheritDoc")?.name, "C");
 
         const c = query(project, "C");
-        equal(c.comment?.getTag("@inheritDoc")?.name, "A");
+        assert.deepEqual(c.comment?.getTag("@inheritDoc")?.name, "A");
 
         logger.expectMessage(
             "warn: @inheritDoc specifies a circular inheritance chain: B -> C -> A -> B",
         );
     });
 
-    it("Handles @inheritDoc on signatures", () => {
+    test("Handles @inheritDoc on signatures", () => {
         const project = convert("inheritDocSignature");
         const test1 = query(project, "SigRef.test1");
-        equal(test1.signatures?.length, 2);
-        equal(
-            Comment.combineDisplayParts(test1.signatures[0].comment?.summary),
+        assert.deepEqual(test1.signatures?.length, 2);
+        assert.deepEqual(
+            Comment.combineDisplayParts(test1.signatures![0].comment?.summary),
             "A",
         );
-        equal(
-            Comment.combineDisplayParts(test1.signatures[1].comment?.summary),
+        assert.deepEqual(
+            Comment.combineDisplayParts(test1.signatures![1].comment?.summary),
             "B",
         );
 
         const test2 = query(project, "SigRef.test2");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(test2.signatures?.[0].comment?.summary),
             "C",
         );
     });
 
-    it("Handles @inheritDocs which produce warnings", () => {
+    test("Handles @inheritDocs which produce warnings", () => {
         const project = convert("inheritDocWarnings");
         const target1 = query(project, "target1");
-        equal(Comment.combineDisplayParts(target1.comment?.summary), "Source");
-        equal(
+        assert.deepEqual(Comment.combineDisplayParts(target1.comment?.summary), "Source");
+        assert.deepEqual(
             Comment.combineDisplayParts(
                 target1.comment?.getTag("@remarks")?.content,
             ),
@@ -656,8 +657,8 @@ describe("Behavior Tests", () => {
         );
 
         const target2 = query(project, "target2");
-        equal(Comment.combineDisplayParts(target2.comment?.summary), "Source");
-        equal(
+        assert.deepEqual(Comment.combineDisplayParts(target2.comment?.summary), "Source");
+        assert.deepEqual(
             Comment.combineDisplayParts(
                 target2.comment?.getTag("@remarks")?.content,
             ),
@@ -668,13 +669,13 @@ describe("Behavior Tests", () => {
         );
 
         const target3 = query(project, "target3");
-        ok(target3.comment?.getTag("@inheritDoc"));
+        assert(target3.comment?.getTag("@inheritDoc"));
         logger.expectMessage(
             'warn: Failed to find "doesNotExist" to inherit the comment from in the comment for target3',
         );
 
         const target4 = query(project, "target4");
-        ok(target4.comment?.getTag("@inheritDoc"));
+        assert(target4.comment?.getTag("@inheritDoc"));
         logger.expectMessage(
             "warn: target4 tried to copy a comment from source2 with @inheritDoc, but the source has no associated comment",
         );
@@ -686,22 +687,22 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles line comments", () => {
+    test("Handles line comments", () => {
         app.options.setValue("commentStyle", CommentStyle.Line);
         const project = convert("lineComment");
         const a = query(project, "a");
         const b = query(project, "b");
         const c = query(project, "c");
 
-        equal(Comment.combineDisplayParts(a.comment?.summary), "docs");
-        equal(
+        assert.deepEqual(Comment.combineDisplayParts(a.comment?.summary), "docs");
+        assert.deepEqual(
             Comment.combineDisplayParts(b.comment?.summary),
             "docs\nwith multiple lines",
         );
-        equal(Comment.combineDisplayParts(c.comment?.summary), "");
+        assert.deepEqual(Comment.combineDisplayParts(c.comment?.summary), "");
     });
 
-    it("Handles declaration reference link resolution", () => {
+    test("Handles declaration reference link resolution", () => {
         app.options.setValue("sort", ["source-order"]);
         app.options.setValue("useTsLinkResolution", false);
         const project = convert("linkResolution");
@@ -714,14 +715,14 @@ describe("Behavior Tests", () => {
                 ["Scoping.Bar.abc", "Scoping.abc"],
             ] as const
         ) {
-            equal(
+            assert.deepEqual(
                 getLinks(query(project, refl)).map((x) => x[1]),
                 [query(project, target).getFullName()],
             );
         }
 
         const links = getLinks(query(project, "Meanings"));
-        equal(links, [
+        assert.deepEqual(links, [
             [ReflectionKind.Enum, "Meanings.A"],
             [ReflectionKind.Namespace, "Meanings.A"],
             [ReflectionKind.Enum, "Meanings.A"],
@@ -754,27 +755,27 @@ describe("Behavior Tests", () => {
             [ReflectionKind.Class, "Meanings.B"],
         ]);
 
-        equal(getLinks(query(project, "URLS")), [
+        assert.deepEqual(getLinks(query(project, "URLS")), [
             "https://example.com",
             "ftp://example.com",
         ]);
 
-        equal(
+        assert.deepEqual(
             getLinks(query(project, "Globals.A")).map((x) => x[1]),
             ["URLS", "A", "Globals.A"],
         );
 
-        equal(getLinks(query(project, "Navigation")), [
+        assert.deepEqual(getLinks(query(project, "Navigation")), [
             [ReflectionKind.Method, "Navigation.Child.foo"],
             [ReflectionKind.Property, "Navigation.Child.foo"],
             [undefined],
         ]);
 
         const foo = query(project, "Navigation.Child.foo").signatures![0];
-        equal(getLinks(foo), [[ReflectionKind.Method, "Navigation.Child.foo"]]);
+        assert.deepEqual(getLinks(foo), [[ReflectionKind.Method, "Navigation.Child.foo"]]);
     });
 
-    it("Handles TypeScript based link resolution", () => {
+    test("Handles TypeScript based link resolution", () => {
         app.options.setValue("sort", ["source-order"]);
         const project = convert("linkResolutionTs");
         for (
@@ -786,14 +787,14 @@ describe("Behavior Tests", () => {
                 ["Scoping.Bar.abc", "Scoping.abc"],
             ] as const
         ) {
-            equal(
+            assert.deepEqual(
                 getLinks(query(project, refl)).map((x) => x[1]),
                 [query(project, target).getFullName()],
             );
         }
 
         const links = getLinks(query(project, "Meanings"));
-        equal(links, [
+        assert.deepEqual(links, [
             [ReflectionKind.Namespace, "Meanings"],
             [ReflectionKind.Namespace, "Meanings"],
             [ReflectionKind.Namespace, "Meanings"],
@@ -826,45 +827,45 @@ describe("Behavior Tests", () => {
             [ReflectionKind.Class, "Meanings.B"],
         ]);
 
-        equal(getLinks(query(project, "URLS")), [
+        assert.deepEqual(getLinks(query(project, "URLS")), [
             "https://example.com",
             "ftp://example.com",
         ]);
 
-        equal(
+        assert.deepEqual(
             getLinks(query(project, "Globals.A")).map((x) => x[1]),
             ["URLS", "A", "Globals.A"],
         );
 
-        equal(getLinks(query(project, "Navigation")), [
+        assert.deepEqual(getLinks(query(project, "Navigation")), [
             [ReflectionKind.Namespace, "Navigation"],
             [ReflectionKind.Property, "Navigation.Child.foo"],
             [ReflectionKind.Class, "Navigation.Child"],
         ]);
 
         const foo = query(project, "Navigation.Child.foo").signatures![0];
-        equal(getLinks(foo), [[ReflectionKind.Method, "Navigation.Child.foo"]]);
+        assert.deepEqual(getLinks(foo), [[ReflectionKind.Method, "Navigation.Child.foo"]]);
 
         const localSymbolRef = query(project, "localSymbolRef");
 
-        equal(getLinks(localSymbolRef), [
+        assert.deepEqual(getLinks(localSymbolRef), [
             [ReflectionKind.Variable, "A"],
             [ReflectionKind.Variable, "A"],
             [ReflectionKind.Variable, "A"],
         ]);
-        equal(getLinkTexts(localSymbolRef), ["A!", "A2!", "AnotherName"]);
+        assert.deepEqual(getLinkTexts(localSymbolRef), ["A!", "A2!", "AnotherName"]);
 
-        equal(getLinks(query(project, "scoped")), [
+        assert.deepEqual(getLinks(query(project, "scoped")), [
             [ReflectionKind.Property, "Meanings.B.prop"],
         ]);
-        equal(getLinkTexts(query(project, "scoped")), ["p"]);
+        assert.deepEqual(getLinkTexts(query(project, "scoped")), ["p"]);
     });
 
-    it("Handles links to deeply nested members", () => {
+    test("Handles links to deeply nested members", () => {
         const project = convert("linkResolution");
         // We detect a link to this deep property, but will warn about it actually linking
         // to GH2808DeeplyNestedLink.prop when rendering.
-        equal(getLinks(query(project, "GH2808DeeplyNestedLink")), [
+        assert.deepEqual(getLinks(query(project, "GH2808DeeplyNestedLink")), [
             [
                 ReflectionKind.Property,
                 "GH2808DeeplyNestedLink.prop.__type.nested.__type.here",
@@ -872,7 +873,7 @@ describe("Behavior Tests", () => {
         ]);
     });
 
-    it("Handles links which do not resolve correctly", () => {
+    test("Handles links which do not resolve correctly", () => {
         const project = convert("linkResolutionErrors");
         app.options.setValue("validation", {
             invalidLink: true,
@@ -892,16 +893,16 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("Handles merged declarations", () => {
+    test("Handles merged declarations", () => {
         const project = convert("mergedDeclarations");
         const a = query(project, "SingleCommentMultiDeclaration");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(a.comment?.summary),
             "Comment on second declaration",
         );
 
         const b = query(project, "MultiCommentMultiDeclaration");
-        equal(Comment.combineDisplayParts(b.comment?.summary), "Comment 1");
+        assert.deepEqual(Comment.combineDisplayParts(b.comment?.summary), "Comment 1");
 
         logger.expectMessage(
             "warn: MultiCommentMultiDeclaration has multiple declarations with a comment. An arbitrary comment will be used",
@@ -911,43 +912,43 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("Handles named tuple declarations", () => {
+    test("Handles named tuple declarations", () => {
         const project = convert("namedTupleMembers");
 
-        equal(
+        assert.deepEqual(
             query(project, "PartiallyNamedTuple").type?.toString(),
             "[name: string, number]",
         );
-        equal(
+        assert.deepEqual(
             query(project, "PartiallyNamedTuple2").type?.toString(),
             "[name?: string, number?]",
         );
-        equal(
+        assert.deepEqual(
             query(project, "PartiallyNamedTupleRest").type?.toString(),
             "[name?: string, ...number[]]",
         );
-        equal(
+        assert.deepEqual(
             query(project, "partiallyNamedTupleRest").type?.toString(),
             "[name?: string, ...number[]]",
         );
     });
 
-    it("Handles overloads", () => {
+    test("Handles overloads", () => {
         const project = convert("overloads");
         const foo = query(project, "foo");
         const fooComments = foo.signatures?.map((sig) => Comment.combineDisplayParts(sig.comment?.summary));
-        equal(fooComments, ["No arg comment\n", "No arg comment\n"]);
-        equal(foo.comment, undefined);
+        assert.deepEqual(fooComments, ["No arg comment\n", "No arg comment\n"]);
+        assert.deepEqual(foo.comment, undefined);
 
-        equal(
+        assert.deepEqual(
             foo.signatures?.map((s) => s.comment?.label),
             ["NO_ARGS", "WITH_X"],
         );
 
         const bar = query(project, "bar");
         const barComments = bar.signatures?.map((sig) => Comment.combineDisplayParts(sig.comment?.summary));
-        equal(barComments, ["", "Custom comment"]);
-        equal(
+        assert.deepEqual(barComments, ["", "Custom comment"]);
+        assert.deepEqual(
             Comment.combineDisplayParts(bar.comment?.summary),
             "Implementation comment",
         );
@@ -958,138 +959,138 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Handles @overload tags", () => {
+    test("Handles @overload tags", () => {
         const project = convert("overloadTags");
         const printValue = query(project, "printValue");
-        equal(printValue.signatures?.length, 2);
+        assert.deepEqual(printValue.signatures?.length, 2);
 
-        const [first, second] = printValue.signatures;
+        const [first, second] = printValue.signatures!;
 
-        equal(first.parameters?.length, 1);
-        equal(
-            Comment.combineDisplayParts(first.parameters[0].comment?.summary),
+        assert.deepEqual(first.parameters?.length, 1);
+        assert.deepEqual(
+            Comment.combineDisplayParts(first.parameters![0].comment?.summary),
             "first docs",
         );
 
-        equal(second.parameters?.length, 2);
-        equal(
-            Comment.combineDisplayParts(second.parameters[0].comment?.summary),
+        assert.deepEqual(second.parameters?.length, 2);
+        assert.deepEqual(
+            Comment.combineDisplayParts(second.parameters![0].comment?.summary),
             "second docs",
         );
     });
 
-    it("Handles @readonly tag", () => {
+    test("Handles @readonly tag", () => {
         const project = convert("readonlyTag");
         const title = query(project, "Book.title");
         const author = query(project, "Book.author");
 
-        ok(!title.setSignature);
-        ok(author.flags.isReadonly);
+        assert(!title.setSignature);
+        assert(author.flags.isReadonly);
     });
 
-    it("Removes all children of a reflection when the reflection is removed.", () => {
+    test("Removes all children of a reflection when the reflection is removed.", () => {
         const project = convert("removeReflection");
         project.removeReflection(query(project, "foo"));
         project.removeReflection(query(project, "nested"));
-        equal(
+        assert.deepEqual(
             Object.values(project.reflections).map((r) => r.name),
             ["typedoc", "Base", "NotHidden", "NotHiddenImpl", "constructor", "NotHiddenImpl"],
         );
     });
 
-    it("Removes heritage clause references to hidden classes.", () => {
+    test("Removes heritage clause references to hidden classes.", () => {
         const project = convert("removeReflection");
         const Base = query(project, "Base");
-        equal(Base.extendedBy, undefined);
-        equal(Base.implementedBy, undefined);
+        assert.deepEqual(Base.extendedBy, undefined);
+        assert.deepEqual(Base.implementedBy, undefined);
 
         const NotHidden = query(project, "NotHidden");
-        equal(NotHidden.extendedTypes, undefined);
-        equal(NotHidden.implementedTypes, undefined);
+        assert.deepEqual(NotHidden.extendedTypes, undefined);
+        assert.deepEqual(NotHidden.implementedTypes, undefined);
 
         const NotHiddenImpl = query(project, "NotHiddenImpl");
-        equal(NotHiddenImpl.extendedTypes, undefined);
-        equal(NotHiddenImpl.implementedTypes, undefined);
+        assert.deepEqual(NotHiddenImpl.extendedTypes, undefined);
+        assert.deepEqual(NotHiddenImpl.implementedTypes, undefined);
     });
 
-    it("Handles @see tags", () => {
+    test("Handles @see tags", () => {
         const project = convert("seeTags");
         const foo = query(project, "foo");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(foo.comment?.getTag("@see")?.content),
             " - Double tag\n - Second tag\n",
         );
 
         const bar = query(project, "bar");
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(bar.comment?.getTag("@see")?.content),
             "Single tag",
         );
     });
 
-    it("Handles type aliases marked with @interface", () => {
+    test("Handles type aliases marked with @interface", () => {
         const project = convert("typeAliasInterface");
         const bar = query(project, "Bar");
-        equal(bar.kind, ReflectionKind.Interface);
-        equal(
+        assert.deepEqual(bar.kind, ReflectionKind.Interface);
+        assert.deepEqual(
             bar.children?.map((c) => c.name),
             ["a", "b"],
         );
 
-        const comments = [bar, bar.children[0], bar.children[1]].map((r) =>
+        const comments = [bar, bar.children![0], bar.children![1]].map((r) =>
             Comment.combineDisplayParts(r.comment?.summary)
         );
 
-        equal(comments, ["Bar docs", "Bar.a docs", "Foo.b docs"]);
+        assert.deepEqual(comments, ["Bar docs", "Bar.a docs", "Foo.b docs"]);
     });
 
-    it("Allows specifying group sort order #2251", () => {
+    test("Allows specifying group sort order #2251", () => {
         app.options.setValue("groupOrder", ["B", "Variables", "A"]);
         const project = convert("groupTag");
-        equal(
+        assert.deepEqual(
             project.groups?.map((g) => g.title),
             ["B", "Variables", "A", "With Spaces"],
         );
     });
 
-    it("Supports disabling sorting of entry points #2393", () => {
+    test("Supports disabling sorting of entry points #2393", () => {
         app.options.setValue("sort", ["alphabetical"]);
         const project = convert("blockComment", "asConstEnum");
-        equal(
+        assert.deepEqual(
             project.children?.map((c) => c.name),
             ["asConstEnum", "blockComment"],
         );
 
         app.options.setValue("sortEntryPoints", false);
         const project2 = convert("blockComment", "asConstEnum");
-        equal(
+        assert.deepEqual(
             project2.children?.map((c) => c.name),
             ["blockComment", "asConstEnum"],
         );
     });
 
-    it("Respects resolution-mode when resolving types", () => {
+    test("Respects resolution-mode when resolving types", () => {
         app.options.setValue("excludeExternals", false);
         const MergedType = query(convert("resolutionMode"), "MergedType");
-        equal(
+        assert.deepEqual(
             MergedType.children?.map((child) => child.name),
             ["cjs", "esm"],
         );
     });
 
-    it("Special cases some `this` type occurrences", () => {
+    test("Special cases some `this` type occurrences", () => {
         const project = convert("thisType");
-        equal(query(project, "ThisClass.prop").type?.toString(), "ThisClass"); // Not special cased
-        equal(
+        assert.deepEqual(query(project, "ThisClass.prop").type?.toString(), "ThisClass"); // Not special cased
+        assert.deepEqual(
             querySig(project, "ThisClass.returnThisImplicit").type?.toString(),
             "ThisClass",
         ); // Not special cased
 
-        equal(
+        assert.deepEqual(
             querySig(project, "ThisClass.returnThis").type?.toString(),
             "this",
         );
-        equal(
+        assert.deepEqual(
             querySig(
                 project,
                 "ThisClass.paramThis",
@@ -1098,18 +1099,18 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("Handles renaming of destructured parameters via @param tag name inference", () => {
+    test("Handles renaming of destructured parameters via @param tag name inference", () => {
         const project = convert("destructuredParamRenames");
 
         const params = (name: string) => querySig(project, name).parameters?.map((p) => p.name);
 
-        equal(params("singleParam"), ["params"]);
+        assert.deepEqual(params("singleParam"), ["params"]);
 
-        equal(params("extraParam"), ["params", "extraParameter"]);
+        assert.deepEqual(params("extraParam"), ["params", "extraParameter"]);
 
-        equal(params("extraParamComment"), ["params"]);
+        assert.deepEqual(params("extraParamComment"), ["params"]);
 
-        equal(params("multiParam"), ["params", "params2", "__namedParameters"]);
+        assert.deepEqual(params("multiParam"), ["params", "params2", "__namedParameters"]);
 
         logger.expectMessage(
             'warn: The signature extraParamComment has an @param with name "fakeParameter", which was not used',
@@ -1117,14 +1118,14 @@ describe("Behavior Tests", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should not warn about recursive types", () => {
+    test("Should not warn about recursive types", () => {
         const project = convert("refusingToRecurse");
         const schemaTypeBased = query(project, "schemaTypeBased");
-        equal(
+        assert.deepEqual(
             schemaTypeBased.type?.toString(),
             "{} & { x: ({ y?: string } & { z: string })[] }",
         );
-        equal(
+        assert.deepEqual(
             querySig(project, "Map.getFilter").type?.toString(),
             "void | ExpressionSpecification",
         );
@@ -1132,124 +1133,124 @@ describe("Behavior Tests", () => {
         logger.expectNoMessage("debug: Refusing to recurse*");
     });
 
-    it("Handles NoInfer intrinsic type", () => {
+    test("Handles NoInfer intrinsic type", () => {
         const project = convert("noInfer");
         const sig = querySig(project, "createStreetLight");
-        equal(sig.parameters?.length, 2);
-        equal(sig.parameters[0].type?.toString(), "C[]");
-        equal(sig.parameters[1].type?.toString(), "NoInfer<C>");
+        assert.deepEqual(sig.parameters?.length, 2);
+        assert.deepEqual(sig.parameters![0].type?.toString(), "C[]");
+        assert.deepEqual(sig.parameters![1].type?.toString(), "NoInfer<C>");
     });
 
-    it("Handles inferred predicate functions from TS 5.5", () => {
+    test("Handles inferred predicate functions from TS 5.5", () => {
         const project = convert("inferredPredicates");
         const sig = querySig(project, "isNumber");
-        equal(sig.type?.toString(), "x is number");
+        assert.deepEqual(sig.type?.toString(), "x is number");
         const sig2 = querySig(project, "isNonNullish");
-        equal(sig2.type?.toString(), "x is NonNullable<T>");
+        assert.deepEqual(sig2.type?.toString(), "x is NonNullable<T>");
     });
 
-    it("Cascades specified modifier tags to child reflections, #2056", () => {
+    test("Cascades specified modifier tags to child reflections, #2056", () => {
         const project = convert("cascadedModifiers");
 
         const mods = (s: string) => query(project, s).comment?.modifierTags;
         const sigMods = (s: string) => querySig(project, s).comment?.modifierTags;
 
-        equal(mods("BetaStuff"), new Set(["@beta"]));
-        equal(mods("BetaStuff.AlsoBeta"), new Set(["@beta"]));
-        equal(mods("BetaStuff.AlsoBeta.betaFish"), new Set());
-        equal(mods("BetaStuff.AlsoBeta.alphaFish"), new Set());
+        assert.deepEqual(mods("BetaStuff"), new Set(["@beta"]));
+        assert.deepEqual(mods("BetaStuff.AlsoBeta"), new Set(["@beta"]));
+        assert.deepEqual(mods("BetaStuff.AlsoBeta.betaFish"), new Set());
+        assert.deepEqual(mods("BetaStuff.AlsoBeta.alphaFish"), new Set());
 
-        equal(sigMods("BetaStuff.AlsoBeta.betaFish"), new Set(["@beta"]));
-        equal(sigMods("BetaStuff.AlsoBeta.alphaFish"), new Set(["@alpha"]));
+        assert.deepEqual(sigMods("BetaStuff.AlsoBeta.betaFish"), new Set(["@beta"]));
+        assert.deepEqual(sigMods("BetaStuff.AlsoBeta.alphaFish"), new Set(["@alpha"]));
 
         logger.expectMessage(
             "warn: The modifier tag @alpha is mutually exclusive with @beta in the comment for mutuallyExclusive",
         );
     });
 
-    it("Handles the @inline tag on type nodes", () => {
+    test("Handles the @inline tag on type nodes", () => {
         const project = convert("inlineTag");
 
         const foo = querySig(project, "foo");
-        equal(
+        assert.deepEqual(
             foo.parameters?.map((p) => p.type?.toString()),
             ["{ inlined: true }"],
         );
-        equal(foo.type?.toString(), "{ imag: number; real: number }");
+        assert.deepEqual(foo.type?.toString(), "{ imag: number; real: number }");
 
         const genericInline = querySig(project, "genericInline");
-        equal(genericInline.type?.toString(), "{ imag: T; real: T }");
+        assert.deepEqual(genericInline.type?.toString(), "{ imag: T; real: T }");
 
         const bar = querySig(project, "bar");
-        equal(
+        assert.deepEqual(
             bar.parameters?.map((p) => p.type?.toString()),
             ["Record<string, { inlined: true }>"],
         );
     });
 
-    it("Handles the @inline tag on types", () => {
+    test("Handles the @inline tag on types", () => {
         const project = convert("inlineTag");
 
         const foo = querySig(project, "Class.foo");
-        equal(
+        assert.deepEqual(
             foo.parameters?.map((p) => p.type?.toString()),
             ["{ inlined: true }"],
         );
-        equal(foo.type?.toString(), "{ imag: number; real: number }");
+        assert.deepEqual(foo.type?.toString(), "{ imag: number; real: number }");
 
         const bar = querySig(project, "Class.bar");
-        equal(
+        assert.deepEqual(
             bar.parameters?.map((p) => p.type?.toString()),
             ["Record<string, { inlined: true }>"],
         );
     });
 
-    it("Handles the @preventInline tag preventing @inline from taking effect", () => {
+    test("Handles the @preventInline tag preventing @inline from taking effect", () => {
         const project = convert("inlineTag");
 
         const bar2 = querySig(project, "bar2");
-        equal(
+        assert.deepEqual(
             bar2.parameters?.map((p) => p.type?.toString()),
             ["Record<string, Foo>"],
         );
 
         const baz = querySig(project, "Class.baz");
-        equal(
+        assert.deepEqual(
             baz.parameters?.map((p) => p.type?.toString()),
             ["Foo"],
         );
-        equal(baz.type?.toString(), "Complex<number>");
+        assert.deepEqual(baz.type?.toString(), "Complex<number>");
     });
 
-    it("Handles the @inlineType tag to inline a requested type", () => {
+    test("Handles the @inlineType tag to inline a requested type", () => {
         const project = convert("inlineTag");
 
         const selectiveInline = querySig(project, "selectiveInline");
-        equal(
+        assert.deepEqual(
             selectiveInline.parameters?.map((p) => p.type?.toString()),
             ["{ inlined: false }"],
         );
     });
 
-    it("Handles the @useDeclaredType tag on types", () => {
+    test("Handles the @useDeclaredType tag on types", () => {
         const project = convert("useDeclaredTypeTag");
         const data = query(project, "Data");
-        equal(data.type?.toString(), "{ abc: number }[]");
+        assert.deepEqual(data.type?.toString(), "{ abc: number }[]");
     });
 
-    it("Handles highlighted properties on parameter references - type alias", () => {
+    test("Handles highlighted properties on parameter references - type alias", () => {
         const project = convert("highlightedProperties");
 
         // Exported case
         const fn1 = querySig(project, "fn1");
-        equal(fn1.parameters?.length, 1);
+        assert.deepEqual(fn1.parameters?.length, 1);
 
-        const param = fn1.parameters[0];
-        equal(param.type?.type, "reference");
-        equal(param.type.highlightedProperties?.size, 1);
-        equal(
+        const param = fn1.parameters![0];
+        assert(param.type?.type === "reference");
+        assert.deepEqual(param.type.highlightedProperties?.size, 1);
+        assert.deepEqual(
             Comment.combineDisplayParts(
-                param.type.highlightedProperties.get("a"),
+                param.type.highlightedProperties!.get("a"),
             ),
             "Highlighted prop",
         );
@@ -1260,34 +1261,34 @@ describe("Behavior Tests", () => {
 
         // Not exported case
         const fn2 = querySig(project, "fn2");
-        equal(fn2.parameters?.length, 1);
+        assert.deepEqual(fn2.parameters?.length, 1);
 
-        const param2 = fn2.parameters[0];
-        equal(param2.type?.type, "reference");
-        equal(param2.type.highlightedProperties?.size, 2);
-        equal(
+        const param2 = fn2.parameters![0];
+        assert(param2.type?.type === "reference");
+        assert.deepEqual(param2.type.highlightedProperties?.size, 2);
+        assert.deepEqual(
             Comment.combineDisplayParts(
-                param2.type.highlightedProperties.get("a"),
+                param2.type.highlightedProperties!.get("a"),
             ),
             "Highlighted prop",
         );
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(
-                param2.type.highlightedProperties.get("c"),
+                param2.type.highlightedProperties!.get("c"),
             ),
             "does not exist",
         );
 
         // Interface case
         const fn3 = querySig(project, "fn3");
-        equal(fn3.parameters?.length, 1);
+        assert.deepEqual(fn3.parameters?.length, 1);
 
-        const param3 = fn3.parameters[0];
-        equal(param3.type?.type, "reference");
-        equal(param3.type.highlightedProperties?.size, 1);
-        equal(
+        const param3 = fn3.parameters![0];
+        assert(param3.type?.type === "reference");
+        assert.deepEqual(param3.type.highlightedProperties?.size, 1);
+        assert.deepEqual(
             Comment.combineDisplayParts(
-                param2.type.highlightedProperties.get("a"),
+                param2.type.highlightedProperties!.get("a"),
             ),
             "Highlighted prop",
         );
@@ -1297,59 +1298,59 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("@includeCode handles regions", () => {
+    test("@includeCode handles regions", () => {
         const project = convert("includeTag/includeTag");
         const code = getComment(project, "region");
-        equal(code, "\n\n```ts\nexport const a = 123;\n```");
+        assert.deepEqual(code, "\n\n```ts\nexport const a = 123;\n```");
     });
 
-    it("@includeCode handles line numbers", () => {
+    test("@includeCode handles line numbers", () => {
         const project = convert("includeTag/includeTag");
         const code = getComment(project, "line");
-        equal(code, "\n\n```ts\nexport const a = 123;\n```");
+        assert.deepEqual(code, "\n\n```ts\nexport const a = 123;\n```");
     });
 
-    it("@includeCode strips indentation of included block", () => {
+    test("@includeCode strips indentation of included block", () => {
         const project = convert("includeTag/includeTagDedent");
         const comment = getSigComment(project, "buildString");
-        equal(
+        assert.deepEqual(
             comment,
             '\n\n```ts\nequal(buildString(3), "123");\nequal(buildString(7), "1234567");\n```',
         );
     });
 
-    it("@includeCode supports including multiple regions", () => {
+    test("@includeCode supports including multiple regions", () => {
         const project = convert("includeTag/includeTagMultipleRegions");
         const comment = getSigComment(project, "buildString");
-        equal(
+        assert.deepEqual(
             comment,
             '\n\n```ts\nequal(buildString(3), "123");\nequal(buildString(7), "1234567");\n```',
         );
     });
 
-    it("@include handles line numbers", () => {
+    test("@include handles line numbers", () => {
         const project = convert("includeTag/includeTag");
         const code = getComment(project, "lineText");
-        equal(code, "Line 3");
+        assert.deepEqual(code, "Line 3");
     });
 
-    it("@include handles full files", () => {
+    test("@include handles full files", () => {
         const project = convert("includeTag/includeTag");
         const code = getComment(project, "fullFile");
-        equal(code, "Unknown extension doesn't support regions");
+        assert.deepEqual(code, "Unknown extension doesn't support regions");
     });
 
-    it("@include works within documents", () => {
+    test("@include works within documents", () => {
         const project = convert("includeTag/includeTag");
         const doc = project.getChildByName(["includeInDoc"]);
-        ok(doc?.isDocument());
-        equal(
+        assert(doc?.isDocument());
+        assert.deepEqual(
             Comment.combineDisplayParts(doc.content),
             "\n\n```md\n{@includeCode includeInDoc.md}\n```",
         );
     });
 
-    it("@includeCode warns about missing regions", () => {
+    test("@includeCode warns about missing regions", () => {
         convert("includeTag/missingRegion");
 
         logger.expectMessage(
@@ -1365,7 +1366,7 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("@includeCode warns about duplicate regions", () => {
+    test("@includeCode warns about duplicate regions", () => {
         convert("includeTag/duplicateRegion");
 
         logger.expectMessage(
@@ -1381,7 +1382,7 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("@includeCode warns about invalid line ranges", () => {
+    test("@includeCode warns about invalid line ranges", () => {
         convert("includeTag/invalidLineRanges");
 
         logger.expectMessage(
@@ -1395,13 +1396,13 @@ describe("Behavior Tests", () => {
         logger.expectMessage('error: @includeCode *:300" * the file only has*');
     });
 
-    it("@includeCode warns about empty region", () => {
+    test("@includeCode warns about empty region", () => {
         convert("includeTag/emptyRegion");
 
         logger.expectMessage("warn: @includeCode *found but it is empty*");
     });
 
-    it("@includeCode warns about unsupported region", () => {
+    test("@includeCode warns about unsupported region", () => {
         convert("includeTag/unsupportedExtension");
 
         logger.expectMessage(
@@ -1409,7 +1410,7 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("@includeCode warns about invalid file references", () => {
+    test("@includeCode warns about invalid file references", () => {
         convert("includeTag/invalidInclude");
 
         logger.expectMessage(
@@ -1417,7 +1418,7 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("@include warns about circular references", () => {
+    test("@include warns about circular references", () => {
         convert("includeTag/circularInclude");
 
         logger.expectMessage(
@@ -1425,57 +1426,57 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("#2875 discovers readme files directly adjacent to the package.json file", () => {
+    test("#2875 discovers readme files directly adjacent to the package.json file", () => {
         const project = convert("asConstEnum");
         // Previously, would find TypeDoc's root readme
-        equal(project.readme, undefined);
+        assert.deepEqual(project.readme, undefined);
     });
 
-    it("Supports @document tags", () => {
+    test("Supports @document tags", () => {
         const project = convert("documents/docs");
 
-        equal(reflToTree(project), {
+        assert.deepEqual(reflToTree(project), {
             hasDocs: "Variable",
         });
 
-        equal(project.documents?.length, 1);
+        assert.deepEqual(project.documents?.length, 1);
 
-        equal(project.documents[0].content, [
+        assert.deepEqual<unknown>(project.documents![0].content, [
             { kind: "text", text: "Link to [project](" },
             { kind: "relative-link", target: 1, targetAnchor: undefined, text: "./docs.ts" },
             { kind: "text", text: ")" },
         ]);
 
-        equal(project.readme, [
+        assert.deepEqual<unknown>(project.readme, [
             { kind: "text", text: "Doc projects readme: [docs](" },
             { kind: "relative-link", target: 2, targetAnchor: undefined, text: "./doc.md" },
             { kind: "text", text: ")" },
         ]);
     });
 
-    it("Supports the @sortStrategy tag #2965", () => {
+    test("Supports the @sortStrategy tag #2965", () => {
         const project = convert("sortStrategyTag");
 
         const getOrder = (name: string) => query(project, name).children?.map(c => c.name);
 
-        equal(getOrder("A"), ["b", "c", "a"]);
-        equal(getOrder("B"), ["a", "b", "c"]);
-        equal(getOrder("C"), ["b", "c", "a"]);
+        assert.deepEqual(getOrder("A"), ["b", "c", "a"]);
+        assert.deepEqual(getOrder("B"), ["a", "b", "c"]);
+        assert.deepEqual(getOrder("C"), ["b", "c", "a"]);
 
         const getGroupOrders = (name: string) =>
             query(project, name).groups?.map(g => [g.title, g.children.map(c => c.name)]);
 
-        equal(getGroupOrders("A"), [
+        assert.deepEqual(getGroupOrders("A"), [
             ["Variables", ["b", "a"]],
             ["Functions", ["c"]],
         ]);
 
-        equal(getGroupOrders("B"), [
+        assert.deepEqual(getGroupOrders("B"), [
             ["Variables", ["a", "b"]],
             ["Functions", ["c"]],
         ]);
 
-        equal(getGroupOrders("C"), [
+        assert.deepEqual(getGroupOrders("C"), [
             ["Variables", ["b", "c"]],
             ["Functions", ["a"]],
         ]);
@@ -1483,7 +1484,7 @@ describe("Behavior Tests", () => {
         const getCategoryOrders = (name: string) =>
             query(project, name).categories?.map(g => [g.title, g.children.map(c => c.name)]);
 
-        equal(getCategoryOrders("D"), [
+        assert.deepEqual(getCategoryOrders("D"), [
             ["Cat", ["b", "a", "c"]],
         ]);
 
@@ -1495,7 +1496,7 @@ describe("Behavior Tests", () => {
         );
     });
 
-    it("Sorts custom group and category titles with localeCompare", () => {
+    test("Sorts custom group and category titles with localeCompare", () => {
         app.options.setValue("categorizeByGroup", false);
         const project = convert("localeSortGroupCategory");
 
@@ -1503,39 +1504,45 @@ describe("Behavior Tests", () => {
         // ordered with localeCompare to stay consistent with the alphabetical
         // reflection sort in sort.ts (see #2684). A raw code point comparison
         // would place every uppercase letter before every lowercase one.
-        equal(
+        assert.deepEqual(
             project.groups?.map((g) => g.title),
             ["components", "Helpers", "Utilities"],
         );
-        equal(
+        assert.deepEqual(
             project.categories?.map((c) => c.title),
             ["Adapters", "sensors", "Tools"],
         );
     });
 
-    it("Handles different type parameter comments on class/constructor", () => {
+    test("Handles different type parameter comments on class/constructor", () => {
         const project = convert("ctorTypeParam");
 
         const ctor = query(project, "Generic.constructor");
-        equal(ctor.signatures?.length, 2);
+        assert.deepEqual(ctor.signatures?.length, 2);
 
         // @template on the class gets saved to class type parameters
-        equal(
+        assert.deepEqual(
             Comment.combineDisplayParts(query(project, "Generic").typeParameters?.[0].comment?.summary),
             "class docs",
         );
         // Custom @template tag for this constructor
-        equal(Comment.combineDisplayParts(ctor.signatures[0].typeParameters?.[0].comment?.summary), "ctor docs");
+        assert.deepEqual(
+            Comment.combineDisplayParts(ctor.signatures![0].typeParameters?.[0].comment?.summary),
+            "ctor docs",
+        );
         // Inherits description from class's @template
-        equal(Comment.combineDisplayParts(ctor.signatures[1].typeParameters?.[0].comment?.summary), "class docs");
+        assert.deepEqual(
+            Comment.combineDisplayParts(ctor.signatures![1].typeParameters?.[0].comment?.summary),
+            "class docs",
+        );
     });
 
-    it("Supports the @reexport tag", () => {
+    test("Supports the @reexport tag", () => {
         const project = convert("reexport");
 
         logger.expectMessage("warn: Failed to convert BadAlias as a re-export because it is not direct reference.");
 
-        equal(reflToTree(project), {
+        assert.deepEqual(reflToTree(project), {
             Math: {
                 BadAlias: "TypeAlias",
                 IsInt: "TypeAlias",
@@ -1548,6 +1555,6 @@ describe("Behavior Tests", () => {
         });
 
         const bad = query(project, "Math.BadAlias");
-        equal(bad.comment?.modifierTags, new Set(["@reexport"]));
+        assert.deepEqual(bad.comment?.modifierTags, new Set(["@reexport"]));
     });
 });

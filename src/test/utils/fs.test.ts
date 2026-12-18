@@ -1,7 +1,8 @@
 import * as fs from "fs";
 import { createServer } from "net";
 import { type Project, tempdirProject } from "../fs-fixture-builder.js";
-import { type AssertionError, deepStrictEqual as equal } from "assert";
+import { afterEach, assert, beforeEach, describe, test } from "ubqtest";
+import "../setup.js";
 import { basename, dirname, join, normalize, resolve } from "path";
 import { createGlobString, glob, inferPackageEntryPointPaths, normalizePath } from "#node-utils";
 import type { NormalizedPath } from "#utils";
@@ -18,38 +19,38 @@ describe("fs.ts", () => {
             fix.rm();
         });
 
-        it("handles root match", () => {
+        test("handles root match", () => {
             fix.write();
 
             const result = glob(createGlobString("", cwd), cwd, {
                 includeDirectories: true,
             });
-            equal(result.map(normalize), [fix.cwd].map(normalize));
+            assert.deepEqual(result.map(normalize), [fix.cwd].map(normalize));
         });
 
-        it("Handles basic globbing", () => {
+        test("Handles basic globbing", () => {
             fix.addFile("test.ts");
             fix.addFile("test2.ts");
             fix.addFile("a.ts");
             fix.addFile("b.js");
             fix.write();
 
-            equal(
+            assert.deepEqual(
                 glob(createGlobString(cwd, `*.ts`), cwd).map((f) => basename(f)),
                 ["a.ts", "test.ts", "test2.ts"],
             );
-            equal(
+            assert.deepEqual(
                 glob(createGlobString(cwd, `**/test*.ts`), cwd).map((f) => basename(f)),
                 ["test.ts", "test2.ts"],
             );
         });
 
         describe("when 'followSymlinks' option is true", () => {
-            it("should navigate symlinked directories", () => {
+            test("should navigate symlinked directories", () => {
                 const target = dirname(fix.dir("a").addFile("test.ts").path);
                 fix.write();
                 fs.symlinkSync(target, resolve(fix.cwd, "b"), "junction");
-                equal(
+                assert.deepEqual(
                     glob(createGlobString(cwd, `b/*.ts`), cwd, {
                         followSymlinks: true,
                     }).map((f) => basename(f)),
@@ -57,7 +58,7 @@ describe("fs.ts", () => {
                 );
             });
 
-            it("should navigate recursive symlinked directories only once", () => {
+            test("should navigate recursive symlinked directories only once", () => {
                 fix.addFile("test.ts");
                 fix.write();
                 fs.symlinkSync(
@@ -65,7 +66,7 @@ describe("fs.ts", () => {
                     resolve(fix.cwd, "recursive"),
                     "junction",
                 );
-                equal(
+                assert.deepEqual(
                     glob(createGlobString(cwd, `**/*.ts`), cwd, {
                         followSymlinks: true,
                     }).map((f) => basename(f)),
@@ -73,7 +74,7 @@ describe("fs.ts", () => {
                 );
             });
 
-            it("should handle symlinked files", function () {
+            test("should handle symlinked files", ({ skip }) => {
                 const { path } = fix.addFile("test.ts");
                 fix.write();
                 try {
@@ -89,10 +90,10 @@ describe("fs.ts", () => {
                         (err as NodeJS.ErrnoException).code === "EPERM" &&
                         process.platform === "win32"
                     ) {
-                        return this.skip();
+                        return skip("no permission to create a file symlink");
                     }
                 }
-                equal(
+                assert.deepEqual(
                     glob(createGlobString(cwd, `**/*.ts`), cwd, {
                         followSymlinks: true,
                     }).map((f) => basename(f)),
@@ -102,10 +103,10 @@ describe("fs.ts", () => {
         });
 
         describe("when node_modules is present in the pattern", function () {
-            it("should traverse node_modules", function () {
+            test("should traverse node_modules", function () {
                 fix.dir("node_modules").addFile("test.ts");
                 fix.write();
-                equal(
+                assert.deepEqual(
                     glob(createGlobString(cwd, `node_modules/test.ts`), cwd).map((f) => basename(f)),
                     ["test.ts"],
                 );
@@ -113,40 +114,34 @@ describe("fs.ts", () => {
         });
 
         describe("when node_modules is not present in the pattern", function () {
-            it("should not traverse node_modules", function () {
+            test("should not traverse node_modules", function () {
                 fix.dir("node_modules").addFile("test.ts");
                 fix.write();
-                equal(
+                assert.deepEqual(
                     glob(createGlobString(cwd, `**/test.ts`), cwd).map((f) => basename(f)),
                     [],
                 );
             });
         });
 
-        it("should ignore anything that is not a file, symbolic link, or directory", function (done) {
-            // Use unix socket for example, because that's easiest to create.
-            // Skip on Windows because it doesn't support unix sockets
-            if (process.platform === "win32") {
-                return this.skip();
-            }
-            fix.write();
+        test(
+            "should ignore anything that is not a file, symbolic link, or directory",
+            { skip: process.platform === "win32" && "Windows does not support unix sockets" },
+            async () => {
+                // Use unix socket for example, because that's easiest to create.
+                fix.write();
 
-            const sockServer = createServer()
-                .unref()
-                .listen(resolve(fix.cwd, "socket.sock"))
-                .once("listening", () => {
-                    let err: AssertionError | null = null;
-                    try {
-                        equal(glob(createGlobString(cwd, `*.sock`), cwd), []);
-                    } catch (e) {
-                        err = e as AssertionError;
-                    } finally {
-                        sockServer.close(() => {
-                            done(err);
-                        });
-                    }
+                const sockServer = createServer().unref();
+                await new Promise<void>((listening) => {
+                    sockServer.listen(resolve(fix.cwd, "socket.sock"), listening);
                 });
-        });
+                try {
+                    assert.deepEqual(glob(createGlobString(cwd, `*.sock`), cwd), []);
+                } finally {
+                    await new Promise((closed) => sockServer.close(closed));
+                }
+            },
+        );
     });
 
     describe("inferPackageEntryPointPaths", () => {
@@ -159,26 +154,26 @@ describe("fs.ts", () => {
                 (s) => [s[0], normalizePath(s[1])],
             );
 
-        it("Supports string exports shorthand", () => {
+        test("Supports string exports shorthand", () => {
             fixture.addJsonFile("package.json", {
                 main: "./main.js",
                 exports: "./exp.js",
             });
             fixture.write();
 
-            equal(inferExports(), [[".", packagePath("exp.js")]]);
+            assert.deepEqual(inferExports(), [[".", packagePath("exp.js")]]);
         });
 
-        it("Uses the main field if exports are not defined", () => {
+        test("Uses the main field if exports are not defined", () => {
             fixture.addJsonFile("package.json", {
                 main: "./main.js",
             });
             fixture.write();
 
-            equal(inferExports(), [[".", packagePath("main.js")]]);
+            assert.deepEqual(inferExports(), [[".", packagePath("main.js")]]);
         });
 
-        it("Supports simple object exports", () => {
+        test("Supports simple object exports", () => {
             fixture.addJsonFile("package.json", {
                 exports: {
                     ".": "main.js",
@@ -187,13 +182,13 @@ describe("fs.ts", () => {
             });
             fixture.write();
 
-            equal(inferExports(), [
+            assert.deepEqual(inferExports(), [
                 [".", packagePath("main.js")],
                 ["foo", packagePath("foo.js")],
             ]);
         });
 
-        it("Uses export conditions", () => {
+        test("Uses export conditions", () => {
             fixture.addJsonFile("package.json", {
                 exports: {
                     ".": "main.js",
@@ -217,7 +212,7 @@ describe("fs.ts", () => {
             });
             fixture.write();
 
-            equal(inferExports(), [
+            assert.deepEqual(inferExports(), [
                 [".", packagePath("main.js")],
                 ["a", packagePath("a.ts")],
                 ["b", packagePath("b.ts")],
@@ -226,7 +221,7 @@ describe("fs.ts", () => {
             ]);
         });
 
-        it("Handles arrays of export conditions", () => {
+        test("Handles arrays of export conditions", () => {
             fixture.addJsonFile("package.json", {
                 exports: {
                     ".": ["main.js"],
@@ -237,13 +232,13 @@ describe("fs.ts", () => {
             fixture.addFile("exists.js");
             fixture.write();
 
-            equal(inferExports(), [
+            assert.deepEqual(inferExports(), [
                 [".", packagePath("main.js")],
                 ["a", packagePath("exists.js")],
             ]);
         });
 
-        it("Handles nested export conditions", () => {
+        test("Handles nested export conditions", () => {
             fixture.addJsonFile("package.json", {
                 exports: {
                     a: {
@@ -259,10 +254,10 @@ describe("fs.ts", () => {
             });
             fixture.write();
 
-            equal(inferExports(), [["a", packagePath("a.ts")]]);
+            assert.deepEqual(inferExports(), [["a", packagePath("a.ts")]]);
         });
 
-        it("Handles a single wildcard", () => {
+        test("Handles a single wildcard", () => {
             fixture.addJsonFile("package.json", {
                 exports: {
                     "a/*.js": "src/*.js",
@@ -276,7 +271,7 @@ describe("fs.ts", () => {
             fixture.addFile("src/6/6.ts");
             fixture.write();
 
-            equal(inferExports(), [
+            assert.deepEqual(inferExports(), [
                 ["a/1.js", packagePath("src/1.js")],
                 ["a/2.js", packagePath("src/2.js")],
                 ["a/3/4.js", packagePath("src/3/4.js")],

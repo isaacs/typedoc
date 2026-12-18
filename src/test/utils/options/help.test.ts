@@ -1,4 +1,5 @@
-import { ok } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../../setup.js";
 
 import { Options, ParameterHint, ParameterType } from "../../../lib/utils/index.js";
 import { getOptionsHelp } from "../../../lib/utils/options/help.js";
@@ -20,13 +21,13 @@ describe("Options - help", () => {
         options.addDeclaration(decl as never);
     }
 
-    it("Describes TypeDoc options", () => {
+    test("Describes TypeDoc options", () => {
         const help = getOptionsHelp(options);
-        ok(help.includes("td-option"));
+        assert(help.includes("td-option"));
     });
 
-    it("Does not list options without help", () => {
+    test("Does not list options without help", () => {
         const help = getOptionsHelp(options);
-        ok(!help.includes("not displayed"));
+        assert(!help.includes("not displayed"));
     });
 });

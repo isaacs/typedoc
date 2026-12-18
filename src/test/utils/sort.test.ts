@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import {
     DeclarationReflection,
     DocumentReflection,
@@ -24,7 +25,7 @@ describe("Sort", () => {
         getSortFunction(opts)(arr);
     }
 
-    it("Should sort by name", () => {
+    test("Should sort by name", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.TypeAlias),
             new DeclarationReflection("c", ReflectionKind.TypeAlias),
@@ -32,13 +33,13 @@ describe("Sort", () => {
         ];
 
         sortReflections(arr, ["alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "b", "c"],
         );
     });
 
-    it("Should sort by enum value ascending", () => {
+    test("Should sort by enum value ascending", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.EnumMember),
             new DeclarationReflection("b", ReflectionKind.EnumMember),
@@ -49,13 +50,13 @@ describe("Sort", () => {
         arr[2].type = new LiteralType(3);
 
         sortReflections(arr, ["enum-value-ascending"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["c", "b", "a"],
         );
     });
 
-    it("Should not sort enum value ascending if not an enum member", () => {
+    test("Should not sort enum value ascending if not an enum member", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
             new DeclarationReflection("b", ReflectionKind.EnumMember),
@@ -66,13 +67,13 @@ describe("Sort", () => {
         arr[2].type = new LiteralType(3);
 
         sortReflections(arr, ["enum-value-ascending"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "c", "b"],
         );
     });
 
-    it("Should sort by enum value descending", () => {
+    test("Should sort by enum value descending", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.EnumMember),
             new DeclarationReflection("b", ReflectionKind.EnumMember),
@@ -83,13 +84,13 @@ describe("Sort", () => {
         arr[2].type = new LiteralType(3);
 
         sortReflections(arr, ["enum-value-descending"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "b", "c"],
         );
     });
 
-    it("Should not sort enum value descending if not an enum member", () => {
+    test("Should not sort enum value descending if not an enum member", () => {
         const arr = [
             new DeclarationReflection("c", ReflectionKind.Function),
             new DeclarationReflection("a", ReflectionKind.EnumMember),
@@ -100,13 +101,13 @@ describe("Sort", () => {
         arr[2].type = new LiteralType(3);
 
         sortReflections(arr, ["enum-value-descending"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["c", "b", "a"],
         );
     });
 
-    it("Should sort by static first", () => {
+    test("Should sort by static first", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
             new DeclarationReflection("b", ReflectionKind.Function),
@@ -117,13 +118,13 @@ describe("Sort", () => {
         arr[2].setFlag(ReflectionFlag.Static, true);
 
         sortReflections(arr, ["static-first"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "c", "b"],
         );
     });
 
-    it("Should sort by instance first", () => {
+    test("Should sort by instance first", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
             new DeclarationReflection("b", ReflectionKind.Function),
@@ -134,13 +135,13 @@ describe("Sort", () => {
         arr[2].setFlag(ReflectionFlag.Static, true);
 
         sortReflections(arr, ["instance-first"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["b", "a", "c"],
         );
     });
 
-    it("Should sort by visibility", () => {
+    test("Should sort by visibility", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
             new DeclarationReflection("b", ReflectionKind.Function),
@@ -154,13 +155,13 @@ describe("Sort", () => {
         // arr[3].setFlag(ReflectionFlag.Public, true);
 
         sortReflections(arr, ["visibility"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["c", "d", "a", "b"],
         );
     });
 
-    it("Should sort by required/optional", () => {
+    test("Should sort by required/optional", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Property),
             new DeclarationReflection("b", ReflectionKind.Property),
@@ -169,13 +170,13 @@ describe("Sort", () => {
         arr[1].setFlag(ReflectionFlag.Optional, false);
 
         sortReflections(arr, ["required-first"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["b", "a"],
         );
     });
 
-    it("Should sort by kind", () => {
+    test("Should sort by kind", () => {
         const arr = [
             new DeclarationReflection("15", ReflectionKind.Reference),
             new DeclarationReflection("2", ReflectionKind.Module),
@@ -195,13 +196,13 @@ describe("Sort", () => {
         ];
 
         sortReflections(arr, ["kind"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             Array.from({ length: arr.length }, (_, i) => (i + 1).toString()),
         );
     });
 
-    it("Should sort by external last", () => {
+    test("Should sort by external last", () => {
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
             new DeclarationReflection("b", ReflectionKind.Function),
@@ -212,13 +213,13 @@ describe("Sort", () => {
         arr[2].setFlag(ReflectionFlag.External, true);
 
         sortReflections(arr, ["external-last"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["b", "a", "c"],
         );
     });
 
-    it("Should sort with multiple strategies", () => {
+    test("Should sort with multiple strategies", () => {
         resetReflectionID();
         const arr = [
             new DeclarationReflection("a", ReflectionKind.Function),
@@ -230,13 +231,13 @@ describe("Sort", () => {
         arr[2].setFlag(ReflectionFlag.Optional, true);
 
         sortReflections(arr, ["required-first", "alphabetical"]);
-        equal(
+        assert.deepEqual<unknown>(
             arr.map((r) => r.id),
             [1, 3, 0, 2],
         );
     });
 
-    it("source-order should do nothing if no symbols are available", () => {
+    test("source-order should do nothing if no symbols are available", () => {
         const proj = new ProjectReflection("", new FileRegistry());
         const arr = [
             new DeclarationReflection("b", ReflectionKind.Function, proj),
@@ -244,13 +245,13 @@ describe("Sort", () => {
         ];
 
         sortReflections(arr, ["source-order", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "b"],
         );
     });
 
-    it("source-order should sort by file, then by position in file", () => {
+    test("source-order should sort by file, then by position in file", () => {
         const aId = new ReflectionSymbolId({
             packageName: "typedoc",
             packagePath: "a.ts" as NormalizedPath,
@@ -280,13 +281,13 @@ describe("Sort", () => {
         const arr = [c, b, a];
 
         sortReflections(arr, ["source-order"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "b", "c"],
         );
     });
 
-    it("enum-member-source-order should do nothing if not an enum member", () => {
+    test("enum-member-source-order should do nothing if not an enum member", () => {
         const bId = new ReflectionSymbolId({
             packageName: "typedoc",
             packagePath: "a.ts" as NormalizedPath,
@@ -319,13 +320,13 @@ describe("Sort", () => {
 
         const arr = [d, c, b, a];
         sortReflections(arr, ["enum-member-source-order", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "c", "b", "d"],
         );
     });
 
-    it("Should handle documents-first ordering", () => {
+    test("Should handle documents-first ordering", () => {
         const proj = new ProjectReflection("", new FileRegistry());
         const a = new DocumentReflection("a", proj, [], {});
         const b = new DocumentReflection("b", proj, [], {});
@@ -333,20 +334,20 @@ describe("Sort", () => {
 
         const arr = [a, b, c];
         sortReflections(arr, ["documents-first", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["a", "b", "c"],
         );
 
         const arr2 = [c, b, a];
         sortReflections(arr2, ["documents-first", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr2.map((r) => r.name),
             ["a", "b", "c"],
         );
     });
 
-    it("Should handle documents-last ordering", () => {
+    test("Should handle documents-last ordering", () => {
         const proj = new ProjectReflection("", new FileRegistry());
         const a = new DocumentReflection("a", proj, [], {});
         const b = new DocumentReflection("b", proj, [], {});
@@ -354,14 +355,14 @@ describe("Sort", () => {
 
         const arr = [a, b, c];
         sortReflections(arr, ["documents-last", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr.map((r) => r.name),
             ["c", "a", "b"],
         );
 
         const arr2 = [a, c, b];
         sortReflections(arr2, ["documents-last", "alphabetical"]);
-        equal(
+        assert.deepEqual(
             arr2.map((r) => r.name),
             ["c", "a", "b"],
         );

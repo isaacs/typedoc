@@ -1,33 +1,34 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { Slugger } from "../../lib/output/index.js";
 
 describe("Slugger", () => {
-    it("Is case sensitive #2012", () => {
+    test("Is case sensitive #2012", () => {
         const slugger = new Slugger({ lowercase: true });
-        equal(slugger.slug("model"), "model");
-        equal(slugger.slug("Model"), "model-1");
+        assert.deepEqual(slugger.slug("model"), "model");
+        assert.deepEqual(slugger.slug("Model"), "model-1");
     });
 
-    it("Is case sensitive even when lowercasing output is disabled", () => {
+    test("Is case sensitive even when lowercasing output is disabled", () => {
         const slugger = new Slugger({ lowercase: false });
-        equal(slugger.slug("model"), "model");
-        equal(slugger.slug("Model"), "Model-1");
+        assert.deepEqual(slugger.slug("model"), "model");
+        assert.deepEqual(slugger.slug("Model"), "Model-1");
     });
 
-    it("Handles embedded html characters", () => {
+    test("Handles embedded html characters", () => {
         const slugger = new Slugger({ lowercase: true });
-        equal(slugger.slug("test <T>"), "test-t");
-        equal(slugger.slug("test <T>"), "test-t-1");
+        assert.deepEqual(slugger.slug("test <T>"), "test-t");
+        assert.deepEqual(slugger.slug("test <T>"), "test-t-1");
     });
 
-    it("Handles adjacent whitespace", () => {
+    test("Handles adjacent whitespace", () => {
         const slugger = new Slugger({ lowercase: true });
-        equal(slugger.slug("test    test2"), "test-test2");
+        assert.deepEqual(slugger.slug("test    test2"), "test-test2");
     });
 
-    it("Handles empty slugs", () => {
+    test("Handles empty slugs", () => {
         const slugger = new Slugger({ lowercase: true });
-        equal(slugger.slug("$"), "_");
-        equal(slugger.slug("$"), "_-1");
+        assert.deepEqual(slugger.slug("$"), "_");
+        assert.deepEqual(slugger.slug("$"), "_-1");
     });
 });

@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { createNormalizedUrl, HtmlAttributeParser, ParserState } from "#node-utils";
 
 describe("HtmlAttributeParser", () => {
@@ -46,26 +47,26 @@ describe("HtmlAttributeParser", () => {
         return result;
     }
 
-    it("Handles self closing tag", () => {
-        equal(parse("  >"), []);
+    test("Handles self closing tag", () => {
+        assert.deepEqual(parse("  >"), []);
 
-        equal(parse("  />"), []);
+        assert.deepEqual(parse("  />"), []);
     });
 
-    it("Handles EOF before end of tag", () => {
-        equal(parse(" \t\f"), []);
+    test("Handles EOF before end of tag", () => {
+        assert.deepEqual(parse(" \t\f"), []);
     });
 
-    it("Handles names without values", () => {
-        equal(parse("a b c />"), [
+    test("Handles names without values", () => {
+        assert.deepEqual(parse("a b c />"), [
             [State.AfterAttributeName, "a", ""],
             [State.AfterAttributeName, "b", ""],
             [State.AfterAttributeName, "c", ""],
         ]);
     });
 
-    it("Handles unquoted value", () => {
-        equal(parse("a=1 b=bbb />"), [
+    test("Handles unquoted value", () => {
+        assert.deepEqual(parse("a=1 b=bbb />"), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "1"],
             [State.BeforeAttributeValue, "b", ""],
@@ -73,8 +74,8 @@ describe("HtmlAttributeParser", () => {
         ]);
     });
 
-    it("Handles single quoted value", () => {
-        equal(parse("a='1' b='b b' />"), [
+    test("Handles single quoted value", () => {
+        assert.deepEqual(parse("a='1' b='b b' />"), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "1"],
             [State.BeforeAttributeValue, "b", ""],
@@ -82,8 +83,8 @@ describe("HtmlAttributeParser", () => {
         ]);
     });
 
-    it("Handles double quoted value", () => {
-        equal(parse('a="1" b="b b" />'), [
+    test("Handles double quoted value", () => {
+        assert.deepEqual(parse('a="1" b="b b" />'), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "1"],
             [State.BeforeAttributeValue, "b", ""],
@@ -91,8 +92,8 @@ describe("HtmlAttributeParser", () => {
         ]);
     });
 
-    it("Handles named escapes", () => {
-        equal(parse('a="&amp;" b="&amp" />'), [
+    test("Handles named escapes", () => {
+        assert.deepEqual(parse('a="&amp;" b="&amp" />'), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "&"],
             [State.BeforeAttributeValue, "b", ""],
@@ -100,52 +101,52 @@ describe("HtmlAttributeParser", () => {
         ]);
     });
 
-    it("Handles invalid named escape", () => {
-        equal(parse('a="&ZZBADESCAPE;" />'), [
+    test("Handles invalid named escape", () => {
+        assert.deepEqual(parse('a="&ZZBADESCAPE;" />'), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "&ZZBADESCAPE;"],
         ]);
     });
 
-    it("Handles an attribute without a name", () => {
-        equal(parse(" =oops >"), [
+    test("Handles an attribute without a name", () => {
+        assert.deepEqual(parse(" =oops >"), [
             [State.BeforeAttributeValue, "", ""],
             [State.BeforeAttributeName, "", "oops"],
         ]);
     });
 
-    it("Handles invalid characters in attribute names", () => {
-        equal(parse(" a\" a' a< >"), [
+    test("Handles invalid characters in attribute names", () => {
+        assert.deepEqual(parse(" a\" a' a< >"), [
             [State.AfterAttributeName, 'a"', ""],
             [State.AfterAttributeName, "a'", ""],
             [State.AfterAttributeName, "a<", ""],
         ]);
     });
 
-    it("Handles missing attribute value", () => {
-        equal(parse(" a= \t\n\f>"), [[State.BeforeAttributeValue, "a", ""]]);
+    test("Handles missing attribute value", () => {
+        assert.deepEqual(parse(" a= \t\n\f>"), [[State.BeforeAttributeValue, "a", ""]]);
     });
 
-    it("Handles a null character in a double quoted attribute value", () => {
-        equal(parse(' a="\0" >'), [
+    test("Handles a null character in a double quoted attribute value", () => {
+        assert.deepEqual(parse(' a="\0" >'), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "\ufffd"],
         ]);
     });
 
-    it("Handles an unterminated double quoted attribute value", () => {
-        equal(parse(' a="x'), [[State.BeforeAttributeValue, "a", ""]]);
+    test("Handles an unterminated double quoted attribute value", () => {
+        assert.deepEqual(parse(' a="x'), [[State.BeforeAttributeValue, "a", ""]]);
     });
 
-    it("Handles missing attribute name after an attribute ", () => {
-        equal(parse(" a \t\n\f =>"), [
+    test("Handles missing attribute name after an attribute ", () => {
+        assert.deepEqual(parse(" a \t\n\f =>"), [
             [State.AfterAttributeName, "a", ""],
             [State.BeforeAttributeValue, "a", ""],
         ]);
     });
 
-    it("Handles named escapes in single quoted value", () => {
-        equal(parse("a='&amp;' b='&amp' c='&ampoops' />"), [
+    test("Handles named escapes in single quoted value", () => {
+        assert.deepEqual(parse("a='&amp;' b='&amp' c='&ampoops' />"), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "&"],
             [State.BeforeAttributeValue, "b", ""],
@@ -155,145 +156,145 @@ describe("HtmlAttributeParser", () => {
         ]);
     });
 
-    it("Handles a null character in a single quoted attribute value", () => {
-        equal(parse(" a='\0' >"), [
+    test("Handles a null character in a single quoted attribute value", () => {
+        assert.deepEqual(parse(" a='\0' >"), [
             [State.BeforeAttributeValue, "a", ""],
             [State.BeforeAttributeName, "a", "\ufffd"],
         ]);
     });
 
-    it("Handles an unterminated single quoted attribute value", () => {
-        equal(parse(" a='x"), [[State.BeforeAttributeValue, "a", ""]]);
+    test("Handles an unterminated single quoted attribute value", () => {
+        assert.deepEqual(parse(" a='x"), [[State.BeforeAttributeValue, "a", ""]]);
     });
 
-    it("Properly terminates unquoted attributes", () => {
-        equal(parseAttrsToObject(" a=a\t b=b\n c=c\f"), {
+    test("Properly terminates unquoted attributes", () => {
+        assert.deepEqual(parseAttrsToObject(" a=a\t b=b\n c=c\f"), {
             a: "a",
             b: "b",
             c: "c",
         });
     });
 
-    it("Handles character references in unquoted attributes", () => {
-        equal(parseAttrsToObject(" a=&amp;a b=&amp c=&ampoops >"), {
+    test("Handles character references in unquoted attributes", () => {
+        assert.deepEqual(parseAttrsToObject(" a=&amp;a b=&amp c=&ampoops >"), {
             a: "&a",
             b: "&",
             c: "&ampoops",
         });
     });
 
-    it("Handles more unquoted attribute cases", () => {
-        equal(parseAttrsToObject(" a=a>"), {
+    test("Handles more unquoted attribute cases", () => {
+        assert.deepEqual(parseAttrsToObject(" a=a>"), {
             a: "a",
         });
 
-        equal(parseAttrsToObject(" a=\0x>"), {
+        assert.deepEqual(parseAttrsToObject(" a=\0x>"), {
             a: "\ufffdx",
         });
 
-        equal(parseAttrsToObject(" a=a\"'<=`>"), {
+        assert.deepEqual(parseAttrsToObject(" a=a\"'<=`>"), {
             a: "a\"'<=`",
         });
 
-        equal(parseAttrsToObject(" a=a"), {
+        assert.deepEqual(parseAttrsToObject(" a=a"), {
             a: "a",
         });
     });
 
-    it("Handles characters after a quoted attribute", () => {
-        equal(parseAttrsToObject(" a='a'\tb='b'\nc='c'\fd='d'>"), {
+    test("Handles characters after a quoted attribute", () => {
+        assert.deepEqual(parseAttrsToObject(" a='a'\tb='b'\nc='c'\fd='d'>"), {
             a: "a",
             b: "b",
             c: "c",
             d: "d",
         });
 
-        equal(parseAttrsToObject(" a='a'/"), {
+        assert.deepEqual(parseAttrsToObject(" a='a'/"), {
             a: "a",
         });
 
-        equal(parseAttrsToObject(" a='a'"), {
+        assert.deepEqual(parseAttrsToObject(" a='a'"), {
             a: "a",
         });
 
-        equal(parseAttrsToObject(" a='a'b='b' "), {
+        assert.deepEqual(parseAttrsToObject(" a='a'b='b' "), {
             a: "a",
             b: "b",
         });
     });
 
-    it("Handles simple numeric character references", () => {
-        equal(parseAttrsToObject("a=&#97; b=&#x5A; c=&#X5a;"), {
+    test("Handles simple numeric character references", () => {
+        assert.deepEqual(parseAttrsToObject("a=&#97; b=&#x5A; c=&#X5a;"), {
             a: "a",
             b: "Z",
             c: "Z",
         });
     });
 
-    it("Handles an invalid character reference", () => {
-        equal(parseAttrsToObject("a=&&#97;"), {
+    test("Handles an invalid character reference", () => {
+        assert.deepEqual(parseAttrsToObject("a=&&#97;"), {
             a: "&a",
         });
     });
 
-    it("Handles an invalid decimal character reference start", () => {
-        equal(parseAttrsToObject("a=&#;"), {
+    test("Handles an invalid decimal character reference start", () => {
+        assert.deepEqual(parseAttrsToObject("a=&#;"), {
             a: "&#;",
         });
     });
 
-    it("Handles an invalid hex character reference", () => {
-        equal(parseAttrsToObject("a=&#x;"), {
+    test("Handles an invalid hex character reference", () => {
+        assert.deepEqual(parseAttrsToObject("a=&#x;"), {
             a: "&#x;",
         });
 
-        equal(parseAttrsToObject("a=&#x5A>"), {
+        assert.deepEqual(parseAttrsToObject("a=&#x5A>"), {
             a: "Z",
         });
     });
 
-    it("Handles an ambiguous ampersand without a trailing alphanumeric", () => {
-        equal(parseAttrsToObject("a=&a"), {
+    test("Handles an ambiguous ampersand without a trailing alphanumeric", () => {
+        assert.deepEqual(parseAttrsToObject("a=&a"), {
             a: "&a",
         });
     });
 
-    it("Handles an invalid decimal character reference end", () => {
-        equal(parseAttrsToObject("a=&#97>"), {
+    test("Handles an invalid decimal character reference end", () => {
+        assert.deepEqual(parseAttrsToObject("a=&#97>"), {
             a: "a",
         });
     });
 
-    it("Handles invalid characters in numeric character references", () => {
-        equal(parseAttrsToObject("a='nul:&#0;x'>"), {
+    test("Handles invalid characters in numeric character references", () => {
+        assert.deepEqual(parseAttrsToObject("a='nul:&#0;x'>"), {
             a: "nul:\ufffdx",
         });
-        equal(parseAttrsToObject("a='rng:&#x11ffff;x'>"), {
+        assert.deepEqual(parseAttrsToObject("a='rng:&#x11ffff;x'>"), {
             a: "rng:\ufffdx",
         });
-        equal(parseAttrsToObject("a='leading surrogate:&#xd801;x'>"), {
+        assert.deepEqual(parseAttrsToObject("a='leading surrogate:&#xd801;x'>"), {
             a: "leading surrogate:\ufffdx",
         });
-        equal(parseAttrsToObject("a='trailing surrogate:&#xdc01;x'>"), {
+        assert.deepEqual(parseAttrsToObject("a='trailing surrogate:&#xdc01;x'>"), {
             a: "trailing surrogate:\ufffdx",
         });
     });
 });
 
 describe("createNormalizedUrl", () => {
-    it("Permits simple names", () => {
-        equal(createNormalizedUrl("Aa.1.test"), "Aa.1.test");
+    test("Permits simple names", () => {
+        assert.deepEqual(createNormalizedUrl("Aa.1.test"), "Aa.1.test");
     });
 
-    it("Permits Chinese characters", () => {
-        equal(createNormalizedUrl("文档"), "文档");
+    test("Permits Chinese characters", () => {
+        assert.deepEqual(createNormalizedUrl("文档"), "文档");
     });
 
-    it("Permits Emoji characters", () => {
-        equal(createNormalizedUrl("🐌 Foo 🪐.md"), "🐌_Foo_🪐.md");
+    test("Permits Emoji characters", () => {
+        assert.deepEqual(createNormalizedUrl("🐌 Foo 🪐.md"), "🐌_Foo_🪐.md");
     });
 
-    it("Permits UTF8 characters", () => {
-        equal(createNormalizedUrl("◉ bar⚐.md"), "◉_bar⚐.md");
+    test("Permits UTF8 characters", () => {
+        assert.deepEqual(createNormalizedUrl("◉ bar⚐.md"), "◉_bar⚐.md");
     });
 });

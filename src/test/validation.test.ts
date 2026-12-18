@@ -1,4 +1,5 @@
-import { ok } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "./setup.js";
 import { join } from "path";
 import { validateDocumentation } from "../lib/validation/documentation.js";
 import { validateExports } from "../lib/validation/exports.js";
@@ -40,7 +41,7 @@ describe("validateExports", () => {
             join(fileURLToPath(import.meta.url), "../converter2/validation", file),
         );
 
-        ok(sourceFile, "Specified source file does not exist.");
+        assert(sourceFile, "Specified source file does not exist.");
 
         const project = app.converter.convert([
             {
@@ -56,61 +57,61 @@ describe("validateExports", () => {
         logger.expectNoOtherMessages();
     }
 
-    it("Should warn if a variable type is missing", () => {
+    test("Should warn if a variable type is missing", () => {
         expectWarning("Foo", "variable.ts", "foo");
     });
 
-    it("Should warn if a type parameter clause is missing", () => {
+    test("Should warn if a type parameter clause is missing", () => {
         expectWarning("Foo", "typeParameter.ts", "Bar.T");
     });
 
-    it("Should warn if an index signature type is missing", () => {
+    test("Should warn if an index signature type is missing", () => {
         expectWarning("Bar", "indexSignature.ts", "Foo.__index");
     });
 
-    it("Should warn within object types", () => {
+    test("Should warn within object types", () => {
         expectWarning("Foo", "object.ts", "x.__type.foo");
     });
 
-    it("Should warn if a get signature type is missing", () => {
+    test("Should warn if a get signature type is missing", () => {
         expectWarning("Bar", "getSignature.ts", "Foo.foo");
     });
 
-    it("Should warn if a set signature type is missing", () => {
+    test("Should warn if a set signature type is missing", () => {
         expectWarning("Bar", "setSignature.ts", "Foo.foo._value");
     });
 
-    it("Should warn if an implemented type is missing", () => {
+    test("Should warn if an implemented type is missing", () => {
         expectWarning("Bar", "implemented.ts", "Foo");
     });
 
-    it("Should warn if a parameter type is missing", () => {
+    test("Should warn if a parameter type is missing", () => {
         expectWarning("Bar", "parameter.ts", "Foo.x");
     });
 
-    it("Should warn if a return type is missing", () => {
+    test("Should warn if a return type is missing", () => {
         expectWarning("Bar", "return.ts", "foo");
     });
 
-    it("Should allow filtering warnings by file name", () => {
+    test("Should allow filtering warnings by file name", () => {
         expectNoWarning("variable.ts", ["variable.ts:Foo"]);
         expectNoWarning("variable.ts", ["validation/variable.ts:Foo"]);
         expectNoWarning("variable.ts", ["Foo"]);
     });
 
-    it("Should not apply warnings filtered by file name to other files", () => {
+    test("Should not apply warnings filtered by file name to other files", () => {
         expectWarning("Foo", "variable.ts", "foo", ["notVariable.ts:Foo"]);
     });
 
-    it("Should not produce warnings for types originating in node_modules", () => {
+    test("Should not produce warnings for types originating in node_modules", () => {
         expectNoWarning("externalType.ts");
     });
 
-    it("Should not warn if namespaced name is given to intentionallyNotExported", () => {
+    test("Should not warn if namespaced name is given to intentionallyNotExported", () => {
         expectNoWarning("namespace.ts", ["Bar.Baz"]);
     });
 
-    it("Should warn if intentionallyNotExported contains unused values", () => {
+    test("Should warn if intentionallyNotExported contains unused values", () => {
         const app = getConverter2App();
         const program = getConverter2Program();
         const sourceFile = program.getSourceFile(
@@ -120,7 +121,7 @@ describe("validateExports", () => {
             ),
         );
 
-        ok(sourceFile, "Specified source file does not exist.");
+        assert(sourceFile, "Specified source file does not exist.");
 
         const project = app.converter.convert([
             {
@@ -140,7 +141,7 @@ describe("validateExports", () => {
 });
 
 describe("validateDocumentation", () => {
-    it("Should correctly handle functions", () => {
+    test("Should correctly handle functions", () => {
         const project = convertValidationFile("function.ts");
         const logger = new TestLogger();
         validateDocumentation(project, logger, ["Function"], [], ["typedoc"]);
@@ -151,7 +152,7 @@ describe("validateDocumentation", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should correctly handle accessors", () => {
+    test("Should correctly handle accessors", () => {
         const project = convertValidationFile("getSignature.ts");
         const logger = new TestLogger();
         validateDocumentation(project, logger, ["Accessor"], [], ["typedoc"]);
@@ -162,7 +163,7 @@ describe("validateDocumentation", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should correctly handle constructors", () => {
+    test("Should correctly handle constructors", () => {
         const project = convertValidationFile("class.ts");
         const logger = new TestLogger();
         validateDocumentation(project, logger, ["Constructor"], [], ["typedoc"]);
@@ -173,7 +174,7 @@ describe("validateDocumentation", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should correctly handle interfaces", () => {
+    test("Should correctly handle interfaces", () => {
         const project = convertValidationFile("interface.ts");
         const logger = new TestLogger();
         validateDocumentation(project, logger, ["Method"], [], ["typedoc"]);
@@ -184,7 +185,7 @@ describe("validateDocumentation", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should correctly handle callback parameters", () => {
+    test("Should correctly handle callback parameters", () => {
         const project = convertValidationFile("callbackParameters.ts");
         const logger = new TestLogger();
         validateDocumentation(project, logger, ["Parameter", "Property"], [], ["typedoc"]);
@@ -192,7 +193,7 @@ describe("validateDocumentation", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("#2863 supports intentionallyNotDocumented", () => {
+    test("#2863 supports intentionallyNotDocumented", () => {
         const project = convertValidationFile("intentionallyNotDocumented.ts");
 
         const logger = new TestLogger();
@@ -213,7 +214,7 @@ describe("validateDocumentation", () => {
 });
 
 describe("validateMergeModuleWith", () => {
-    it("Should warn if the project has a @mergeModuleWith tag", () => {
+    test("Should warn if the project has a @mergeModuleWith tag", () => {
         const project = convertValidationFile("unusedMergeModuleWith.ts");
 
         const logger = new TestLogger();
@@ -224,7 +225,7 @@ describe("validateMergeModuleWith", () => {
         );
     });
 
-    it("Should warn if the project's module has a @mergeModuleWith tag", () => {
+    test("Should warn if the project's module has a @mergeModuleWith tag", () => {
         const project = convertValidationFile("unusedMergeModuleWith.ts", "return.ts");
 
         const logger = new TestLogger();
@@ -237,7 +238,7 @@ describe("validateMergeModuleWith", () => {
 });
 
 describe("validateFilePaths", () => {
-    it("Should warn if a registered path is a directory", () => {
+    test("Should warn if a registered path is a directory", () => {
         const project = convertValidationFile("variable.ts");
         // Register a directory path (the converter2 directory itself) without a reflection association
         const dirPath = normalizePath(
@@ -253,7 +254,7 @@ describe("validateFilePaths", () => {
         );
     });
 
-    it("Should not warn for registered files", () => {
+    test("Should not warn for registered files", () => {
         const project = convertValidationFile("variable.ts");
         const filePath = normalizePath(
             join(fileURLToPath(import.meta.url), "../converter2/validation/variable.ts"),
@@ -266,7 +267,7 @@ describe("validateFilePaths", () => {
         logger.expectNoOtherMessages();
     });
 
-    it("Should not warn for directories with a reflection association", () => {
+    test("Should not warn for directories with a reflection association", () => {
         const project = convertValidationFile("variable.ts");
         const dirPath = normalizePath(
             join(fileURLToPath(import.meta.url), "../converter2"),

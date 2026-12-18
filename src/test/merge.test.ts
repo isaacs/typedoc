@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal, ok } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "./setup.js";
 import { join } from "path";
 import { Application, EntryPointStrategy, normalizePath, ReferenceType } from "../lib/index.js";
 import { getConverterBase } from "./programs.js";
@@ -8,7 +9,7 @@ import { query } from "./utils.js";
 const base = getConverterBase();
 
 describe("Merging projects", () => {
-    it("Handles multiple projects", async () => {
+    test("Handles multiple projects", async () => {
         const app = await Application.bootstrap({
             entryPointStrategy: EntryPointStrategy.Merge,
             entryPoints: [
@@ -24,22 +25,22 @@ describe("Merging projects", () => {
         const project = await app.convert();
         logger.expectNoOtherMessages();
 
-        equal(project?.name, "typedoc");
-        equal(
-            project.children?.map((c) => c.name),
+        assert.deepEqual(project?.name, "typedoc");
+        assert.deepEqual(
+            project!.children?.map((c) => c.name),
             ["alias", "class"],
         );
 
-        const crossRef = query(project, "alias.MergedCrossReference");
-        const testClass = query(project, "class.class.TestClass");
-        ok(crossRef.type instanceof ReferenceType);
+        const crossRef = query(project!, "alias.MergedCrossReference");
+        const testClass = query(project!, "class.class.TestClass");
+        assert(crossRef.type instanceof ReferenceType);
 
-        ok(
+        assert(
             testClass === crossRef.type.reflection,
             "Cross project reference did not work",
         );
         const link = crossRef.comment?.summary[0];
-        equal(link?.kind, "inline-tag" as const);
-        equal(link.target, testClass, "Cross project link did not work");
+        assert(link?.kind === "inline-tag");
+        assert.deepEqual(link.target, testClass, "Cross project link did not work");
     });
 });

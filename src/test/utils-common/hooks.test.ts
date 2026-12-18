@@ -1,38 +1,39 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { EventHooks } from "#utils";
 
 describe("EventHooks", () => {
-    it("Works in simple cases", () => {
+    test("Works in simple cases", () => {
         const emitter = new EventHooks<{ a: [] }, void>();
 
         let calls = 0;
         emitter.on("a", () => {
             calls++;
         });
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.emit("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
         emitter.emit("a");
-        equal(calls, 2);
+        assert.deepEqual(calls, 2);
     });
 
-    it("Works with once", () => {
+    test("Works with once", () => {
         const emitter = new EventHooks<{ a: [] }, void>();
 
         let calls = 0;
         emitter.once("a", () => {
             calls++;
         });
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.emit("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
         emitter.emit("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
     });
 
-    it("Allows removing listeners", () => {
+    test("Allows removing listeners", () => {
         const emitter = new EventHooks<{ a: [] }, void>();
 
         let calls = 0;
@@ -41,13 +42,13 @@ describe("EventHooks", () => {
         };
         emitter.once("a", listener);
         emitter.off("a", listener);
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.emit("a");
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
     });
 
-    it("Works correctly with missing listeners", () => {
+    test("Works correctly with missing listeners", () => {
         const emitter = new EventHooks<{ a: [] }, void>();
 
         let calls = 0;
@@ -60,10 +61,10 @@ describe("EventHooks", () => {
         emitter.off("a", listener);
 
         emitter.emit("a");
-        equal(calls, 1);
+        assert.deepEqual(calls, 1);
     });
 
-    it("Works if a listener is removed while emitting", () => {
+    test("Works if a listener is removed while emitting", () => {
         const emitter = new EventHooks<{ a: [] }, void>();
 
         let calls = 0;
@@ -74,42 +75,42 @@ describe("EventHooks", () => {
         emitter.on("a", () => {
             calls++;
         });
-        equal(calls, 0);
+        assert.deepEqual(calls, 0);
 
         emitter.emit("a");
-        equal(calls, 2);
+        assert.deepEqual(calls, 2);
         emitter.emit("a");
-        equal(calls, 3);
+        assert.deepEqual(calls, 3);
     });
 
-    it("Collects the results of listeners", () => {
+    test("Collects the results of listeners", () => {
         const emitter = new EventHooks<{ a: [] }, number>();
 
         emitter.on("a", () => 1);
         emitter.on("a", () => 2);
 
-        equal(emitter.emit("a"), [1, 2]);
+        assert.deepEqual(emitter.emit("a"), [1, 2]);
     });
 
-    it("Calls listeners according to their order", () => {
+    test("Calls listeners according to their order", () => {
         const emitter = new EventHooks<{ a: [] }, number>();
 
         emitter.on("a", () => 1, 100);
         emitter.on("a", () => 2);
 
-        equal(emitter.emit("a"), [2, 1]);
+        assert.deepEqual(emitter.emit("a"), [2, 1]);
     });
 
-    it("Has a working momento mechanism", () => {
+    test("Has a working momento mechanism", () => {
         const emitter = new EventHooks<{ a: [] }, number>();
 
         emitter.on("a", () => 1);
         const momento = emitter.saveMomento();
         emitter.on("a", () => 2);
 
-        equal(emitter.emit("a"), [1, 2]);
+        assert.deepEqual(emitter.emit("a"), [1, 2]);
 
         emitter.restoreMomento(momento);
-        equal(emitter.emit("a"), [1]);
+        assert.deepEqual(emitter.emit("a"), [1]);
     });
 });

@@ -1,4 +1,5 @@
-import { equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import {
     ArrayType,
     ConditionalType,
@@ -78,23 +79,23 @@ export function renderType(type: SomeType, maxWidth = 80, startWidth = 0) {
 }
 
 describe("Formatter", () => {
-    it("Handles a literal type", () => {
+    test("Handles a literal type", () => {
         const literal = new LiteralType(123);
         const text = renderElementToText(renderType(literal));
-        equal(text, "123");
+        assert.equal(text, "123");
     });
 
-    it("Handles a conditional type", () => {
+    test("Handles a conditional type", () => {
         const [a, b, c, d] = ["a", "b", "c", "d"].map(
             (x) => new LiteralType(x),
         );
         const cond = new ConditionalType(a, b, c, d);
 
         const text = renderElementToText(renderType(cond));
-        equal(text, `"a" extends "b" ? "c" : "d"`);
+        assert.equal(text, `"a" extends "b" ? "c" : "d"`);
 
         const wrappedText = renderElementToText(renderType(cond, 10));
-        equal(
+        assert.equal(
             wrappedText,
             dedent(`
             "a" extends "b"
@@ -104,18 +105,18 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles an indexed access type", () => {
+    test("Handles an indexed access type", () => {
         const [a, b] = ["object", "index"].map((x) => new LiteralType(x));
         const type = new IndexedAccessType(a, b);
 
         const text = renderElementToText(renderType(type));
-        equal(text, `"object"["index"]`);
+        assert.equal(text, `"object"["index"]`);
 
         const wrappedText = renderElementToText(renderType(type, 2));
-        equal(wrappedText, `"object"["index"]`);
+        assert.equal(wrappedText, `"object"["index"]`);
     });
 
-    it("Handles a simple inferred type", () => {
+    test("Handles a simple inferred type", () => {
         const [a, _b, c, d] = ["a", "b", "c", "d"].map(
             (x) => new LiteralType(x),
         );
@@ -123,10 +124,10 @@ describe("Formatter", () => {
         const type = new ConditionalType(a, inferred, c, d);
 
         const text = renderElementToText(renderType(type));
-        equal(text, `"a" extends infer U ? "c" : "d"`);
+        assert.equal(text, `"a" extends infer U ? "c" : "d"`);
     });
 
-    it("Handles a complex inferred type", () => {
+    test("Handles a complex inferred type", () => {
         const [a, b, c, d] = ["a", "b", "c", "d"].map(
             (x) => new LiteralType(x),
         );
@@ -134,10 +135,10 @@ describe("Formatter", () => {
         const type = new ConditionalType(a, inferred, c, d);
 
         const text = renderElementToText(renderType(type));
-        equal(text, `"a" extends infer U extends "b" ? "c" : "d"`);
+        assert.equal(text, `"a" extends infer U extends "b" ? "c" : "d"`);
 
         const wrappedText = renderElementToText(renderType(type, 2));
-        equal(
+        assert.equal(
             wrappedText,
             dedent(`
             "a" extends infer U extends
@@ -148,31 +149,31 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles intersection types", () => {
+    test("Handles intersection types", () => {
         const types = ["a", "b", "c", "d"].map((x) => new LiteralType(x));
         const type = new IntersectionType(types);
 
         const text = renderElementToText(renderType(type));
-        equal(text, `"a" & "b" & "c" & "d"`);
+        assert.equal(text, `"a" & "b" & "c" & "d"`);
     });
 
-    it("Handles intrinsic types", () => {
+    test("Handles intrinsic types", () => {
         const type = new IntrinsicType("string");
         const text = renderElementToText(renderType(type));
-        equal(text, `string`);
+        assert.equal(text, `string`);
     });
 
-    it("Handles mapped types", () => {
+    test("Handles mapped types", () => {
         const [a, b, c, d] = ["a", "b", "c", "d"].map(
             (x) => new LiteralType(x),
         );
         const type = new MappedType("K", a, new UnionType([c, d]), "+", "-", b);
 
         const text = renderElementToText(renderType(type));
-        equal(text, `{ readonly [K in "a" as "b"]-?: "c" | "d" }`);
+        assert.equal(text, `{ readonly [K in "a" as "b"]-?: "c" | "d" }`);
 
         const text2 = renderElementToText(renderType(type, 50, 8));
-        equal(
+        assert.equal(
             text2,
             dedent(`
                 {
@@ -182,7 +183,7 @@ describe("Formatter", () => {
         );
 
         const text3 = renderElementToText(renderType(type, 40, 8));
-        equal(
+        assert.equal(
             text3,
             dedent(`
                 {
@@ -194,27 +195,27 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles named tuple members", () => {
+    test("Handles named tuple members", () => {
         const type = new NamedTupleMember("a", false, new LiteralType(123));
 
         const text = renderElementToText(renderType(type));
-        equal(text, `a: 123`);
+        assert.equal(text, `a: 123`);
 
         const type2 = new NamedTupleMember("a", true, new LiteralType(123));
         const text2 = renderElementToText(renderType(type2));
-        equal(text2, `a?: 123`);
+        assert.equal(text2, `a?: 123`);
     });
 
-    it("Handles optional types", () => {
+    test("Handles optional types", () => {
         const type = new OptionalType(new LiteralType(123));
         const text = renderElementToText(renderType(type));
-        equal(text, `123?`);
+        assert.equal(text, `123?`);
     });
 
-    it("Handles predicate types", () => {
+    test("Handles predicate types", () => {
         const type = new PredicateType("x", true);
         const text = renderElementToText(renderType(type));
-        equal(text, `asserts x`);
+        assert.equal(text, `asserts x`);
 
         const type2 = new PredicateType(
             "x",
@@ -222,26 +223,26 @@ describe("Formatter", () => {
             new IntrinsicType("string"),
         );
         const text2 = renderElementToText(renderType(type2));
-        equal(text2, `x is string`);
+        assert.equal(text2, `x is string`);
     });
 
-    it("Handles query types", () => {
+    test("Handles query types", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const type = new QueryType(
             ReferenceType.createBrokenReference("x", project, undefined),
         );
         const text = renderElementToText(renderType(type));
-        equal(text, `typeof x`);
+        assert.equal(text, `typeof x`);
     });
 
-    it("Handles a simple reference type", () => {
+    test("Handles a simple reference type", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const type = ReferenceType.createBrokenReference("x", project, undefined);
         const text = renderElementToText(renderType(type));
-        equal(text, `x`);
+        assert.equal(text, `x`);
     });
 
-    it("Handles a resolved reference type", () => {
+    test("Handles a resolved reference type", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const ns = new DeclarationReflection(
             "ns",
@@ -268,30 +269,30 @@ describe("Formatter", () => {
             project,
         );
         const text = renderElementToText(renderType(type));
-        equal(text, `ns.target`);
+        assert.equal(text, `ns.target`);
 
         target.kind = ReflectionKind.TypeParameter;
         const text2 = renderElementToText(renderType(type));
-        equal(text2, `target`);
+        assert.equal(text2, `target`);
     });
 
-    it("Handles a reference type pointing to an external url", () => {
+    test("Handles a reference type pointing to an external url", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const type = ReferenceType.createBrokenReference("x", project, undefined);
         type.externalUrl = "https://example.com";
         const text = renderElementToText(renderType(type));
-        equal(text, `x`);
+        assert.equal(text, `x`);
     });
 
-    it("Handles a reference type targeting a type parameter", () => {
+    test("Handles a reference type targeting a type parameter", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const type = ReferenceType.createBrokenReference("x", project, undefined);
         type.refersToTypeParameter = true;
         const text = renderElementToText(renderType(type));
-        equal(text, `x`);
+        assert.equal(text, `x`);
     });
 
-    it("Handles a reference type with type arguments", () => {
+    test("Handles a reference type with type arguments", () => {
         const project = new ProjectReflection("", new FileRegistry());
         const type = ReferenceType.createBrokenReference("x", project, undefined);
         type.typeArguments = [
@@ -300,10 +301,10 @@ describe("Formatter", () => {
             new LiteralType(789),
         ];
         const text = renderElementToText(renderType(type));
-        equal(text, `x<123, 456, 789>`);
+        assert.equal(text, `x<123, 456, 789>`);
 
         const text2 = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             text2,
             dedent(`
                 x<
@@ -315,7 +316,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles an index signature reflection type", () => {
+    test("Handles an index signature reflection type", () => {
         const decl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -337,10 +338,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(decl);
         const text = renderElementToText(renderType(type));
-        equal(text, `{ [x: number]: string }`);
+        assert.equal(text, `{ [x: number]: string }`);
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
                 {
@@ -350,7 +351,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles single signature callback reflection types", () => {
+    test("Handles single signature callback reflection types", () => {
         const decl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -373,10 +374,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(decl);
         const text = renderElementToText(renderType(type));
-        equal(text, `(x?: string, ...y: number) => "str"`);
+        assert.equal(text, `(x?: string, ...y: number) => "str"`);
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
             (
@@ -387,7 +388,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles abstract construct signature", () => {
+    test("Handles abstract construct signature", () => {
         const decl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -403,10 +404,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(decl);
         const text = renderElementToText(renderType(type));
-        equal(text, `abstract new () => Number`);
+        assert.equal(text, `abstract new () => Number`);
     });
 
-    it("Handles multiple signature callback reflection types", () => {
+    test("Handles multiple signature callback reflection types", () => {
         const decl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -427,13 +428,13 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(decl);
         const text = renderElementToText(renderType(type, 1000, 0));
-        equal(
+        assert.equal(
             text,
             `{ (x: string, y: number): "str"; (x: string, y: number): "str" }`,
         );
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
             {
@@ -450,7 +451,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles type parameters on signatures", () => {
+    test("Handles type parameters on signatures", () => {
         const decl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -471,10 +472,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(decl);
         const text = renderElementToText(renderType(type));
-        equal(text, `<const a extends string, in out b, c = string>() => any`);
+        assert.equal(text, `<const a extends string, in out b, c = string>() => any`);
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
                 <
@@ -487,7 +488,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles simple object types", () => {
+    test("Handles simple object types", () => {
         const refl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -519,13 +520,13 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(refl);
         const text = renderElementToText(renderType(type));
-        equal(
+        assert.equal(
             text,
             "{ a: string; get b(): string; set b(value: string | number): void }",
         );
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
                 {
@@ -541,7 +542,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles get/set only properties", () => {
+    test("Handles get/set only properties", () => {
         const refl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -572,10 +573,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(refl);
         const text = renderElementToText(renderType(type));
-        equal(text, "{ get a(): string; set b(value: string | number): void }");
+        assert.equal(text, "{ get a(): string; set b(value: string | number): void }");
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
                 {
@@ -590,7 +591,7 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles callable members", () => {
+    test("Handles callable members", () => {
         const refl = new DeclarationReflection(
             "__type",
             ReflectionKind.TypeLiteral,
@@ -607,10 +608,10 @@ describe("Formatter", () => {
 
         const type = new ReflectionType(refl);
         const text = renderElementToText(renderType(type));
-        equal(text, "{ a(): string; a(): string }");
+        assert.equal(text, "{ a(): string; a(): string }");
 
         const textWrap = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             textWrap,
             dedent(`
                 {
@@ -621,29 +622,29 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles rest types", () => {
+    test("Handles rest types", () => {
         const type = new RestType(new LiteralType("x"));
         const text = renderElementToText(renderType(type));
-        equal(text, `..."x"`);
+        assert.equal(text, `..."x"`);
     });
 
-    it("Handles template literal types", () => {
+    test("Handles template literal types", () => {
         const type = new TemplateLiteralType("head", [
             [new LiteralType(123), "more"],
             [new LiteralType(2), ""],
         ]);
         const text = renderElementToText(renderType(type));
-        equal(text, "`head${123}more${2}`");
+        assert.equal(text, "`head${123}more${2}`");
     });
 
-    it("Handles tuple types", () => {
+    test("Handles tuple types", () => {
         const types = Array.from({ length: 5 }, (_, i) => new LiteralType(i));
         const type = new TupleType(types);
         const text = renderElementToText(renderType(type));
-        equal(text, `[0, 1, 2, 3, 4]`);
+        assert.equal(text, `[0, 1, 2, 3, 4]`);
 
         const text2 = renderElementToText(renderType(type, 0));
-        equal(
+        assert.equal(
             text2,
             dedent(`
             [
@@ -657,32 +658,32 @@ describe("Formatter", () => {
         );
     });
 
-    it("Handles type operator types", () => {
+    test("Handles type operator types", () => {
         const type = new TypeOperatorType(new LiteralType(123), "keyof");
         const text = renderElementToText(renderType(type));
-        equal(text, `keyof 123`);
+        assert.equal(text, `keyof 123`);
     });
 
-    it("Handles a union type", () => {
+    test("Handles a union type", () => {
         const lit = new LiteralType(123);
         const union = new UnionType([lit, lit, lit, lit, lit]);
         const text = renderElementToText(renderType(union));
-        equal(text, "123 | 123 | 123 | 123 | 123");
+        assert.equal(text, "123 | 123 | 123 | 123 | 123");
 
         const wrappedText = renderElementToText(renderType(union, 10));
-        equal(
+        assert.equal(
             wrappedText,
             `\n    | ${union.types.map((t) => t.toString()).join("\n    | ")}`,
         );
     });
 
-    it("Handles unknown types", () => {
+    test("Handles unknown types", () => {
         const type = new UnknownType("a | <b");
         const text = renderElementToText(renderType(type));
-        equal(text, "a | <b");
+        assert.equal(text, "a | <b");
     });
 
-    it("Adds parenthesis when required", () => {
+    test("Adds parenthesis when required", () => {
         const [a, b, c, d] = Array.from(
             { length: 4 },
             (_, i) => new LiteralType(i),
@@ -693,10 +694,10 @@ describe("Formatter", () => {
         ]);
 
         const text = renderElementToText(renderType(type));
-        equal(text, "(0 | 1) & (2 | 3)");
+        assert.equal(text, "(0 | 1) & (2 | 3)");
     });
 
-    it("Adds parenthesis for functions inside an array, #2892", () => {
+    test("Adds parenthesis for functions inside an array, #2892", () => {
         const decl = new DeclarationReflection("__type", ReflectionKind.TypeLiteral);
         decl.signatures = [new SignatureReflection("__call", ReflectionKind.CallSignature, decl)];
         decl.signatures[0].type = new IntrinsicType("number");
@@ -704,10 +705,10 @@ describe("Formatter", () => {
         const type = new ArrayType(fnType);
 
         const text = renderElementToText(renderType(type));
-        equal(text, "(() => number)[]");
+        assert.equal(text, "(() => number)[]");
     });
 
-    it("Adds parenthesis for functions inside a union, #2892", () => {
+    test("Adds parenthesis for functions inside a union, #2892", () => {
         const decl = new DeclarationReflection("__type", ReflectionKind.TypeLiteral);
         decl.signatures = [new SignatureReflection("__call", ReflectionKind.CallSignature, decl)];
         decl.signatures[0].type = new IntrinsicType("number");
@@ -715,6 +716,6 @@ describe("Formatter", () => {
         const type = new UnionType([fnType, new IntrinsicType("string")]);
 
         const text = renderElementToText(renderType(type));
-        equal(text, "(() => number) | string");
+        assert.equal(text, "(() => number) | string");
     });
 });

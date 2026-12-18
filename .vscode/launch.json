@@ -5,21 +5,6 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "args": [
-                "--import=tsx",
-                "--timeout",
-                "0",
-                "--config",
-                "${workspaceFolder}/.config/mocha.fast.json"
-            ],
-            "internalConsoleOptions": "openOnSessionStart",
-            "name": "Debug Tests",
-            "program": "${workspaceFolder}/node_modules/mocha/bin/mocha.js",
-            "request": "launch",
-            "skipFiles": ["<node_internals>/**"],
-            "type": "node"
-        },
-        {
             "name": "Attach",
             "port": 9229,
             "request": "attach",

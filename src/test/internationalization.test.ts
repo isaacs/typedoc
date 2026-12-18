@@ -1,4 +1,5 @@
-import { deepEqual as equal, ok } from "assert/strict";
+import { afterEach, assert, beforeEach, describe, test } from "ubqtest";
+import "./setup.js";
 import { readdirSync } from "fs";
 import { join } from "path";
 import translatable from "../lib/internationalization/locales/en.js";
@@ -23,52 +24,52 @@ describe("Internationalization", () => {
     });
     afterEach(() => inter.setLocale("en"));
 
-    it("Supports getting the list of supported languages", () => {
+    test("Supports getting the list of supported languages", () => {
         const langs = inter.getSupportedLanguages();
-        ok(langs.includes("en"));
-        ok(langs.includes("ko"));
-        ok(langs.includes("ja"));
-        ok(langs.includes("de"));
+        assert(langs.includes("en"));
+        assert(langs.includes("ko"));
+        assert(langs.includes("ja"));
+        assert(langs.includes("de"));
     });
 
-    it("Supports translating without placeholders", () => {
-        equal(
+    test("Supports translating without placeholders", () => {
+        assert.deepEqual<unknown>(
             i18n.no_entry_points_to_merge(),
             "No entry points provided to merge",
         );
         inter.setLocale("zh");
-        equal(i18n.no_entry_points_to_merge(), "没有提供合并的入口点");
+        assert.deepEqual<unknown>(i18n.no_entry_points_to_merge(), "没有提供合并的入口点");
     });
 
-    it("Supports translating with placeholders", () => {
-        equal(i18n.loaded_plugin_0("X"), "Loaded plugin X");
+    test("Supports translating with placeholders", () => {
+        assert.deepEqual<unknown>(i18n.loaded_plugin_0("X"), "Loaded plugin X");
         inter.setLocale("zh");
-        equal(i18n.loaded_plugin_0("X"), "已加载插件 X");
+        assert.deepEqual<unknown>(i18n.loaded_plugin_0("X"), "已加载插件 X");
     });
 
-    it("Handles locales which do not exist", () => {
-        equal(i18n.loaded_plugin_0("X"), "Loaded plugin X");
+    test("Handles locales which do not exist", () => {
+        assert.deepEqual<unknown>(i18n.loaded_plugin_0("X"), "Loaded plugin X");
         inter.setLocale("fakeLocale");
-        equal(i18n.loaded_plugin_0("X"), "Loaded plugin X");
+        assert.deepEqual<unknown>(i18n.loaded_plugin_0("X"), "Loaded plugin X");
     });
 
-    it("Supports adding translations for loaded locale", () => {
+    test("Supports adding translations for loaded locale", () => {
         inter.addTranslations("en", { testTranslation: "Test translation" });
         // @ts-expect-error testTranslation isn't a defined translation
-        equal(i18n.testTranslation(), "Test translation");
+        assert.deepEqual(i18n.testTranslation(), "Test translation");
     });
 
-    it("Supports adding translations for not-loaded locale", () => {
+    test("Supports adding translations for not-loaded locale", () => {
         inter.addTranslations("fake", { testTranslation: "Fake translation" });
         inter.setLocale("fake");
         // @ts-expect-error testTranslation isn't a defined translation
-        equal(i18n.testTranslation(), "Fake translation");
+        assert.deepEqual(i18n.testTranslation(), "Fake translation");
     });
 
-    it("Considers translations which have only been added by plugins to be real", () => {
+    test("Considers translations which have only been added by plugins to be real", () => {
         inter.addTranslations("fake", { testTranslation: "Fake translation" });
         const supported = inter.getSupportedLanguages();
-        ok(supported.includes("fake"));
+        assert(supported.includes("fake"));
     });
 });
 
@@ -79,7 +80,7 @@ describe("Locales", () => {
     );
 
     for (const locale of readdirSync(localeRoot)) {
-        it(`${locale} defines a valid locale`, async () => {
+        test(`${locale} defines a valid locale`, async () => {
             const translations = (await import(pathToFileURL(join(localeRoot, locale)).toString())).default as Record<
                 string,
                 string
@@ -92,7 +93,7 @@ describe("Locales", () => {
                 );
 
                 for (const placeholder of translation.matchAll(/\{(\d+?)\}/g)) {
-                    ok(
+                    assert(
                         validPlaceholders.includes(placeholder[1]),
                         `${key} translation references "${placeholder[0]}" which will not be available at runtime.`,
                     );
@@ -105,7 +106,7 @@ describe("Locales", () => {
                     allValidTranslationKeys,
                 ),
             );
-            equal(
+            assert.deepEqual(
                 extraKeys,
                 [],
                 `${locale} defines translations which do not exist in the default locale.`,

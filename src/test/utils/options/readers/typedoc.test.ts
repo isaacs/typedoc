@@ -1,4 +1,5 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, cleanup, describe, test } from "ubqtest";
+import "../../../setup.js";
 import { project as fsProject } from "../../../fs-fixture-builder.js";
 
 import { normalizePath, Options, TypeDocReader } from "#node-utils";
@@ -9,9 +10,9 @@ describe("Options - TypeDocReader", () => {
     const options = new Options();
     options.addReader(new TypeDocReader());
 
-    it("Supports comments in json", async () => {
+    test("Supports comments in json", async () => {
         const project = fsProject("jsonc");
-        after(() => project.rm());
+        cleanup(() => project.rm());
 
         project.addFile("typedoc.json", '//comment\n{"name": "comment"}');
         const logger = new TestLogger();
@@ -22,10 +23,10 @@ describe("Options - TypeDocReader", () => {
         await options.read(logger);
 
         logger.expectNoOtherMessages();
-        equal(options.getValue("name"), "comment");
+        assert.deepEqual(options.getValue("name"), "comment");
     });
 
-    it("Supports extends", async () => {
+    test("Supports extends", async () => {
         const project = fsProject("extends");
         project.addJsonFile("typedoc.json", {
             extends: "./other.json",
@@ -37,17 +38,17 @@ describe("Options - TypeDocReader", () => {
         const logger = new TestLogger();
 
         project.write();
-        after(() => project.rm());
+        cleanup(() => project.rm());
         options.reset();
         options.setValue("options", normalizePath(project.cwd));
         await options.read(logger);
 
         logger.expectNoOtherMessages();
-        equal(options.getValue("name"), "extends");
-        equal(options.getValue("gitRevision"), "master");
+        assert.deepEqual(options.getValue("name"), "extends");
+        assert.deepEqual(options.getValue("gitRevision"), "master");
     });
 
-    it("Supports CommonJS files", async () => {
+    test("Supports CommonJS files", async () => {
         const project = fsProject("js");
         project.addFile("typedoc.cjs", "module.exports = { name: 'js' }");
         const logger = new TestLogger();
@@ -59,25 +60,25 @@ describe("Options - TypeDocReader", () => {
         project.rm();
 
         logger.expectNoOtherMessages();
-        equal(options.getValue("name"), "js");
+        assert.deepEqual(options.getValue("name"), "js");
     });
 
-    it("Supports ESM files", async () => {
+    test("Supports ESM files", async () => {
         const project = fsProject("js");
         project.addFile("typedoc.mjs", "export default { name: 'js' }");
         const logger = new TestLogger();
 
         project.write();
-        after(() => project.rm());
+        cleanup(() => project.rm());
         options.reset();
         options.setValue("options", normalizePath(project.cwd));
         await options.read(logger);
 
         logger.expectNoOtherMessages();
-        equal(options.getValue("name"), "js");
+        assert.deepEqual(options.getValue("name"), "js");
     });
 
-    it("Errors if the file cannot be found", async () => {
+    test("Errors if the file cannot be found", async () => {
         options.reset();
         options.setValue("options", normalizePath("./non-existent-file.json"));
         const logger = new TestLogger();
@@ -94,7 +95,7 @@ describe("Options - TypeDocReader", () => {
         message: string,
         json = true,
     ) {
-        it(name, async () => {
+        test(name, async () => {
             const optionsFile = json ? "typedoc.json" : "typedoc.js";
             const project = fsProject(name.replace(/ /g, "_"));
             if (typeof file === "string") {
@@ -107,7 +108,7 @@ describe("Options - TypeDocReader", () => {
             options.setValue("options", normalizePath(project.cwd));
             const logger = new TestLogger();
             project.write();
-            after(() => project.rm());
+            cleanup(() => project.rm());
             await options.read(logger);
             logger.expectMessage(message);
         });
@@ -151,7 +152,7 @@ describe("Options - TypeDocReader", () => {
         "error: Failed to resolve typedoc/nope to a file in */typedoc.json",
     );
 
-    it("Does not error if the option file cannot be found but was not set.", async () => {
+    test("Does not error if the option file cannot be found but was not set.", async () => {
         const options = new (class LyingOptions extends Options {
             override isSet() {
                 return false;
@@ -161,31 +162,31 @@ describe("Options - TypeDocReader", () => {
         options.addReader(new TypeDocReader());
         const logger = new TestLogger();
         await options.read(logger);
-        equal(logger.hasErrors(), false);
+        assert.deepEqual(logger.hasErrors(), false);
     });
 
-    it("Handles ESM config files", async () => {
+    test("Handles ESM config files", async () => {
         const project = fsProject("esm-config");
         project.addFile(
             "typedoc.config.mjs",
             "export default { pretty: false }",
         );
         project.write();
-        after(() => project.rm());
+        cleanup(() => project.rm());
 
         const logger = new TestLogger();
         const options = new Options();
         options.setValue("options", normalizePath(join(project.cwd, "typedoc.config.mjs")));
         options.addReader(new TypeDocReader());
         await options.read(logger);
-        equal(logger.hasErrors(), false);
+        assert.deepEqual(logger.hasErrors(), false);
     });
 
-    it("Handles errors when reading config files", async () => {
+    test("Handles errors when reading config files", async () => {
         const project = fsProject("errors");
         project.addFile("typedoc.config.mjs", "throw new Error('hi')");
         project.write();
-        after(() => project.rm());
+        cleanup(() => project.rm());
 
         const logger = new TestLogger();
         const options = new Options();
@@ -199,11 +200,11 @@ describe("Options - TypeDocReader", () => {
         logger.expectMessage("error: hi");
     });
 
-    it("Handles non-Error throws when reading config files", async () => {
+    test("Handles non-Error throws when reading config files", async () => {
         const project = fsProject("errors2");
         project.addFile("typedoc.config.cjs", "throw 123");
         project.write();
-        after(() => project.rm());
+        cleanup(() => project.rm());
 
         const logger = new TestLogger();
         const options = new Options();

@@ -1,63 +1,64 @@
-import { deepStrictEqual as equal } from "assert";
+import { assert, describe, test } from "ubqtest";
+import "../setup.js";
 import { isSupportedLanguage } from "../../lib/utils/highlighter.js";
 
 describe("Language aliases", () => {
     describe("Original language aliases", () => {
-        it("js is present", () => {
-            equal(isSupportedLanguage("js"), true);
+        test("js is present", () => {
+            assert.deepEqual(isSupportedLanguage("js"), true);
         });
-        it("ts is present", () => {
-            equal(isSupportedLanguage("ts"), true);
+        test("ts is present", () => {
+            assert.deepEqual(isSupportedLanguage("ts"), true);
         });
-        it("sh is present", () => {
-            equal(isSupportedLanguage("sh"), true);
+        test("sh is present", () => {
+            assert.deepEqual(isSupportedLanguage("sh"), true);
         });
-        it("bash is present", () => {
-            equal(isSupportedLanguage("bash"), true);
+        test("bash is present", () => {
+            assert.deepEqual(isSupportedLanguage("bash"), true);
         });
-        it("zsh is present", () => {
-            equal(isSupportedLanguage("zsh"), true);
+        test("zsh is present", () => {
+            assert.deepEqual(isSupportedLanguage("zsh"), true);
         });
-        it("text is present", () => {
-            equal(isSupportedLanguage("text"), true);
+        test("text is present", () => {
+            assert.deepEqual(isSupportedLanguage("text"), true);
         });
     });
 
     // non-exhaustive, just shows that some of the uncovered ones are now covered
     describe("Extended language aliases", () => {
-        it("rb is present", () => {
-            equal(isSupportedLanguage("rb"), true);
+        test("rb is present", () => {
+            assert.deepEqual(isSupportedLanguage("rb"), true);
         });
-        it("py is present", () => {
-            equal(isSupportedLanguage("py"), true);
+        test("py is present", () => {
+            assert.deepEqual(isSupportedLanguage("py"), true);
         });
-        it("jssm is present", () => {
-            equal(isSupportedLanguage("jssm"), true);
+        test("jssm is present", () => {
+            assert.deepEqual(isSupportedLanguage("jssm"), true);
         });
     });
 
     // non-exhaustive, just shows that the basic names are upheld too
     describe("Basic ids", () => {
-        it("ruby is present", () => {
-            equal(isSupportedLanguage("ruby"), true);
+        test("ruby is present", () => {
+            assert.deepEqual(isSupportedLanguage("ruby"), true);
         });
-        it("python is present", () => {
-            equal(isSupportedLanguage("python"), true);
+        test("python is present", () => {
+            assert.deepEqual(isSupportedLanguage("python"), true);
         });
-        it("javascript is present", () => {
-            equal(isSupportedLanguage("javascript"), true);
+        test("javascript is present", () => {
+            assert.deepEqual(isSupportedLanguage("javascript"), true);
         });
-        it("typescript is present", () => {
-            equal(isSupportedLanguage("typescript"), true);
+        test("typescript is present", () => {
+            assert.deepEqual(isSupportedLanguage("typescript"), true);
         });
-        it("fsl is present", () => {
-            equal(isSupportedLanguage("fsl"), true);
+        test("fsl is present", () => {
+            assert.deepEqual(isSupportedLanguage("fsl"), true);
         });
     });
 
     describe("Improper language aliases", () => {
-        it("js2 is not present", () => {
-            equal(isSupportedLanguage("js2"), false);
+        test("js2 is not present", () => {
+            assert.deepEqual(isSupportedLanguage("js2"), false);
         });
     });
 });
